@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karriere Navigator — Deutschland</title>
+<meta name="description" content="Karriere Navigator: دليل تفاعلي بالعربية والألمانية للتدريب المهني والدراسة والعمل في ألمانيا — تشخيص المسار، البحث، السيرة الذاتية، المنح، والمصطلحات.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#2e6417">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'self'; form-action 'self'">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="colwrap" dir="rtl" lang="ar">
+  <nav class="sidenav" id="sidenav" aria-label="التنقل الرئيسي"></nav>
+  <div class="colmain">
+    <header class="topbar">
+      <button class="btn icon ghost" id="backBtn" onclick="back()" aria-label="رجوع للخلف" style="display:none">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <button class="brand" onclick="go('home')" aria-label="الصفحة الرئيسية">
+        <span class="mark" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.1 5.4-5.4 2.1 2.1-5.4z"/></svg>
+        </span>
+        <span>
+          <b>Karriere Navigator</b>
+          <span>Deutschland</span>
+        </span>
+      </button>
+      <span class="spacer"></span>
+      <button class="btn ghost sm" id="profileBtn" onclick="go('profile')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4S18.3 16.4 19.5 20"/></svg>
+        <span id="profileLabel">حسابي</span>
+      </button>
+    </header>
+    <main class="main" id="app" tabindex="-1"></main>
+  </div>
+</div>
+<nav class="tabbar" id="tabbar" aria-label="التنقل السريع"></nav>
+<div id="sheetRoot"></div>
+
+<script src="assets/js/01-p3_careers.js"></script>
+<script src="assets/js/02-p4_content.js"></script>
+<script src="assets/js/03-p11_data2.js"></script>
+<script src="assets/js/04-p5_core.js"></script>
+<script src="assets/js/05-p6_screens1.js"></script>
+<script src="assets/js/06-p7_search.js"></script>
+<script src="assets/js/07-p8a_read.js"></script>
+<script src="assets/js/08-p8_cv.js"></script>
+<script src="assets/js/09-p9_screens2.js"></script>
+<script src="assets/js/10-p10_export.js"></script>
+<script src="assets/js/11-p12_screens3.js"></script>
+<script src="assets/js/12-p13_grants.js"></script>
+<script src="assets/js/13-p14a_glossary.js"></script>
+<script src="assets/js/14-p14b_glossary.js"></script>
+<script src="assets/js/15-p14c_glossary_ui.js"></script>
+<script src="assets/js/16-p15a_berufe.js"></script>
+<script src="assets/js/17-p15b_berufe.js"></script>
+<script src="assets/js/18-p15c_berufe.js"></script>
+<script src="assets/js/19-p15d_berufe.js"></script>
+<script src="assets/js/20-p15e_berufe.js"></script>
+<script src="assets/js/21-p16_legal.js"></script>
+<script src="assets/js/22-p17a_interview.js"></script>
+<script src="assets/js/23-p17b_interview.js"></script>
+<script src="assets/js/24-p18_berufe_ui.js"></script>
+<script src="assets/js/25-p19_ivbank_ui.js"></script>
+<script src="assets/js/26-p20_jobs_gehalt.js"></script>
+<script src="assets/js/27-p20b_printall.js"></script>
+<script src="assets/js/28-p22_wege.js"></script>
+<script src="assets/js/29-p23_weiter.js"></script>
+<script src="assets/js/30-p24_saetze.js"></script>
+<script src="assets/js/31-p25_leben.js"></script>
+<script src="assets/js/32-p26_home.js"></script>
+<script src="assets/js/33-p21_boot.js"></script>
+</body>
+</html>
