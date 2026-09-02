@@ -208,6 +208,10 @@ function appFooter(){
       '<div class="af-links">'+
         '<button class="linkbtn" onclick="go(\'legal\')">حقوق النشر وإخلاء المسؤولية</button>'+
         '<span class="dot-s"></span>'+
+        '<button class="linkbtn" onclick="go(\'impressum\')">Impressum</button>'+
+        '<span class="dot-s"></span>'+
+        '<button class="linkbtn" onclick="go(\'datenschutz\')">Datenschutz</button>'+
+        '<span class="dot-s"></span>'+
         '<button class="linkbtn" onclick="go(\'sources\')">المصادر الرسمية</button>'+
       '</div>'+
     '</div>'+

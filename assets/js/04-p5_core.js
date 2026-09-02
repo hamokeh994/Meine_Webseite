@@ -126,7 +126,9 @@ let NAV = [
   { id:'abroad',     ar:'طريقك إلى ألمانيا', icon:'globe', grp:'اعرف أكثر' },
   { id:'kb',         ar:'دليل Ausbildung', icon:'book',    grp:'اعرف أكثر' },
   { id:'sources',    ar:'المصادر الرسمية', icon:'link',    grp:'اعرف أكثر' },
-  { id:'legal',      ar:'حقوق النشر والاستخدام', icon:'shield', grp:'اعرف أكثر' }
+  { id:'legal',      ar:'حقوق النشر والاستخدام', icon:'shield', grp:'اعرف أكثر' },
+  { id:'impressum',  ar:'Impressum · بيانات الناشر', icon:'info', grp:'اعرف أكثر' },
+  { id:'datenschutz',ar:'Datenschutz · حماية البيانات', icon:'shield', grp:'اعرف أكثر' }
 ];
 const TABS = [
   { id:'home', ar:'الرئيسية', icon:'home' },
