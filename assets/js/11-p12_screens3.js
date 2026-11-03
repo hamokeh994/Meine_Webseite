@@ -40,7 +40,7 @@ SCREENS.dashboard = function(){
   const pm = permitMatches();
   let h = '<div class="wrap" style="padding:var(--s5) var(--s4) var(--s6)">';
   h += '<div class="greet"><h1>'+(name?('مرحبًا، '+esc(name)):'أهلًا بك')+'</h1>'+
-       '<span class="pill teal">'+esc(S.onb.loc==='out'?'خارج ألمانيا':'داخل ألمانيا')+'</span></div>';
+       '<span class="pill teal">'+esc(statusLocLabel())+'</span></div>';
   h += '<p class="lede" style="margin-top:var(--s2); font-size:.98rem">هذه لوحتك: أين أنت الآن، وما المسار الأقرب لك، وما الخطوة التي تستحق وقتك اليوم.</p>';
 
   h += '<div class="grid c2" style="margin-top:var(--s5)">';
@@ -102,7 +102,7 @@ function ringXl(score){
   const c=2*Math.PI*46, off=c*(1-score/100);
   return '<span class="ring xl"><svg viewBox="0 0 108 108"><circle cx="54" cy="54" r="46" stroke="var(--surface-2)" stroke-width="9" fill="none"/>'+
    '<circle cx="54" cy="54" r="46" stroke="url(#grx)" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/>'+
-   '<defs><linearGradient id="grx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2e6417"/><stop offset="1" stop-color="#ff914d"/></linearGradient></defs></svg><b>'+score+'%</b></span>';
+   '<defs><linearGradient id="grx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F5FBF"/><stop offset="1" stop-color="#F2A900"/></linearGradient></defs></svg><b>'+score+'%</b></span>';
 }
 
 /* ================= التطوع ================= */
@@ -240,8 +240,19 @@ function permitCard(p, match){
 }
 
 /* ================= خطتي — الجدول الزمني ================= */
+/* الوضع الفعلي لبناء الخطة: 'de' (بألمانيا) · 'eu' (اتحاد أوروبي) · 'outside' (خارج الاتحاد)
+   يعتمد أولًا على اختيار "أين تعيش؟"، وإن لم يُختر بعد يرجع للسؤال القديم عند التسجيل. */
+function rmMode(){
+  if(S.status) return S.status;
+  return (S.onb.loc==='out' || (S.a.docs&&(S.a.docs.permit==='out'||S.a.docs.permit==='out_started'))) ? 'outside' : 'de';
+}
 function roadmapPhases(){
-  const out = S.onb.loc==='out' || (S.a.docs&&(S.a.docs.permit==='out'||S.a.docs.permit==='out_started'));
+  const mode = rmMode();
+  const searchD = mode==='outside'
+    ? 'بمعظم الحالات لازم تتقبّل بعمل أو مكان تدريب قبل ما تنتقل فعليًا — أو تستخدم بطاقة الفرص (Chancenkarte) لتجي وتبحث من داخل ألمانيا حتى 12 شهرًا. اختر مسارك من دليلك الكامل.'
+    : mode==='eu'
+    ? 'عندك حرية تنقل كاملة: فيك تنتقل أولًا وتبحث وأنت بألمانيا، أو تقدّم من بلدك وتنتقل بعد القبول — الاثنان صحيحان وما فيه إجبار على ترتيب معيّن.'
+    : 'أنت أصلًا بألمانيا، فلا داعي للانتقال — ركّز على البحث والتقديم مباشرة.';
   const P=[
     { id:'p1', t:'التحضير', d:'ملفك وأوراقك ولغتك — كل ما يجب أن يكون جاهزًا قبل أول طلب.', items:[
       { id:'rm1_cv', t:'سيرة ذاتية بالألمانية جاهزة (Lebenslauf)', auto:()=>!!S.cv.analysis, go:'cv' },
@@ -250,14 +261,14 @@ function roadmapPhases(){
       { id:'rm1_lang', t:'شهادة لغة معتمدة (Goethe / telc / ÖSD)', auto:()=>S.a.lang.cert==='yes', go:'language' },
       { id:'rm1_prof', t:'ملف مهني على LinkedIn أو XING', auto:()=>S.a.docs.profile==='yes' }
     ]},
-    { id:'p2', t:'البحث', d:'من أين تأتي الفرص فعلًا — وكيف تصل إليها قبل غيرك.', items:[
+    { id:'p2', t:'البحث', d:searchD, items:[
       { id:'rm2_career', t:'تحديد المهنة المستهدفة', auto:()=>S.assessDone, go:'results' },
+      { id:'rm2_route', t: mode==='outside' ? 'اخترت مسارك: تقديم من بلدك أولًا، أو بطاقة الفرص للبحث من الداخل؟' : mode==='eu' ? 'حددت: تنتقل أولًا ولا تقدّم من بلدك وتنتظر القبول؟' : 'راجعت تصريح إقامتك يسمح بهذا العمل أو التدريب؟', go: mode==='outside'?'res_outside':mode==='eu'?'res_eu':'permits' },
       { id:'rm2_ba', t:'بحث محفوظ في وكالة العمل الاتحادية', go:'jobs' },
       { id:'rm2_portal', t:'حساب وتنبيهات في Ausbildung.de أو بوابة مناسبة', go:'ausbildung' },
       { id:'rm2_init', t:'مراسلة 5 شركات مباشرة (Initiativbewerbung)' },
-      { id:'rm2_ihk', t:'طلب قائمة الشركات المعتمدة من IHK أو HWK' },
-      { id:'rm2_vol', t:'التفكير في التطوع كمدخل (FSJ / BFD / weltwärts)', go:'volunteer' }
-    ]},
+      { id:'rm2_ihk', t:'طلب قائمة الشركات المعتمدة من IHK أو HWK' }
+    ].concat(mode==='de'?[{ id:'rm2_vol', t:'التفكير في التطوع كمدخل (FSJ / BFD)', go:'volunteer' }]:[])},
     { id:'p3', t:'التقديم', d:'الكمية والجودة معًا: الدليل ينصح بـ 35–40 طلبًا.', items:[
       { id:'rm3_letter', t:'رسالة تقديم مخصصة لكل شركة', auto:()=>!!(S.bw&&S.bw.firma), go:'bewerbung' },
       { id:'rm3_pdf', t:'ملف تقديم كامل في PDF واحد باسم واضح' },
@@ -270,31 +281,51 @@ function roadmapPhases(){
       { id:'rm4_gen', t:'التدرب على الأسئلة العامة', auto:()=>Object.keys(S.interview).length>=3, go:'interview' },
       { id:'rm4_field', t:'التدرب على أسئلة مجالك', go:'interview' },
       { id:'rm4_q', t:'تجهيز أسئلتك أنت للشركة' },
-      { id:'rm4_de', t:'تجربة المقابلة بصوت عالٍ بالألمانية مع شخص آخر' }
+      { id:'rm4_de', t:'تجربة المقابلة بصوت عالٍ بالألمانية مع شخص آخر — أغلب مقابلات هذه المرحلة تكون أونلاين' }
     ]},
-    { id:'p5', t: out?'العقد والتأشيرة':'العقد والإقامة', d: out?'بعد القبول تبدأ مرحلة الأوراق الرسمية.':'بعد القبول: العقد وتحديث إقامتك.', items: out?[
-      { id:'rm5_contract', t:'قراءة العقد بعناية قبل التوقيع (المدة، الراتب، فترة التجربة)' },
-      { id:'rm5_type', t:'تحديد نوع الإقامة المناسب لحالتك', go:'permits' },
-      { id:'rm5_docs', t:'تجهيز ملف التأشيرة كاملًا', go:'abroad' },
-      { id:'rm5_money', t:'إثبات تمويل المعيشة (حساب مغلق أو كفالة أو عقد)' },
-      { id:'rm5_termin', t:'حجز موعد السفارة ومتابعته' }
-    ]:[
-      { id:'rm5_contract', t:'قراءة العقد بعناية قبل التوقيع' },
-      { id:'rm5_type', t:'مراجعة نوع إقامتك وشروط تغييرها', go:'permits' },
-      { id:'rm5_amt', t:'حجز موعد في دائرة الأجانب إن لزم' }
-    ]},
-    { id:'p6', t: out?'الوصول والاستقرار':'الاستقرار والتطور', d: out?'أول أسابيعك في ألمانيا — بترتيب صحيح.':'بعد بدء العمل: ثبّت وضعك وطوّر مسارك.', items: out?[
-      { id:'rm6_wohn', t:'تأمين سكن (WG أو سكن متدربين)', go:'kb' },
-      { id:'rm6_anmeldung', t:'تسجيل السكن (Anmeldung) في البلدية' },
-      { id:'rm6_bank', t:'فتح حساب بنكي' },
-      { id:'rm6_kv', t:'التأمين الصحي' },
-      { id:'rm6_steuer', t:'استلام الرقم الضريبي (Steuer-ID)' },
-      { id:'rm6_start', t:'بدء العمل أو التدريب' }
-    ]:[
-      { id:'rm6_probe', t:'اجتياز فترة التجربة (Probezeit)' },
-      { id:'rm6_lang', t:'مواصلة اللغة إلى المستوى التالي', go:'language' },
-      { id:'rm6_weiter', t:'خطة تطوير: Weiterbildung أو Meister أو دراسة', go:'sources' }
-    ]}
+    { id:'p5', t: mode==='outside'?'العقد والتأشيرة':mode==='eu'?'العقد والانتقال':'العقد وتحديث إقامتك',
+      d: mode==='outside' ? 'بعد القبول تبدأ مرحلة الأوراق الرسمية — التأشيرة تُطلب من بلدك فقط.'
+       : mode==='eu' ? 'ما تحتاج تأشيرة ولا تصريح إقامة (Aufenthaltstitel) — حقك بالإقامة تلقائي كمواطن اتحاد أوروبي، بس فيك تبلش الترتيب فورًا.'
+       : 'راجع فقط إن كان قبولك يغيّر غرض إقامتك الحالية.',
+      items: mode==='outside' ? [
+        { id:'rm5_contract', t:'قراءة العقد بعناية قبل التوقيع (المدة، الراتب، فترة التجربة)' },
+        { id:'rm5_type', t:'تحديد نوع الإقامة/التأشيرة المناسب لحالتك', go:'permits' },
+        { id:'rm5_docs', t:'تجهيز ملف التأشيرة كاملًا', go:'abroad' },
+        { id:'rm5_money', t:'إثبات تمويل المعيشة (حساب مغلق أو كفالة أو عقد)' },
+        { id:'rm5_termin', t:'حجز موعد السفارة الألمانية في بلدك ومتابعته', go:'res_outside' }
+      ] : mode==='eu' ? [
+        { id:'rm5_contract', t:'قراءة العقد بعناية قبل التوقيع' },
+        { id:'rm5_free', t:'تأكيد وضعك: لا تأشيرة ولا Aufenthaltstitel مطلوبان — فقط تسجيل عنوان لاحقًا', go:'res_eu' },
+        { id:'rm5_wohn_find', t:'إيجاد سكن وطلب Wohnungsgeberbestätigung من صاحب البيت (تحتاجها للتسجيل)' },
+        { id:'rm5_travel', t:'حجز السفر والسكن المؤقت لأول أسبوعين' }
+      ] : [
+        { id:'rm5_contract', t:'قراءة العقد بعناية قبل التوقيع' },
+        { id:'rm5_type', t:'مراجعة نوع إقامتك وهل يسمح بهذا العمل تحديدًا', go:'permits' },
+        { id:'rm5_amt', t:'حجز موعد في دائرة الأجانب لتحديث غرض الإقامة إن لزم' }
+      ]},
+    { id:'p6', t: mode==='de'?'الاستقرار والتطور':'الوصول والتسجيل',
+      d: mode==='outside' ? 'أول أسابيعك في ألمانيا — بترتيب صحيح.'
+       : mode==='eu' ? 'أول خطوة رسمية عند الوصول هي تسجيل عنوانك (Anmeldung) — إلزامية خلال أسبوعين.'
+       : 'بعد بدء العمل: ثبّت وضعك وطوّر مسارك.',
+      items: mode==='outside' ? [
+        { id:'rm6_wohn', t:'تأمين سكن (WG أو سكن متدربين)', go:'kb' },
+        { id:'rm6_anmeldung', t:'تسجيل السكن (Anmeldung) في مكتب المواطنين خلال أسبوعين' },
+        { id:'rm6_bank', t:'فتح حساب بنكي' },
+        { id:'rm6_kv', t:'التأمين الصحي' },
+        { id:'rm6_steuer', t:'استلام الرقم الضريبي (Steuer-ID)' },
+        { id:'rm6_start', t:'بدء العمل أو التدريب' }
+      ] : mode==='eu' ? [
+        { id:'rm6_anmeldung', t:'حجز موعد بمكتب المواطنين (Bürgeramt/Einwohnermeldeamt) لمنطقة سكنك وتسجيل عنوانك' },
+        { id:'rm6_bescheinigung', t:'طلب شهادة التسجيل (Anmeldebescheinigung) إن طُلبت منك رسميًا', go:'res_eu' },
+        { id:'rm6_bank', t:'فتح حساب بنكي' },
+        { id:'rm6_kv', t:'التأمين الصحي (إلزامي بألمانيا)' },
+        { id:'rm6_steuer', t:'استلام الرقم الضريبي (Steuer-ID) — يصلك تلقائيًا بعد التسجيل' },
+        { id:'rm6_start', t:'بدء العمل أو التدريب' }
+      ] : [
+        { id:'rm6_probe', t:'اجتياز فترة التجربة (Probezeit)' },
+        { id:'rm6_lang', t:'مواصلة اللغة إلى المستوى التالي', go:'language' },
+        { id:'rm6_weiter', t:'خطة تطوير: Weiterbildung أو Meister أو دراسة', go:'sources' }
+      ]}
   ];
   return P;
 }
@@ -322,8 +353,9 @@ SCREENS.roadmap = function(){
     return '<details class="tl-item '+state+'" '+(state==='now'?'open':'')+'>'+
       '<summary><span class="idx">'+(done===all?ic('check',16,2.4):num(String(idx+1).padStart(2,'0')))+'</span>'+
       '<span><b style="font-family:var(--font-display); display:block">'+esc(p.t)+'</b>'+
-      '<span class="tiny">'+esc(p.d)+'</span></span>'+
-      '<span class="row" style="gap:8px; flex-wrap:nowrap"><span class="pill '+(done===all?'green':done?'blue':'')+'">'+num(done+'/'+all)+'</span><span class="chev"></span></span></summary>'+
+      '<span class="tiny">'+esc(p.d)+'</span>'+
+        '<span class="prog" style="margin-top:6px; height:5px"><i style="width:'+Math.round(done/all*100)+'%"></i></span></span>'+
+      '<span class="row" style="gap:8px; flex-wrap:nowrap">'+(typeof phaseMedal==='function'?phaseMedal(p.id, done===all):'')+'<span class="pill '+(done===all?'green':done?'blue':'')+'">'+num(done+'/'+all)+'</span><span class="chev"></span></span></summary>'+
       '<div class="tl-body">'+p.items.map(it=>{
         const d=rmDone(it), autoDone=it.auto&&it.auto();
         return '<label class="check '+(d?'done':'')+'">'+
@@ -353,7 +385,7 @@ function roadmapHtml(){
      '<p style="font-size:12pt">تقرير شخصي مبني على إجاباتك داخل المنصة.</p>'+
      '<table style="margin-top:8mm; width:auto"><tr><td>الاسم</td><td>'+E(name)+'</td></tr>'+
      '<tr><td>التاريخ</td><td>'+E(today)+'</td></tr>'+
-     '<tr><td>الموقع</td><td>'+E(S.onb.loc==='out'?'خارج ألمانيا':'داخل ألمانيا')+(ort?' · '+E(ort):'')+'</td></tr>'+
+     '<tr><td>الموقع</td><td>'+E(statusLocLabel())+(ort?' · '+E(ort):'')+'</td></tr>'+
      '<tr><td>نسبة الجاهزية</td><td>'+r.pct+'%</td></tr>'+
      '<tr><td>تقدّم الخطة</td><td>'+R.done+' من '+R.total+' مهمة</td></tr></table>'+
      '<p class="meta" style="margin-top:10mm">هذا التقرير للاستخدام الشخصي. المعلومات القانونية والمالية فيه منقولة من الأدلة والمصادر الرسمية وقد تتغير — راجع المصدر الرسمي قبل أي قرار.</p></section>';

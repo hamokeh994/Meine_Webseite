@@ -213,7 +213,7 @@ function cvMatchUI(){
 function runMatch(){ S.jd=(document.getElementById('jd')||{}).value||''; save(); rerender(); }
 
 /* ================= منشئ الـCV ================= */
-function emptyB(){ return { name:'', title:'', addr:'', phone:'', email:'', birth:'', nat:'',
+function emptyB(){ return { name:'', title:'', summary:'', addr:'', phone:'', email:'', birth:'', nat:'',
   exp:[{role:'',comp:'',city:'',from:'',to:'',b:''}], edu:[{deg:'',school:'',city:'',from:'',to:''}],
   skills:'', langs:'', lic:'', city:'' }; }
 function B(){ if(!S.cv.b) S.cv.b=emptyB(); return S.cv.b; }
@@ -228,6 +228,7 @@ function cvBuildUI(){
   h += '<div class="card pad-lg stack"><h3>البيانات الشخصية</h3><div class="grid c2">'+
     inp('الاسم الكامل','name',b.name,'Vor- und Nachname')+
     inp('المسمى المهني المستهدف','title',b.title,'مثال: Fachkraft für Lagerlogistik')+
+    inp('ملخص قصير عن نفسك — Profil (اختياري، جملتان)','summary',b.summary||'','من حقائقك فقط')+
     inp('العنوان','addr',b.addr,'Straße Nr., PLZ Ort')+
     inp('المدينة (تظهر في سطر التاريخ بالرسالة)','city',b.city,'Hamburg')+
     inp('الهاتف','phone',b.phone,'+49 …')+
@@ -304,6 +305,7 @@ function cvText(){
   if(b.phone) L.push('Telefon: '+b.phone);
   if(b.email) L.push('E-Mail: '+b.email);
   if(b.birth) L.push('Geburtsdatum: '+b.birth);
+  if(b.summary){ L.push(''); L.push('PROFIL'); L.push(b.summary); }
   const ex=b.exp.filter(e=>e.role||e.comp);
   if(ex.length){ L.push(''); L.push('BERUFSERFAHRUNG');
     ex.forEach(e=>{ L.push((e.from||'')+' – '+(e.to||'')+'  '+(e.role||'')+(e.comp?', '+e.comp:'')+(e.city?', '+e.city:''));
@@ -328,6 +330,7 @@ function renderCvPreview(){
   if(b.title) h += '<div class="meta">'+esc(b.title)+'</div>';
   h += '<div class="meta" style="margin-top:6px">'+[b.addr,b.phone,b.email,b.birth].filter(Boolean).map(esc).join(' · ')+'</div>';
   if(tpl==='pro') h += '<div class="headrule"></div>';
+  if(b.summary) h += '<h3>Profil</h3><p>'+esc(b.summary)+'</p>';
   const ex=b.exp.filter(e=>e.role||e.comp);
   if(ex.length){ h+='<h3>Berufserfahrung</h3>'; ex.forEach(e=>{
     h+='<div class="entry"><div class="top"><span>'+esc(e.role||'')+'</span><span>'+esc((e.from||'')+' – '+(e.to||''))+'</span></div>'+

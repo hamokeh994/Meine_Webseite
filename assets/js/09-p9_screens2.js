@@ -11,6 +11,7 @@ function cityFromAddr(addr){
 function bwSet(k,v){ BW()[k]=v; save(); const el=document.getElementById('bwOut'); if(el) el.textContent=anschreiben(); }
 function anschreiben(){
   const b=BW(), c=B()||{};
+  if(b.full && b.full.trim()) return b.full;      /* نص كامل مولَّد من أداة «سيرة ورسالة من إعلان» */
   const P = t => t && t.trim() ? t.trim() : '[أكمل هذا الجزء بنفسك]';
   const anrede = b.person && b.person.trim() ? 'Sehr geehrte/r '+b.person.trim()+',' : 'Sehr geehrte Damen und Herren,';
   const L=[];
@@ -79,7 +80,7 @@ function bwInp(l,k,v,ph){ return '<div class="field"><label>'+esc(l)+'</label><i
 function chk(id,label){
   const on=!!S.checks[id];
   return '<label style="display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-bottom:1px dashed var(--border); cursor:pointer; font-size:.92rem">'+
-    '<input type="checkbox" '+(on?'checked':'')+' onchange="S.checks[\''+id+'\']=this.checked;save()" style="width:19px; height:19px; margin-top:2px; accent-color:#2e6417">'+
+    '<input type="checkbox" '+(on?'checked':'')+' onchange="S.checks[\''+id+'\']=this.checked;save()" style="width:19px; height:19px; margin-top:2px; accent-color:#0B2A5B">'+
     '<span>'+esc(label)+'</span></label>';
 }
 
@@ -157,12 +158,16 @@ SCREENS.tracker = function(){
   } else {
     h += '<div class="stack">'+apps.map((a,i)=>{
       const days = a.date? Math.floor((Date.now()-new Date(a.date).getTime())/86400000) : null;
-      const late = a.status==='applied' && days!==null && days>7;
+      const sinceF = a.followed ? Math.floor((Date.now()-new Date(a.followed).getTime())/86400000) : null;
+      const late = a.status==='applied' && days!==null && (sinceF===null ? days>7 : sinceF>7);
       return '<div class="card"><div class="row" style="justify-content:space-between; align-items:flex-start">'+
         '<div style="flex:1; min-width:0"><b style="font-family:var(--font-display)">'+esc(a.pos||'—')+'</b>'+
         '<div class="small muted">'+esc(a.comp||'')+(a.city?' · '+esc(a.city):'')+'</div>'+
         '<div class="row" style="margin-top:8px">'+stPill(a.status)+(a.date?'<span class="pill">'+num(a.date)+'</span>':'')+(a.src?'<span class="pill">'+esc(a.src)+'</span>':'')+'</div>'+
-        (late?'<div class="note warn" style="margin-top:10px">'+ic('alert',16)+'<div>مضى '+num(days)+' يومًا على التقديم — الوقت مناسب للتواصل مع قسم HR بسؤال قصير عن حالة الطلب.</div></div>':'')+
+        (late?'<div class="note warn" style="margin-top:10px">'+ic('alert',16)+'<div><b>مضى '+num(sinceF===null?days:sinceF)+' يومًا '+(sinceF===null?'على طلبك':'على آخر متابعة')+' — تابعه.</b> سؤال قصير وهادئ لقسم HR عن حالة الطلب يصنع فرقًا.'+
+          '<div class="row" style="margin-top:8px"><button class="btn sm" onclick="markFollowed('+i+')">'+ic('check',14)+' تابعتُ الطلب</button>'+
+          '<button class="btn ghost sm" onclick="followDraft('+i+')">'+ic('mail',14)+' مسودة رسالة متابعة</button></div></div></div>':
+          (a.followed?'<p class="tiny" style="margin-top:8px; color:var(--success)">'+ic('check',12)+' تابعت هذا الطلب بتاريخ <span class="num">'+esc(a.followed)+'</span></p>':''))+
         (a.note?'<p class="small muted" style="margin-top:8px">'+esc(a.note)+'</p>':'')+
         '</div></div>'+
         '<div class="row" style="margin-top:12px">'+
@@ -195,8 +200,8 @@ function appForm(fromLetter){
     '<div class="field"><label>الحالة</label><select class="inp" id="ap_status">'+STATUSES.map(s=>'<option value="'+s[0]+'">'+esc(s[1])+'</option>').join('')+'</select></div>'+
     '<div class="field"><label>ملاحظات</label><textarea class="inp" id="ap_note" style="min-height:70px" placeholder="اسم الشخص المسؤول، ما قيل لك، موعد المقابلة…"></textarea></div>'+
     '<div class="card tint flat"><div style="font-weight:600; font-size:.9rem; margin-bottom:6px">احفظ مع الطلب نسخة مما أرسلته</div>'+
-      '<label style="display:flex; gap:9px; align-items:center; font-size:.9rem; padding:5px 0"><input type="checkbox" id="ap_cv" checked style="width:18px;height:18px;accent-color:#2e6417"> نسخة الـCV الحالية</label>'+
-      '<label style="display:flex; gap:9px; align-items:center; font-size:.9rem; padding:5px 0"><input type="checkbox" id="ap_letter" checked style="width:18px;height:18px;accent-color:#2e6417"> نص رسالة التقديم الحالية</label>'+
+      '<label style="display:flex; gap:9px; align-items:center; font-size:.9rem; padding:5px 0"><input type="checkbox" id="ap_cv" checked style="width:18px;height:18px;accent-color:#0B2A5B"> نسخة الـCV الحالية</label>'+
+      '<label style="display:flex; gap:9px; align-items:center; font-size:.9rem; padding:5px 0"><input type="checkbox" id="ap_letter" checked style="width:18px;height:18px;accent-color:#0B2A5B"> نص رسالة التقديم الحالية</label>'+
       '<p class="tiny" style="margin-top:4px">بعد أسابيع لن تتذكر أي نسخة أرسلت لأي شركة — هذه النسخة تحفظ ذلك لك.</p></div>'+
     '<button class="btn block" onclick="addApp()">احفظ الطلب</button>'+
     '<button class="btn ghost block" onclick="closeSheet()">إلغاء</button></div>');
@@ -337,8 +342,9 @@ SCREENS.kb = function(){
 /* ================= ملفي ================= */
 SCREENS.profile = function(){
   const b=S.a.basics, l=S.a.lang;
-  let h = pageHead('ملفي','كل ما تعرفه المنصة عنك — مخزّن في متصفحك أنت فقط، وليس على أي خادم.','Mein Profil');
+  let h = pageHead('ملفي',(typeof ACC_ON!=='undefined'&&ACC_ON)?'كل ما تعرفه المنصة عنك — مخزّن في متصفحك، ونسخة منه في حسابك إن سجّلت الدخول.':'كل ما تعرفه المنصة عنك — مخزّن في متصفحك أنت فقط، وليس على أي خادم.','Mein Profil');
   h += '<div class="wrap stack-lg" style="padding-bottom:30px">';
+  if(typeof accCard==='function') h += accCard();
   h += '<div class="card pad-lg">'+
     kv('الموقع', S.onb.loc==='in'?'داخل ألمانيا':S.onb.loc==='out'?'خارج ألمانيا':'غير محدد')+
     kv('الهدف', S.onb.goal?({unknown:'لا أعرف بعد',job:'وظيفة',ausbildung:'Ausbildung',studium:'Studium',dual:'Duales Studium',change:'تغيير مجال'})[S.onb.goal]:'غير محدد')+
@@ -360,8 +366,9 @@ SCREENS.profile = function(){
       (document.documentElement.getAttribute('data-theme')==='dark' ? ic('sun',16)+' عُد إلى الوضع الفاتح' : ic('moon',16)+' جرّب الوضع الداكن')+'</button></div>';
   h += '<div class="card pad-lg"><h3 style="margin-bottom:8px">الخصوصية</h3>'+
     '<ul class="ticks"><li>كل بياناتك — بما فيها نص سيرتك الذاتية — محفوظة في متصفح هذا الجهاز فقط.</li>'+
-    '<li>لا نرسل بياناتك إلى أي خادم ولا نشاركها مع أي جهة.</li>'+
-    '<li>مسح بيانات المتصفح أو استخدام جهاز آخر يعني البدء من جديد.</li>'+
+    ((typeof ACC_ON!=='undefined'&&ACC_ON)
+      ? '<li>بدون حساب: لا يخرج أي شيء من جهازك. معه: تُحفظ نسخة من بياناتك على خادم Supabase (الاتحاد الأوروبي) لمزامنتها بين أجهزتك — ولا نشاركها مع أي جهة.</li><li>بدون حساب، مسح بيانات المتصفح يعني البدء من جديد. مع الحساب تستعيد بياناتك بتسجيل الدخول.</li>'
+      : '<li>لا نرسل بياناتك إلى أي خادم ولا نشاركها مع أي جهة.</li><li>مسح بيانات المتصفح أو استخدام جهاز آخر يعني البدء من جديد.</li>')+
     '<li>سيرتك الذاتية بيانات شخصية حساسة — لا ترفعها على مواقع لا تعرفها.</li></ul>'+
     '<button class="btn ghost block" style="margin-top:14px; color:var(--error); border-color:#F0D3CE" onclick="if(confirm(\'سيتم مسح كل بياناتك من هذا المتصفح. متأكد؟\'))resetAll()">امسح كل بياناتي</button></div>';
   h += '</div>';
@@ -371,3 +378,23 @@ SCREENS.profile = function(){
 function copyVocab(){ copyText(VOCAB[VTAB].w.map(w=>w[0]+' = '+w[1]).join('\n'),'تم نسخ قائمة المصطلحات'); }
 
 /* الإقلاع انتقل إلى p21_boot.js في نهاية الملف */
+
+/* ---------- متابعة الطلبات ---------- */
+function markFollowed(i){
+  const a = S.apps[i]; if(!a) return;
+  a.followed = new Date().toISOString().slice(0,10);
+  save(); rerender(); toast('سُجّلت المتابعة — سنذكّرك بعد أسبوع إن لم يصلك رد');
+}
+function followDraft(i){
+  const a = S.apps[i]; if(!a) return;
+  const c = (typeof B==='function' ? B() : {}) || {};
+  const body = 'Sehr geehrte Damen und Herren,\n\n'+
+    'ich habe mich am '+(a.date||'[Datum]')+' bei Ihnen als '+(a.pos||'[Position]')+' beworben und möchte mich freundlich nach dem Stand meiner Bewerbung erkundigen.\n\n'+
+    'Mein Interesse an der Stelle besteht weiterhin, und ich stehe Ihnen gerne für Rückfragen oder ein persönliches Gespräch zur Verfügung.\n\n'+
+    'Vielen Dank für Ihre Zeit.\n\nMit freundlichen Grüßen\n'+(c.name||'[Name]');
+  openSheet('<h3>مسودة رسالة متابعة</h3><p class="small muted" style="margin-top:6px">نص قصير ومهذّب بالألمانية — عدّله قبل الإرسال.</p>'+
+    '<pre style="white-space:pre-wrap; direction:ltr; text-align:left; font-family:var(--font-lat); font-size:.82rem; line-height:1.7; background:var(--surface-3); border:1px solid var(--border); border-radius:12px; padding:14px; margin-top:12px; max-height:44vh; overflow:auto">'+esc(body)+'</pre>'+
+    '<div class="row" style="margin-top:14px"><button class="btn" onclick="copyText(\''+js(body)+'\',\'تم نسخ الرسالة\')">انسخ النص</button>'+
+    '<button class="btn soft" onclick="closeSheet();markFollowed('+i+')">أرسلتها — سجّل المتابعة</button>'+
+    '<button class="btn ghost" onclick="closeSheet()">إغلاق</button></div>');
+}

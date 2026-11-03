@@ -6,13 +6,11 @@
 <title>Karriere Navigator — Deutschland</title>
 <meta name="description" content="Karriere Navigator: دليل تفاعلي بالعربية والألمانية للتدريب المهني والدراسة والعمل في ألمانيا — تشخيص المسار، البحث، السيرة الذاتية، المنح، والمصطلحات.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#2e6417">
+<meta name="theme-color" content="#0B2A5B">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'self'; form-action 'self'">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; script-src 'self' 'unsafe-inline'; connect-src 'self' https://*.supabase.co; base-uri 'self'; form-action 'self'">
+<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
@@ -20,8 +18,13 @@
   <nav class="sidenav" id="sidenav" aria-label="التنقل الرئيسي"></nav>
   <div class="colmain">
     <header class="topbar">
-      <button class="btn icon ghost" id="backBtn" onclick="back()" aria-label="رجوع للخلف" style="display:none">
+      <button class="btn ghost sm" id="backBtn" onclick="back()" aria-label="رجوع للخلف" style="display:none">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        <span>رجوع</span>
+      </button>
+      <button class="btn ghost sm" id="homeBtn" onclick="go('home')" aria-label="الصفحة الرئيسية" style="display:none">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>
+        <span>الرئيسية</span>
       </button>
       <button class="brand" onclick="go('home')" aria-label="الصفحة الرئيسية">
         <span class="mark" aria-hidden="true">
@@ -44,6 +47,7 @@
 <nav class="tabbar" id="tabbar" aria-label="التنقل السريع"></nav>
 <div id="sheetRoot"></div>
 
+<script src="assets/js/00-config.js"></script>
 <script src="assets/js/01-p3_careers.js"></script>
 <script src="assets/js/02-p4_content.js"></script>
 <script src="assets/js/03-p11_data2.js"></script>
@@ -76,6 +80,19 @@
 <script src="assets/js/30-p24_saetze.js"></script>
 <script src="assets/js/31-p25_leben.js"></script>
 <script src="assets/js/32-p26_home.js"></script>
+<script src="assets/js/32b-p27_impressum.js"></script>
+<script src="assets/js/32c-p28_status.js"></script>
+<script src="assets/js/32d-p29_simple_home.js"></script>
+<script src="assets/js/32e-p30_account.js"></script>
+<script src="assets/js/32f-p31_pro.js"></script>
+<script src="assets/js/32g-p32_progress.js"></script>
+<script src="assets/js/32h-p33_sidebar.js"></script>
+<script src="assets/js/32i-p34_audience.js"></script>
+<script src="assets/js/32j-p35_tailor.js"></script>
+<script src="assets/js/32i-p34_worldmap_data.js"></script>
+<script src="assets/js/32j-p35_worldmap.js"></script>
+<script src="assets/js/32k-p36_travel_data.js"></script>
+<script src="assets/js/32l-p37_travel.js"></script>
 <script src="assets/js/33-p21_boot.js"></script>
 </body>
 </html>

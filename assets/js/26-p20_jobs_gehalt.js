@@ -158,7 +158,7 @@ async function pfDocx(){
     P.push(wp({ t:'متى تكون مفيدة: '+p.when, sz:10, after:20 }));
     P.push(wp({ t:'نصيحة: '+p.tip, sz:10, after:20 }));
     if(p.warn) P.push(wp({ t:'تنبيه: '+p.warn, sz:10, after:20 }));
-    P.push(wp({ t:p.url, sz:9.5, color:'2E6417', after:40 }));
+    P.push(wp({ t:p.url, sz:9.5, color:'0B2A5B', after:40 }));
   });
   await saveDocx('Jobportale_Deutschland.docx','منصات البحث عن عمل في ألمانيا','Jobportale & Netzwerke',P,JOB_SRC,'Jobportale');
 }

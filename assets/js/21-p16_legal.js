@@ -112,7 +112,7 @@ function legalParas(sources){
   const P = [];
   P.push(wp({ t:'', sz:9, after:200 }));
   P.push(wp({ t:'Rechtliche Hinweise · إشعارات قانونية', b:true, sz:11, rule:true, before:180, after:80 }));
-  P.push(wp({ t:BRAND.name+' · '+BRAND.product, b:true, sz:9.5, color:'2E6417', after:60 }));
+  P.push(wp({ t:BRAND.name+' · '+BRAND.product, b:true, sz:9.5, color:'0B2A5B', after:60 }));
   P.push(wp({ t:COPY_DE, sz:8.5, color:'444444', after:50 }));
   P.push(wp({ t:COPY_AR, sz:8.5, color:'444444', after:80 }));
   P.push(wp({ t:DISC_DE, sz:8.5, color:'444444', after:50 }));
@@ -128,7 +128,7 @@ function legalParas(sources){
 /* ترويسة موحّدة لملفات Word */
 function docHeadParas(title, sub){
   const P = [];
-  P.push(wp({ t:BRAND.name+' · '+BRAND.product, sz:9.5, b:true, color:'2E6417', after:30 }));
+  P.push(wp({ t:BRAND.name+' · '+BRAND.product, sz:9.5, b:true, color:'0B2A5B', after:30 }));
   P.push(wp({ t:title, b:true, sz:17, after:40 }));
   if(sub) P.push(wp({ t:sub, sz:10.5, color:'444444', after:60 }));
   P.push(wp({ t:deDatum(), sz:9, color:'666666', after:140, rule:true }));
@@ -208,6 +208,13 @@ function appFooter(){
       '<div class="af-links">'+
         '<button class="linkbtn" onclick="go(\'legal\')">حقوق النشر وإخلاء المسؤولية</button>'+
         '<span class="dot-s"></span>'+
+        '<button class="linkbtn" onclick="go(\'impressum\')">Impressum</button>'+
+        '<span class="dot-s"></span>'+
+        '<button class="linkbtn" onclick="go(\'datenschutz\')">Datenschutz</button>'+
+        '<span class="dot-s"></span>'+
+        (typeof KN_PAY!=='undefined' && KN_PAY ?
+          '<button class="linkbtn" onclick="go(\'bedingungen\')">Nutzungsbedingungen</button><span class="dot-s"></span>'+
+          '<button class="linkbtn" onclick="go(\'kuendigen\')">Verträge hier kündigen</button><span class="dot-s"></span>' : '')+
         '<button class="linkbtn" onclick="go(\'sources\')">المصادر الرسمية</button>'+
       '</div>'+
     '</div>'+

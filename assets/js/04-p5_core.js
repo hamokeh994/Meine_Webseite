@@ -2,6 +2,7 @@
 /* ================= الحالة والتخزين ================= */
 const LS_KEY = 'kn_state_v1';
 const DEFAULT_STATE = {
+  status:null,
   onb:{ loc:null, goal:null, done:false },
   a:{ basics:{}, lang:{}, traits:{}, cond:{} },
   assessDone:false,
@@ -43,7 +44,7 @@ function fieldDe(id){ const f = FIELDS.find(x=>x.id===id); return f?f.de:''; }
 function toast(msg){
   let t = document.getElementById('toast');
   if(!t){ t = document.createElement('div'); t.id='toast'; document.body.appendChild(t);
-    t.style.cssText='position:fixed;bottom:calc(var(--nav-h) + 18px);inset-inline:0;margin:auto;width:max-content;max-width:88%;background:#2e6417;color:#fff;padding:11px 18px;border-radius:11px;z-index:99;font-size:.9rem;box-shadow:var(--sh3);text-align:center';
+    t.style.cssText='position:fixed;bottom:calc(var(--nav-h) + 18px);inset-inline:0;margin:auto;width:max-content;max-width:88%;background:#0B2A5B;color:#fff;padding:11px 18px;border-radius:11px;z-index:99;font-size:.9rem;box-shadow:var(--sh3);text-align:center';
   }
   t.textContent = msg; t.style.opacity='1';
   clearTimeout(t._t); t._t = setTimeout(()=>{ t.style.opacity='0'; }, 2600);
@@ -126,34 +127,19 @@ let NAV = [
   { id:'abroad',     ar:'طريقك إلى ألمانيا', icon:'globe', grp:'اعرف أكثر' },
   { id:'kb',         ar:'دليل Ausbildung', icon:'book',    grp:'اعرف أكثر' },
   { id:'sources',    ar:'المصادر الرسمية', icon:'link',    grp:'اعرف أكثر' },
-  { id:'legal',      ar:'حقوق النشر والاستخدام', icon:'shield', grp:'اعرف أكثر' }
+  { id:'legal',      ar:'حقوق النشر والاستخدام', icon:'shield', grp:'اعرف أكثر' },
+  { id:'impressum',  ar:'Impressum · بيانات الناشر', icon:'info', grp:'اعرف أكثر' },
+  { id:'datenschutz',ar:'Datenschutz · حماية البيانات', icon:'shield', grp:'اعرف أكثر' }
 ];
 const TABS = [
   { id:'home', ar:'الرئيسية', icon:'home' },
-  { id:'assess', ar:'اكتشف', icon:'compass' },
+  { id:'roadmap', ar:'خطتي', icon:'list' },
   { id:'jobs', ar:'ابحث', icon:'search' },
-  { id:'cv', ar:'CV', icon:'doc' },
   { id:'more', ar:'المزيد', icon:'more' }
 ];
 
 let CURRENT = 'home', CURRENT_ARG = null, NAVSTACK = [];
-function renderNav(){
-  let last='', h='';
-  NAV.forEach(n=>{
-    if(n.grp!==last){ h += '<div class="grp">'+esc(n.grp)+'</div>'; last=n.grp; }
-    h += '<button class="'+(CURRENT===n.id?'on':'')+'" onclick="go(\''+n.id+'\')">'+ic(n.icon,17)+'<span>'+esc(n.ar)+'</span></button>';
-  });
-  $('#sidenav').innerHTML = h;
-  $('#tabbar').innerHTML = TABS.map(t=>
-    '<button class="'+(CURRENT===t.id?'on':'')+'" onclick="'+(t.id==='more'?'moreSheet()':'go(\''+t.id+'\')')+'">'+ic(t.icon,20)+'<span>'+esc(t.ar)+'</span></button>'
-  ).join('');
-}
-function moreSheet(){
-  const items = NAV.filter(n=>!['home','assess','jobs','cv'].includes(n.id));
-  openSheet('<h3 style="margin-bottom:14px">كل الأقسام</h3><div class="grid c2">'+
-    items.map(n=>'<button class="tile" onclick="closeSheet();go(\''+n.id+'\')"><span class="ic">'+ic(n.icon,18)+'</span><span><b>'+esc(n.ar)+'</b></span></button>').join('')+
-    '</div><button class="btn ghost block" style="margin-top:14px" onclick="closeSheet()">إغلاق</button>');
-}
+/* renderNav() و moreSheet() معرّفتان في 32h-p33_sidebar.js (القائمة الجانبية + شريط الجوال) */
 
 const SCREENS = {};
 function paint(){
@@ -190,8 +176,9 @@ function back(){
   save();
 }
 function updateBack(){
-  const b = document.getElementById('backBtn');
-  if(b) b.style.display = NAVSTACK.length ? 'inline-flex' : 'none';
+  const show = CURRENT!=='home' ? 'inline-flex' : 'none';
+  const b = document.getElementById('backBtn'); if(b) b.style.display = show;
+  const hb = document.getElementById('homeBtn'); if(hb) hb.style.display = show;
 }
 
 /* ================= رأس الصفحة الداخلي ================= */

@@ -31,8 +31,8 @@ async function volDocx(){
     if(o.d) P.push(wp({ t:o.d, sz:10.5, after:30 }));
     if(o.f) P.push(wp({ t:'لمن؟ '+o.f, sz:10, color:'444444', after:30 }));
     (o.k||[]).forEach(x=>P.push(wp({ t:'•  '+x, sz:10, ind:true, after:18 })));
-    if(o.u) P.push(wp({ t:o.u, sz:9.5, color:'2E6417', after:15 }));
-    if(o.e) P.push(wp({ t:o.e, sz:9.5, color:'2E6417', after:30 }));
+    if(o.u) P.push(wp({ t:o.u, sz:9.5, color:'0B2A5B', after:15 }));
+    if(o.e) P.push(wp({ t:o.e, sz:9.5, color:'0B2A5B', after:30 }));
   });
   await saveDocx('Ehrenamt_Organisationen.docx','التطوع في ألمانيا','Ehrenamt — Organisationen', P, VOL_SRCS, 'Ehrenamt');
 }
@@ -55,12 +55,12 @@ async function permDocx(){
   const P=[];
   PERMITS.forEach(p=>{
     P.push(wp({ t:p.t, b:true, sz:12.5, rule:true, before:150, after:30 }));
-    P.push(wp({ t:p.art, sz:10, color:'2E6417', after:40 }));
+    P.push(wp({ t:p.art, sz:10, color:'0B2A5B', after:40 }));
     if(p.d) P.push(wp({ t:p.d, sz:10.5, after:40 }));
     if(p.need&&p.need.length){ P.push(wp({ t:'أهم المتطلبات:', b:true, sz:10, after:20 }));
       p.need.forEach(x=>P.push(wp({ t:'•  '+x, sz:10, ind:true, after:18 }))); }
     if(p.next) P.push(wp({ t:'الخطوة التالية: '+p.next, sz:10, after:25 }));
-    if(p.u) P.push(wp({ t:p.u, sz:9.5, color:'2E6417', after:30 }));
+    if(p.u) P.push(wp({ t:p.u, sz:9.5, color:'0B2A5B', after:30 }));
   });
   P.push(wp({ t:'تنبيه: هذا الملف ملخّص توضيحي وليس استشارة قانونية. القرار يعود إلى مكتب الأجانب أو القنصلية المختصة.', sz:10, color:'444444', before:120 }));
   await saveDocx('Aufenthaltstitel_Uebersicht.docx','الإقامة والتأشيرات في ألمانيا','Aufenthaltstitel — Übersicht', P, PERM_SRCS, 'Aufenthaltstitel');
@@ -136,7 +136,7 @@ async function srcDocx(){
     P.push(wp({ t:(s.ar||s.name), b:true, sz:11.5, before:100, after:25 }));
     if(s.name && s.ar) P.push(wp({ t:s.name, sz:9.5, color:'444444', after:20 }));
     if(s.note) P.push(wp({ t:s.note, sz:10, after:20 }));
-    P.push(wp({ t:s.url, sz:9.5, color:'2E6417', after:30 }));
+    P.push(wp({ t:s.url, sz:9.5, color:'0B2A5B', after:30 }));
   });
   await saveDocx('Offizielle_Quellen.docx','المصادر الرسمية','Offizielle Quellen', P, SOURCES.map(s=>s.name+': '+s.url), 'Quellen');
 }
@@ -190,10 +190,10 @@ async function grantsDocxAll(){
   const P=[];
   GRANTS.forEach(g=>{
     P.push(wp({ t:g.ar||'', b:true, sz:12.5, rule:true, before:150, after:30 }));
-    if(g.de) P.push(wp({ t:g.de, sz:10, color:'2E6417', after:40 }));
+    if(g.de) P.push(wp({ t:g.de, sz:10, color:'0B2A5B', after:40 }));
     Object.keys(GR_LABELS).filter(k=>g[k]).forEach(k=>
       P.push(wp({ t:GR_LABELS[k]+': '+(Array.isArray(g[k])? g[k].join(' · ') : g[k]), sz:10.5, after:25 })));
-    if(g.link) P.push(wp({ t:g.link, sz:9.5, color:'2E6417', after:30 }));
+    if(g.link) P.push(wp({ t:g.link, sz:9.5, color:'0B2A5B', after:30 }));
   });
   await saveDocx('Stipendien_Uebersicht.docx','منح الدراسة في ألمانيا','Stipendien — Übersicht', P,
     GRANTS.map(g=>(g.ar||'')+': '+(g.link||'')).filter(x=>x.indexOf('http')>0), 'Stipendien');

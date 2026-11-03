@@ -4,7 +4,7 @@ function nba(){
   if(!S.onb.done) return { k:'ابدأ من هنا', b:'حدّد أين أنت وما هدفك', d:'سؤالان فقط — بعدهما تُبنى كل شاشة في المنصة على وضعك أنت.', cta:'ابدأ الآن', screen:'onb' };
   if(!S.assessDone) return { k:'خطوتك التالية', b:'أكمل تشخيص المهنة', d:'١٥ سؤالًا قصيرًا تعطيك ترتيبًا للمهن التي تناسبك فعلًا، مع سبب واضح لكل نتيجة.', cta:'ابدأ التشخيص', screen:'assess' };
   if(!S.cv.text) return { k:'خطوتك التالية', b:'ارفع سيرتك الذاتية لنحللها', d:'التحليل يفحص البنية والأقسام والتواريخ وقابلية القراءة الآلية (ATS) — كله داخل متصفحك.', cta:'حلّل الـCV', screen:'cv' };
-  const stale = S.apps.filter(a=>a.status==='applied' && a.date && (Date.now()-new Date(a.date).getTime())/86400000 > 7);
+  const stale = S.apps.filter(a=>a.status==='applied' && (a.followed||a.date) && (Date.now()-new Date(a.followed||a.date).getTime())/86400000 > 7);
   if(stale.length) return { k:'خطوتك التالية', b:'تابع '+stale.length+' طلبًا مضى عليه أكثر من أسبوع', d:'الدليل ينصح بالتواصل مع قسم HR بعد 5–7 أيام بسؤال مهني قصير عن حالة الطلب.', cta:'افتح طلباتي', screen:'tracker' };
   if(S.apps.length===0) return { k:'خطوتك التالية', b:'ابحث وسجّل أول ٥ فرص', d:'ابدأ بحثًا حقيقيًا في وكالة العمل الاتحادية، ثم سجّل ما قدّمت عليه لتتابعه.', cta:'ابدأ البحث', screen:'jobs' };
   if(Object.keys(S.interview).length===0) return { k:'خطوتك التالية', b:'تدرّب على المقابلة بالألمانية', d:'سؤال واحد كل مرة، مع ما الذي تريد الشركة سماعه فعلًا في كل سؤال.', cta:'ابدأ التدريب', screen:'interview' };
@@ -217,7 +217,7 @@ function ring(score){
   const c = 2*Math.PI*28, off = c*(1-score/100);
   return '<span class="ring"><svg viewBox="0 0 66 66"><circle cx="33" cy="33" r="28" stroke="#EDF2F6" stroke-width="6" fill="none"/>'+
    '<circle cx="33" cy="33" r="28" stroke="url(#gr)" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/>'+
-   '<defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2e6417"/><stop offset="1" stop-color="#ff914d"/></linearGradient></defs></svg><b>'+score+'</b></span>';
+   '<defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F5FBF"/><stop offset="1" stop-color="#F2A900"/></linearGradient></defs></svg><b>'+score+'</b></span>';
 }
 function resultMini(r,i){
   return '<button class="tile" onclick="go(\'career\',\''+r.c.id+'\')"><span class="rank g'+(i+1)+'">'+(i+1)+'</span>'+
@@ -229,6 +229,7 @@ SCREENS.results = function(){
   const all = matchAll(), top = all.slice(0,8);
   let h = pageHead('المهن الأقرب لك','الترتيب محسوب من إجاباتك أنت: ميولك، لغتك، تعليمك، هدفك، وظروفك. اضغط أي نتيجة لترى التفاصيل والخطوة التالية.','نتيجة التشخيص');
   h += '<div class="wrap stack-lg" style="padding-bottom:30px">';
+  h += nextStepsCard(top[0] && top[0].c.ar);
   h += '<div class="stack">'+top.map((r,i)=>resultCard(r,i)).join('')+'</div>';
   h += '<div class="note warn">'+ic('alert',18)+'<div>هذه نتيجة توجيه (<span class="de">Orientierung</span>) وليست قرارًا نهائيًا ولا تقييمًا رسميًا. المهن الحقيقية تختلف بين الشركات والولايات — استخدم النتيجة كنقطة انطلاق للبحث والسؤال.</div></div>';
   h += '<div><h2 style="margin-bottom:12px">تصفّح كل المجالات</h2><div class="grid c3">'+
@@ -297,6 +298,8 @@ SCREENS.career = function(id){
       (c.pay? kv('راتب التدريب الشهري (متوسط)', c.pay+' — بحسب الدليل المرفق') : kv('راتب التدريب','غير مذكور في مصدرنا — راجع الإعلان أو وكالة العمل'))+
       kv('شفتات أو عمل ليلي', c.shift?'شائع في هذه المهنة':'غير شائع')+
     '</div></div>';
+
+  h += nextStepsCard(c.ar);
 
   h += '<div class="grid c2">'+
     '<div class="card"><h3 style="margin-bottom:10px">ماذا ستتعلم؟</h3><ul class="ticks">'+c.learn.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'+

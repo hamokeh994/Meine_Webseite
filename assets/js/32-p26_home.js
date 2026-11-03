@@ -54,8 +54,8 @@ const HUBS = [
   ]}
 ];
 
-function hubCard(it){
-  return '<button class="hubcard '+(it.tone||'')+'" onclick="go(\''+it.id+'\')">'+
+function hubCard(it,i){
+  return '<button class="hubcard '+(it.tone||'')+' popin" style="animation-delay:'+((i||0)*40)+'ms" onclick="go(\''+it.id+'\')">'+
     '<span class="hic">'+ic(it.ic,21)+'</span>'+
     '<span><b>'+esc(it.ar)+'</b><span class="hde">'+esc(it.de)+'</span></span>'+
     '<span class="hsub">'+esc(it.sub)+'</span>'+
@@ -66,6 +66,8 @@ function hubCard(it){
 SCREENS.home = function(){
   const top = S.assessDone ? matchAll().slice(0,3) : null;
   let h = '';
+
+  h += S.status ? statusBar() : statusBoxes();
 
   h += '<section class="hero"><span class="glow"></span><span class="glow2"></span><div class="wrap hero-in">'+
     '<span class="pill teal">'+ic('compass',13)+' '+esc(BRAND.name)+' · منصة عربية لسوق العمل الألماني</span>'+
@@ -86,8 +88,12 @@ SCREENS.home = function(){
       '<div class="grid c3">'+ top.map((r,i)=>resultMini(r,i)).join('') +'</div></div>';
   }
 
-  HUBS.forEach(sec=>{
-    h += '<div><div class="hubgrouptitle"><h2>'+esc(sec.g)+'</h2><span class="de tiny" style="color:var(--green)">'+esc(sec.de)+'</span><span class="bar"></span></div>'+
+  const ohubs = visibleHubs();
+  const priGroup = S.status ? STATUS_GROUP_ORDER[S.status][1] : null;
+  ohubs.forEach(sec=>{
+    h += '<div><div class="hubgrouptitle"><h2>'+esc(sec.g)+'</h2><span class="de tiny" style="color:var(--green)">'+esc(sec.de)+'</span>'+
+      (sec.g===priGroup?'<span class="pill teal">الأنسب لوضعك</span>':'')+
+      '<span class="bar"></span></div>'+
       '<div class="hub">'+sec.items.map(hubCard).join('')+'</div></div>';
   });
 
@@ -108,6 +114,10 @@ SCREENS.home = function(){
 /* ---------- إعادة تنظيم القائمة الجانبية بلا فقدان أي قسم ---------- */
 NAV.length = 0;
 [
+  ['res_de','عايش/ة بألمانيا','home','أين تعيش؟'],
+  ['res_eu','عايش/ة بالاتحاد الأوروبي','globe','أين تعيش؟'],
+  ['res_outside','عايش/ة برا الاتحاد الأوروبي','compass','أين تعيش؟'],
+
   ['home','الرئيسية','home','ابدأ من هنا'],
   ['dashboard','لوحتي','grid','ابدأ من هنا'],
   ['assess','اكتشف مهنتك','compass','ابدأ من هنا'],

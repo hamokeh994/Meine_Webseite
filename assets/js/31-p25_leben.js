@@ -108,7 +108,7 @@ async function wohnDocx(){
   const P=[];
   P.push(wp({ t:'أين تبحث؟', b:true, sz:12.5, rule:true, after:60 }));
   P.push(wp({ t:'WG-Gesucht.de — أكبر منصة للبحث عن غرفة في سكن مشترك وعن الشقق. الفئات: WG-Zimmer · 1-Zimmer-Wohnung · Wohnung · Haus.', sz:10.5, after:25 }));
-  P.push(wp({ t:L_WG, sz:9.5, color:'2E6417', after:60 }));
+  P.push(wp({ t:L_WG, sz:9.5, color:'0B2A5B', after:60 }));
   P.push(wp({ t:'المصطلحات', b:true, sz:12.5, rule:true, before:140, after:60 }));
   [['Kaltmiete','الإيجار الأساسي بلا تكاليف'],['Warmmiete','الإيجار + التكاليف'],['Nebenkosten','ماء وتدفئة ونظافة وقمامة'],
    ['Kaution','التأمين — لا يتجاوز ثلاثة أشهر من Kaltmiete'],['Provision','عمولة الوسيط'],['Wohnungsgeberbestätigung','إفادة المؤجّر لتسجيل السكن']]
@@ -218,7 +218,7 @@ async function ehDocx(){
     P.push(wp({ t:'لمن تناسب: '+o.fuer.replace(/<[^>]+>/g,''), sz:10, after:20 }));
     P.push(wp({ t:'كيف تبدأ: '+o.wie.replace(/<[^>]+>/g,''), sz:10, after:20 }));
     P.push(wp({ t:'التواصل: '+o.kontakt.replace(/<[^>]+>/g,''), sz:10, after:20 }));
-    o.links.forEach(l=>P.push(wp({ t:l[1]+': '+l[0], sz:9.5, color:'2E6417', after:18 })));
+    o.links.forEach(l=>P.push(wp({ t:l[1]+': '+l[0], sz:9.5, color:'0B2A5B', after:18 })));
   });
   await saveDocx('Ehrenamt_Diakonie_Tafel.docx','Ehrenamt & Freiwilligenarbeit','Diakonie · Tafel', P, EHREN_SRC, 'Ehrenamt');
 }
@@ -320,7 +320,7 @@ async function dlDocx(){
   P.push(wp({ t:'LernLaterne — Deutsch lernen mit Geschichten, Dialogen und interaktiven Übungen.', b:true, sz:11, after:30 }));
   P.push(wp({ t:'منصة لتعلّم الألمانية عبر القصص والحوارات، للتعلّم الذاتي وللدرس وللتحضير للامتحانات. المستويات من A1 إلى B2. المحتوى: قصص وحوارات مع ملفات صوتية وتمارين تفاعلية.', sz:10.5, after:25 }));
   P.push(wp({ t:'الموقع يشير إلى نظام اشتراك — تحقّق من الشروط والتكلفة على الموقع نفسه.', sz:10, color:'444444', after:25 }));
-  P.push(wp({ t:L_LERN, sz:9.5, color:'2E6417', after:25 }));
+  P.push(wp({ t:L_LERN, sz:9.5, color:'0B2A5B', after:25 }));
   P.push(wp({ t:'محتوى LernLaterne ملك لأصحابه ولم يُنسخ في هذا الملف.', sz:9.5, color:'444444', after:60 }));
   P.push(wp({ t:'من اللغة العامة إلى لغة المهنة', b:true, sz:12.5, rule:true, before:140, after:60 }));
   ['ثبّت الأساس قبل القفز','اقرأ واسمع يوميًا بمحتوى مفهوم','انتقل إلى مصطلحات مهنتك','احفظ الجمل لا الكلمات المفردة',

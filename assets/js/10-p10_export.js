@@ -146,6 +146,7 @@ function cvParas(){
   const contact=[b.addr,b.phone,b.email,b.birth].filter(Boolean).join('  ·  ');
   if(contact) P.push(wp({ t:contact, sz:10, color:'444444', after:tpl==='min'?120:180, rule:tpl!=='min' }));
   const sec = t => P.push(wp({ t, b:true, sz:tpl==='min'?11:12, caps:true, before:180, after:60, rule:tpl==='pro' }));
+  if(b.summary){ sec('Profil'); P.push(wp({ t:b.summary, sz:10.5, after:40 })); }
   const ex=b.exp.filter(e=>e.role||e.comp);
   if(ex.length){ sec('Berufserfahrung');
     ex.forEach(e=>{
