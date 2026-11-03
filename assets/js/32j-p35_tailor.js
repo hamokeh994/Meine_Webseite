@@ -11,7 +11,7 @@
 const TL_SKIP = /^(wir bieten|das bieten wir|ihre vorteile|bewerbung|kontakt|über uns|about us)/i;
 
 const AR_CHARS = /[\u0600-\u06FF]/;
-function tlState(){ if(!S.tl) S.tl = { ad:'', link:'', extra:'', res:null, consent:false, done:false }; return S.tl; }
+function tlState(){ if(!S.tl) S.tl = { ad:'', link:'', extra:'', ok:[], qa:{}, pos:'', firma:'', person:'', edited:{}, res:null, consent:false, done:false }; return S.tl; }
 function tlListDe(a){ return a.length<2 ? (a[0]||'') : a.slice(0,-1).join(', ')+' und '+a[a.length-1]; }
 
 /* ---------- تحليل الإعلان ---------- */
@@ -36,31 +36,38 @@ function tlParseAd(ad){
     }
     if(cur && l.length>6 && l.length<260 && !TL_SKIP.test(l)) cur.push(l.replace(/^[-–•*·▪►\d.)\s]+/,'').trim());
   });
-  return { title:title, company:company, person:person, tasks:tasks.slice(0,10), reqs:reqs.slice(0,12), kws:jdKeywords(ad).filter(k=>!/^(ansprechpartner\w*|frau|herr|kontakt|bewerbung)$/.test(k) && !(person && person.name.toLowerCase().split(/\s+/).indexOf(k)>=0)) };
+  return { title:title, company:company, person:person, tasks:tasks.slice(0,10), reqs:reqs.slice(0,12), kws:jdKeywords(ad).filter(k=>!/^(ansprechpartner\w*|frau|herr|kontakt|bewerbung)$/.test(k)) };
 }
-function tlFactsText(){
+function tlFactsText(parts){
   const t = tlState();
-  return (cvText()+'\n'+(t.extra||'')+'\n'+(S.cv.text||'')).toLowerCase();
+  return (parts.join('\n')+'\n'+(t.extra||'')+'\n'+(S.cv.text||'')+'\n'+(t.ok||[]).join(' ')+'\n'+tlQaOn().map(q=>q.skill+' '+q.line).join(' ')).toLowerCase();
 }
+function tlQaOn(){ const t = tlState(); return TL_QA.filter(q=>t.qa && t.qa[q.id]); }
 
 /* ---------- المحرّك المحلي ---------- */
 function tlLocal(){
   const t = tlState(), p = tlParseAd(t.ad), b = B();
-  const facts = tlFactsText();
+  const unk = [];
+  const tr = x => { const r = tlTr(x); if(r===null){ unk.push(x.trim()); return ''; } return r; };
+  const exp0 = b.exp.filter(e=>e.role||e.comp).map(e=>({ role:tr(e.role||''), company:e.comp||'', city:e.city||'', from:e.from||'', to:e.to||'',
+    bullets:(e.b||'').split(/\n/).map(x=>x.trim()).filter(Boolean).map(tr).filter((x,i,a)=>x && a.indexOf(x)===i) }));
+  const skills0 = b.skills.split(/[,،\n]/).map(x=>x.trim()).filter(Boolean).map(tr).filter(Boolean);
+  const langs = (b.langs||'').split(/\n/).map(x=>x.trim()).filter(Boolean).map(l=>{ const r = tlTrLang(l); if(r===null){ unk.push(l); return ''; } return r; }).filter(Boolean);
+  const facts = tlFactsText([exp0.map(e=>e.role+' '+e.company+' '+e.bullets.join(' ')).join('\n'), skills0.join(' '), langs.join(' ')]);
   /* تطابق مرن: «gabelstaplern» تطابق «gabelstapler» و«deutschkenntnisse» تطابق «deutsch» */
   const fw = (facts.match(/[a-zäöüß]{6,}/g)||[]).filter((w,i,a)=>a.indexOf(w)===i);
   const hit = k => facts.indexOf(k.length>=6 ? k.slice(0, Math.max(5, Math.floor(k.length*.7))) : k)>=0 || fw.some(w=>k.indexOf(w)===0);
   const matched = p.kws.filter(hit), missing = p.kws.filter(k=>!hit(k));
   const score = line => p.kws.filter(k=>line.toLowerCase().indexOf(k)>=0).length;
-  const experience = b.exp.filter(e=>e.role||e.comp).map(e=>({
-    role:e.role||'', company:e.comp||'', city:e.city||'', from:e.from||'', to:e.to||'',
-    bullets:(e.b||'').split(/\n/).map(x=>x.trim()).filter(Boolean).sort((x,y)=>score(y)-score(x))
-  }));
-  const skills = b.skills.split(',').map(s=>s.trim()).filter(Boolean).sort((x,y)=>score(y)-score(x));
+  const experience = exp0.map(e=>({ role:e.role, company:e.company, city:e.city, from:e.from, to:e.to, bullets:e.bullets.slice().sort((x,y)=>score(y)-score(x)) }));
+  const cap = k => k.charAt(0).toUpperCase()+k.slice(1);
+  const have = new Set(skills0.map(x=>x.toLowerCase()));
+  const skills = skills0.slice();
+  (t.ok||[]).map(cap).concat(tlQaOn().map(q=>q.skill).filter(Boolean)).forEach(k=>{ if(!have.has(k.toLowerCase())){ have.add(k.toLowerCase()); skills.push(k); } });
+  skills.sort((x,y)=>score(y)-score(x));
   const w = BW();
-  const langs = (b.langs||'').split(/\n/).map(x=>x.trim()).filter(Boolean);
-  const position = p.title || b.title || w.position || '';
-  const company = p.company || w.firma || '';
+  const position = t.pos || p.title || b.title || '';
+  const company = t.firma || p.company || '';
   const rank = e => e.bullets.reduce((n,x)=>n+score(x),0) + score(e.role);
   const exps = experience.slice().sort((x,y)=>rank(y)-rank(x));
   const top = exps[0];
@@ -88,14 +95,18 @@ function tlLocal(){
   if(langs.length) q2 += (q2?' ':'')+'Meine Sprachkenntnisse: '+tlListDe(langs)+'.';
   if(q2) para.push(q2);
   const extraLat = (t.extra||'').split(/\n/).map(x=>x.trim()).filter(x=>x && !AR_CHARS.test(x) && /[A-Za-zäöüÄÖÜ]{3}/.test(x));
-  if(extraLat.length) para.push(extraLat.slice(0,2).join(' '));
-  para.push('Über eine Einladung zu einem persönlichen Gespräch freue ich mich sehr.'+((w.start||'').trim()?' Ab '+w.start.trim()+' stehe ich Ihnen zur Verfügung.':''));
-  const pr = p.person;
+  (t.extra||'').split(/\n/).filter(x=>AR_CHARS.test(x)).forEach(x=>{ const r = tlTr(x); if(r===null) unk.push(x.trim()); else extraLat.push(r.charAt(r.length-1)==='.'?r:r+'.'); });
+  const qaLines = tlQaOn().map(q=>q.line).filter(Boolean);
+  const tail = extraLat.slice(0,2).concat(qaLines).filter(l=>!/Verfügung/.test(l) && l.indexOf('Vollzeit')<0).filter((x,i,a)=>a.indexOf(x)===i);
+  if(tail.length) para.push(tail.join(' '));
+  const avail = (w.start||'').trim() ? ' Ab '+w.start.trim()+' stehe ich Ihnen zur Verfügung.' : (t.qa&&t.qa.sofort?' Ich stehe Ihnen ab sofort zur Verfügung.':'');
+  para.push('Über eine Einladung zu einem persönlichen Gespräch freue ich mich sehr.'+avail);
+  const pr = (t.person||'').trim() ? (/^(frau|herr)\s+/i.test(t.person.trim()) ? { anrede:/^frau/i.test(t.person.trim())?'Frau':'Herr', name:t.person.trim().replace(/^(frau|herr)\s+/i,'') } : null) : p.person;
   const letter = { subject:'Bewerbung als '+(position||'[Position]')+(t.link?'\nIhre Stellenanzeige: '+t.link:''),
     salutation: pr ? (pr.anrede==='Frau'?'Sehr geehrte Frau ':'Sehr geehrter Herr ')+pr.name+',' : 'Sehr geehrte Damen und Herren,',
     body:para.join('\n\n'), closing:'Mit freundlichen Grüßen' };
   const notes = [];
-  if(AR_CHARS.test(facts)) notes.push('بعض معلوماتك مكتوبة بالعربية. المحرّك المحلي لا يترجم — اكتب الخبرات والمهام والمهارات بالألمانية ليخرج النص سليمًا، أو استخدم الذكاء الاصطناعي إن كان متاحًا.');
+  if(unk.length) notes.push('هذه الأسطر بالعربية ولم نعرف ترجمتها فلم تدخل النص: «'+unk.slice(0,4).join('» · «')+'». اختر ما يناسبها من «مهام جاهزة» أو اكتبها بالألمانية.');
   if(!experience.length) notes.push('لم تُدخل أي خبرة، لذلك الرسالة قصيرة. أضف خبراتك (المسمى، الشركة، المدة، المهام) ثم أعد التوليد.');
   else if(!top.bullets.length) notes.push('أضف مهام كل وظيفة (سطر لكل مهمة) — هي ما يجعل الرسالة مقنعة ومرتبطة بالإعلان.');
   if(!p.company) notes.push('لم نتعرّف على اسم الشركة في الإعلان — اكتبه في صفحة رسالة التقديم.');
@@ -151,9 +162,31 @@ async function tlAI(){
 }
 function tlBusy(b){ ['tlBtnAI','tlBtnLocal'].forEach(id=>{ const x=document.getElementById(id); if(x){ x.disabled=b; x.classList.toggle('loading', b && id==='tlBtnAI'); } }); }
 
+/* المستخدم يؤكد أن كلمة من الإعلان صحيحة عنه ← تُضاف للسيرة وللرسالة، ويُعاد التوليد فورًا */
+function tlToggleOk(k){
+  const t = tlState(); t.ok = t.ok||[];
+  const i = t.ok.indexOf(k); if(i<0) t.ok.push(k); else t.ok.splice(i,1);
+  const y = window.scrollY; t.res = tlLocal(); t.done = false; save(); rerender(); window.scrollTo(0,y);
+}
+function tlOkChips(list, on){
+  return list.map(k=>'<button type="button" class="pill '+(on?'green':'amber')+'" style="cursor:pointer;border:0" onclick="tlToggleOk(\''+esc(k).replace(/'/g,"\\'")+'\')">'+(on?'✓ ':'+ ')+esc(k)+'</button>').join('');
+}
+function tlField(k,v){ const t = tlState(); t[k] = v; t.edited[k] = true; save(); }
+let TLJ = {};
+function tlJobSel(i,id){ TLJ[i] = id; rerender(); }
+function tlTask(i,de){
+  const e = B().exp[i]; const ls = (e.b||'').split(/\n/).map(x=>x.trim()).filter(Boolean);
+  const j = ls.indexOf(de); if(j<0) ls.push(de); else ls.splice(j,1);
+  e.b = ls.join('\n');
+  const job = TL_JOBS.find(x=>x.id===TLJ[i]); if(job && !e.role) e.role = job.de;
+  const y = window.scrollY; save(); rerender(); window.scrollTo(0,y);
+}
+function tlQa(id){ const t = tlState(); t.qa[id] = !t.qa[id]; const y = window.scrollY; if(t.res) t.res = tlLocal(); save(); rerender(); window.scrollTo(0,y); }
 function tlRunLocal(){
   const t = tlState();
   if((t.ad||'').trim().length<60){ toast('الصق نص إعلان الوظيفة كاملًا أولًا'); const el=document.getElementById('tlAd'); if(el) el.focus(); return; }
+  const pp = tlParseAd(t.ad);
+  if(!t.edited.pos) t.pos = pp.title; if(!t.edited.firma) t.firma = pp.company; if(!t.edited.person) t.person = pp.person ? pp.person.anrede+' '+pp.person.name : '';
   const b = B();
   if(!b.exp.some(e=>e.role||e.comp) && !b.skills.trim()) toast('ستكون المسودة قصيرة — أدخل خبراتك ومهاراتك لتحصل على نص كامل');
   t.res = tlLocal(); save(); rerender();
@@ -226,7 +259,11 @@ function tlResult(){
   h += '<div class="note warn">'+ic('alert',18)+'<div><b>راجعها كلمة بكلمة.</b> أنت المسؤول عن صحة كل معلومة قبل إرسالها لأي شركة. لا تضف مهارة أو خبرة غير صحيحة لتطابق الإعلان — ستنكشف في المقابلة.</div></div>';
   if(r.notesAr.length) h += '<div class="note info">'+ic('info',18)+'<div><b>ملاحظات لتحسين النتيجة:</b><ul class="ticks" style="margin-top:6px">'+r.notesAr.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul></div></div>';
   h += '<div><b class="small">كلمات الإعلان الموجودة في معلوماتك</b><div class="row" style="margin-top:6px">'+tlChips(r.keywords.used.slice(0,20),'green')+'</div></div>';
-  h += '<div><b class="small">كلمات مهمة غير مدعومة بمعلوماتك (أضفها فقط إن كانت صحيحة)</b><div class="row" style="margin-top:6px">'+tlChips(r.keywords.missing.slice(0,14),'amber')+'</div></div>';
+  if(!ai){
+    h += '<div class="card tint flat"><b>كلمات مهمة في الإعلان لم نجدها في معلوماتك</b><p class="small muted" style="margin:4px 0 8px">إن كانت الكلمة <b>صحيحة عنك فعلًا</b> (عندك خبرة أو معرفة بها) اضغط عليها — فنكتبها لك في السيرة والرسالة مباشرة. وإن لم تكن صحيحة اتركها.</p>'+
+      '<div class="row" style="flex-wrap:wrap">'+(r.keywords.missing.length?tlOkChips(r.keywords.missing.slice(0,14),false):'<span class="small muted">لا شيء ناقص 👌</span>')+'</div>'+
+      ((t.ok||[]).length?'<p class="small" style="margin:10px 0 6px"><b>أكّدتَ أنها صحيحة</b> (اضغط لإلغائها):</p><div class="row" style="flex-wrap:wrap">'+tlOkChips(t.ok,true)+'</div>':'')+'</div>';
+  } else h += '<div><b class="small">كلمات مهمة غير مدعومة بمعلوماتك (أضفها فقط إن كانت صحيحة)</b><div class="row" style="margin-top:6px">'+tlChips(r.keywords.missing.slice(0,14),'amber')+'</div></div>';
   h += '<div><b class="small">رسالة التقديم (Anschreiben)</b><pre class="tlletter">'+esc(composeLetter(r.letter, BW().firma || r.company, r.positionTitle))+'</pre></div>';
   h += '<div><b class="small">السيرة الذاتية (Lebenslauf)</b><div style="margin-top:6px">'+tlCvPreview(r.cv)+'</div></div>';
   h += '<div class="row" style="flex-wrap:wrap"><button class="btn lg" onclick="tlApply()">'+ic('check',16)+' اعتمدها وجهّز التنزيل</button>'+
@@ -241,6 +278,21 @@ function tlResult(){
 }
 
 /* حقول المعلومات داخل الصفحة نفسها — مرتبطة بمنشئ السيرة (لا نسخ مكرّر) */
+function tlFld(label,k,v,ph){ return '<div class="field"><label>'+esc(label)+'</label><input class="inp" value="'+esc(v||'')+'" placeholder="'+esc(ph)+'" oninput="tlField(\''+k+'\',this.value)"></div>'; }
+function tlJobBox(i,e){
+  const sel = TLJ[i]||''; const job = TL_JOBS.find(x=>x.id===sel);
+  const have = (e.b||'').split(/\n/).map(x=>x.trim());
+  let h = '<details class="acc" style="margin-top:8px"'+(sel?' open':'')+'><summary>اختر مهامك من قائمة جاهزة (بدون كتابة)</summary><div class="body"><div class="field"><label>ما نوع عملك؟</label><select class="inp" onchange="tlJobSel('+i+',this.value)"><option value="">— اختر —</option>'+
+    TL_JOBS.map(j=>'<option value="'+j.id+'"'+(j.id===sel?' selected':'')+'>'+esc(j.ar)+'</option>').join('')+'</select></div>';
+  if(job) h += '<p class="small muted" style="margin:6px 0">اضغط على كل مهمة قمت بها فعلًا:</p><div class="row" style="flex-wrap:wrap">'+
+    job.tasks.map(p=>{ const on = have.indexOf(p[1])>=0; return '<button type="button" class="pill '+(on?'green':'amber')+'" style="cursor:pointer;border:0" onclick="tlTask('+i+',\''+p[1].replace(/'/g,"\\'")+'\')">'+(on?'✓ ':'+ ')+esc(p[0])+'</button>'; }).join('')+'</div>';
+  return h+'</div></details>';
+}
+function tlQaBox(){
+  const t = tlState();
+  return '<div class="card tint flat"><b>أسئلة سريعة — اضغط على ما ينطبق عليك</b><p class="small muted" style="margin:4px 0 8px">كل ما تضغط عليه نكتبه لك بالألمانية في السيرة والرسالة.</p><div class="row" style="flex-wrap:wrap">'+
+    TL_QA.map(q=>{ const on = t.qa && t.qa[q.id]; return '<button type="button" class="pill '+(on?'green':'amber')+'" style="cursor:pointer;border:0" onclick="tlQa(\''+q.id+'\')">'+(on?'✓ ':'+ ')+esc(q.ar)+'</button>'; }).join('')+'</div></div>';
+}
 function tlInfoForm(){
   const b = B();
   let h = '<div class="grid c2">'+
@@ -260,7 +312,7 @@ function tlInfoForm(){
       inpA('من','exp',i,'from',e.from,'MM/JJJJ')+inpA('إلى','exp',i,'to',e.to,'MM/JJJJ / heute')+'</div>'+
       '<div class="field" style="margin-top:10px"><label>المهام التي نفّذتها (سطر لكل مهمة — بالألمانية)</label>'+
       '<textarea class="inp" style="min-height:90px" placeholder="Kommissionierung und Verpackung von Waren&#10;Bedienung von Gabelstaplern" oninput="bArr(\'exp\','+i+',\'b\',this.value)">'+esc(e.b)+'</textarea></div>'+
-      (b.exp.length>1?'<button class="linkbtn" style="margin-top:8px" onclick="bDel(\'exp\','+i+')">احذف هذه الوظيفة</button>':'')+'</div>';
+      tlJobBox(i,e)+(b.exp.length>1?'<button class="linkbtn" style="margin-top:8px" onclick="bDel(\'exp\','+i+')">احذف هذه الوظيفة</button>':'')+'</div>';
   });
   h += '<button class="btn soft sm" onclick="bAdd(\'exp\')">+ أضف وظيفة أخرى</button>';
   h += '<details class="acc" style="margin-top:6px"><summary>التعليم والشهادات</summary><div class="body">';
@@ -273,6 +325,7 @@ function tlInfoForm(){
   h += '<div class="grid c2" style="margin-top:6px">'+
     '<div class="field"><label>المهارات (افصل بفاصلة)</label><textarea class="inp" style="min-height:80px" placeholder="MS Office, SAP, Staplerschein" oninput="bSet(\'skills\',this.value)">'+esc(b.skills)+'</textarea></div>'+
     '<div class="field"><label>اللغات (سطر لكل لغة)</label><textarea class="inp" style="min-height:80px" placeholder="Arabisch – Muttersprache&#10;Deutsch – B1" oninput="bSet(\'langs\',this.value)">'+esc(b.langs)+'</textarea></div></div>';
+  h += tlQaBox();
   h += '<div class="field"><label for="tlExtra">لماذا هذه الوظيفة؟ وأي معلومة صحيحة أخرى (اختياري)</label><textarea class="inp" id="tlExtra" style="min-height:90px" placeholder="Ich möchte in einem Unternehmen mit Ausbildungsmöglichkeiten arbeiten. Ich habe den Führerschein Klasse B." oninput="tlState().extra=this.value;save()">'+esc(tlState().extra)+'</textarea></div>';
   return h;
 }
@@ -286,9 +339,12 @@ SCREENS.tailor = function(){
     '<button class="btn soft" onclick="tlOpenLink()">افتحه</button></div>'+
     '<span class="help">لا يستطيع الموقع قراءة صفحة الإعلان من الرابط تلقائيًا (المواقع تمنع ذلك). افتح الرابط، انسخ نص الإعلان كاملًا والصقه في الخانة التالية. يُحفظ الرابط ويُذكر في رسالتك.</span></div>'+
     '<div class="field"><label for="tlAd">نص الإعلان (Stellenanzeige) — الصقه هنا</label>'+
-    '<textarea class="inp" id="tlAd" style="min-height:200px" placeholder="انسخ نص الإعلان كاملًا: العنوان، المهام، المتطلبات…" oninput="tlState().ad=this.value;save()">'+esc(t.ad)+'</textarea></div></div>';
+    '<textarea class="inp" id="tlAd" style="min-height:200px" placeholder="انسخ نص الإعلان كاملًا: العنوان، المهام، المتطلبات…" oninput="tlState().ad=this.value;save()">'+esc(t.ad)+'</textarea></div>'+
+    '<p class="small muted">نملأ الخانات التالية من الإعلان تلقائيًا بعد الضغط على الزر. عدّلها كما تريد — وما تكتبه هنا يدخل في الرسالة.</p>'+
+    '<div class="grid c2">'+tlFld('الوظيفة المتقدَّم لها','pos',t.pos,'z. B. Lagermitarbeiter')+tlFld('اسم الشركة','firma',t.firma,'z. B. Müller Logistik GmbH')+
+      tlFld('الشخص المسؤول (إن وُجد)','person',t.person,'Frau Schmidt / Herr Meier')+'</div></div>';
   h += '<div class="card pad-lg stack"><h3>٢ · معلوماتك</h3>'+
-    '<p class="small muted">اكتب بالألمانية ما أمكن — المحرّك المحلي يبني النص من كلماتك ولا يترجم. وكل ما تكتبه يُحفظ في «منشئ السيرة» أيضًا.</p>'+tlInfoForm()+'</div>';
+    '<p class="small muted">يمكنك الكتابة بالعربية: نترجم العبارات الشائعة تلقائيًا (وظائف، مهارات، لغات). وما لا نعرفه نخبرك به لتختاره من القوائم الجاهزة أو تكتبه بالألمانية. وكل ما تكتبه أو تختاره يُحفظ في «منشئ السيرة» أيضًا.</p>'+tlInfoForm()+'</div>';
   h += '<div class="card pad-lg stack"><h3>٣ · اكتب سيرتي ورسالتي</h3>'+
     '<div class="row" style="flex-wrap:wrap"><button class="btn lg" id="tlBtnLocal" onclick="tlRunLocal()">'+ic('bolt',16)+' اكتب لي السيرة والرسالة</button>'+
     (KN_AI?'<button class="btn lg" id="tlBtnAI" style="background:var(--green)" onclick="tlAI()">✦ بالذكاء الاصطناعي</button>':'')+'</div>'+
