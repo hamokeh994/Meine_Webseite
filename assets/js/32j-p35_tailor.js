@@ -279,13 +279,23 @@ function tlResult(){
 
 /* حقول المعلومات داخل الصفحة نفسها — مرتبطة بمنشئ السيرة (لا نسخ مكرّر) */
 function tlFld(label,k,v,ph){ return '<div class="field"><label>'+esc(label)+'</label><input class="inp" value="'+esc(v||'')+'" placeholder="'+esc(ph)+'" oninput="tlField(\''+k+'\',this.value)"></div>'; }
+function tlSkillTog(de){
+  const b = B(), ls = b.skills.split(/[,،\n]/).map(x=>x.trim()).filter(Boolean);
+  const j = ls.findIndex(x=>x.toLowerCase()===de.toLowerCase()); if(j<0) ls.push(de); else ls.splice(j,1);
+  b.skills = ls.join(', '); const y = window.scrollY; save(); rerender(); window.scrollTo(0,y);
+}
 function tlJobBox(i,e){
   const sel = TLJ[i]||''; const job = TL_JOBS.find(x=>x.id===sel);
   const have = (e.b||'').split(/\n/).map(x=>x.trim());
-  let h = '<details class="acc" style="margin-top:8px"'+(sel?' open':'')+'><summary>اختر مهامك من قائمة جاهزة (بدون كتابة)</summary><div class="body"><div class="field"><label>ما نوع عملك؟</label><select class="inp" onchange="tlJobSel('+i+',this.value)"><option value="">— اختر —</option>'+
-    TL_JOBS.map(j=>'<option value="'+j.id+'"'+(j.id===sel?' selected':'')+'>'+esc(j.ar)+'</option>').join('')+'</select></div>';
-  if(job) h += '<p class="small muted" style="margin:6px 0">اضغط على كل مهمة قمت بها فعلًا:</p><div class="row" style="flex-wrap:wrap">'+
-    job.tasks.map(p=>{ const on = have.indexOf(p[1])>=0; return '<button type="button" class="pill '+(on?'green':'amber')+'" style="cursor:pointer;border:0" onclick="tlTask('+i+',\''+p[1].replace(/'/g,"\\'")+'\')">'+(on?'✓ ':'+ ')+esc(p[0])+'</button>'; }).join('')+'</div>';
+  const sk = B().skills.split(/[,،\n]/).map(x=>x.trim().toLowerCase());
+  let h = '<details class="acc" style="margin-top:8px"'+(sel?' open':'')+'><summary>اختر مهامك من قائمة جاهزة (بدون كتابة)</summary><div class="body"><div class="field"><label>ما هي مهنتك؟</label><select class="inp" onchange="tlJobSel('+i+',this.value)"><option value="">— اختر مهنتك —</option>'+
+    TL_CATS.map(c=>'<optgroup label="'+esc(c)+'">'+TL_JOBS.filter(j=>j.cat===c).map(j=>'<option value="'+j.id+'"'+(j.id===sel?' selected':'')+'>'+esc(j.ar)+'</option>').join('')+'</optgroup>').join('')+'</select></div>';
+  if(job){
+    h += '<p class="small muted" style="margin:6px 0"><b>المهام:</b> اضغط على كل مهمة قمت بها فعلًا</p><div class="row" style="flex-wrap:wrap">'+
+      job.tasks.map(p=>{ const on = have.indexOf(p[1])>=0; return '<button type="button" class="pill '+(on?'green':'amber')+'" style="cursor:pointer;border:0" onclick="tlTask('+i+',\''+p[1].replace(/'/g,"\\'")+'\')">'+(on?'✓ ':'+ ')+esc(p[0])+'</button>'; }).join('')+'</div>'+
+      '<p class="small muted" style="margin:10px 0 6px"><b>المهارات والشهادات:</b> اضغط على ما تملكه فعلًا</p><div class="row" style="flex-wrap:wrap">'+
+      job.skills.map(p=>{ const on = sk.indexOf(p[1].toLowerCase())>=0; return '<button type="button" class="pill '+(on?'green':'amber')+'" style="cursor:pointer;border:0" onclick="tlSkillTog(\''+p[1].replace(/'/g,"\\'")+'\')">'+(on?'✓ ':'+ ')+esc(p[0])+'</button>'; }).join('')+'</div>';
+  }
   return h+'</div></details>';
 }
 function tlQaBox(){

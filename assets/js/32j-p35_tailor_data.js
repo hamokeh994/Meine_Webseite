@@ -2,7 +2,7 @@
 /* بيانات أداة «سيرة ورسالة من إعلان»: وظائف ومهام جاهزة، أسئلة نعم/لا، وقاموس عربي ← ألماني.
    الألمانية هنا جمل شائعة في السير الذاتية؛ الشخص هو من يختار ما ينطبق عليه فقط. */
 
-const TL_JOBS = [
+const TL_JOBS0 = [
   { id:'lager', ar:'عامل مستودع', de:'Lagerhelfer', tasks:[
     ['استلام البضائع وفحصها','Wareneingang prüfen'], ['تجهيز الطلبات','Kommissionierung von Waren'], ['تغليف البضائع','Verpackung von Waren'],
     ['تحميل وتفريغ الشاحنات','Be- und Entladen von LKW'], ['قيادة رافعة شوكية','Bedienung von Gabelstaplern'], ['جرد المخزون','Durchführung von Inventuren'],
@@ -38,6 +38,11 @@ const TL_JOBS = [
     ['الرد على الهاتف والبريد','Telefon- und E-Mail-Korrespondenz'], ['إدخال البيانات','Dateneingabe und Datenpflege'], ['إدارة المواعيد','Terminplanung und Terminkoordination'],
     ['إعداد الفواتير','Erstellen von Rechnungen'], ['الأرشفة وتنظيم الملفات','Ablage und Archivierung von Dokumenten']], skills:[['برامج أوفيس','MS Office'],['التنظيم','Organisationsfähigkeit']] }
 ];
+
+const TL_CAT0 = { lager:'لوجستيك ونقل', fahrer:'لوجستيك ونقل', kueche:'مطاعم وضيافة', reinigung:'خدمات وجمال', verkauf:'تجارة وبيع', bau:'بناء وحرف', pflege:'صحة ورعاية', service:'مطاعم وضيافة', elektro:'بناء وحرف', kfz:'بناء وحرف', buero:'مكاتب وإدارة' };
+TL_JOBS0.forEach(j=>{ j.cat = TL_CAT0[j.id]; });
+const TL_JOBS = TL_JOBS0.concat(typeof TL_JOBS_X!=='undefined' ? TL_JOBS_X : []);
+const TL_CATS = TL_JOBS.map(j=>j.cat).filter((c,i,a)=>a.indexOf(c)===i);
 
 /* أسئلة سريعة: «نعم» تضيف المهارة للسيرة والجملة للرسالة */
 const TL_QA = [
