@@ -178,6 +178,8 @@ function mailBody(o, n){
     'Gerne sende ich Ihnen meinen Lebenslauf zu.\n\n'+
     'Vielen Dank für Ihre Zeit.\nMit freundlichen Grüßen\n'+n;
 }
+/* بريد فُحص ظهوره على الموقع الرسمي للمنظمة (نوفمبر 2026). الباقي لم نستطع تأكيده، فنُنبّه المستخدم. */
+const ORG_MAIL_OK = ['volunta_info','amigos','ice','sci','via','icja','icja_bew','adra'];
 let MDO = null;
 function mailDraft(id){
   const o=ORGS.find(x=>x.id===id); if(!o) return; MDO = o;
@@ -186,6 +188,7 @@ function mailDraft(id){
     '<p class="small muted" style="margin:6px 0 10px">الرسالة جاهزة بالألمانية. <b>غيّر اسمك فقط</b> ثم أرسلها.</p>'+
     '<div class="field"><label>اسمك الكامل</label><input class="inp" id="mdName" value="'+esc(n)+'" placeholder="Vor- und Nachname" oninput="mailUpd()"></div>'+
     '<p class="small" style="margin-top:8px">إلى: <b dir="ltr">'+esc(o.e)+'</b></p>'+
+    (ORG_MAIL_OK.indexOf(o.id)<0?'<div class="note warn">'+ic('alert',18)+'<div>لم نستطع تأكيد هذا البريد من موقع المنظمة الرسمي. إن رجعت رسالتك بخطأ، راسلهم من <a href="'+esc(o.u)+'" target="_blank" rel="noopener noreferrer">موقعهم الرسمي</a>.</div></div>':'')+
     '<pre id="mdPre" style="white-space:pre-wrap; direction:ltr; text-align:left; font-family:var(--font-lat); font-size:.82rem; line-height:1.7; background:var(--surface-3); border:1px solid var(--border); border-radius:12px; padding:14px; margin-top:10px">'+esc(mailBody(o,n))+'</pre>'+
     '<div class="row" style="margin-top:14px; flex-wrap:wrap">'+
     '<a class="btn" id="mdSend" href="mailto:'+esc(o.e)+'?subject='+encodeURIComponent('Anfrage Freiwilligendienst')+'&body='+encodeURIComponent(mailBody(o,n))+'">'+ic('mailic',15)+' افتح بريدي وأرسل</a>'+
