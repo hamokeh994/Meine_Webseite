@@ -161,16 +161,14 @@ function orgCard(o, rec){
     '<div class="why"><b>مناسبة لـ:</b> '+esc(o.f)+'</div>'+
   '</div><div class="foot">'+
     '<a class="btn sm" href="'+esc(o.u)+'" target="_blank" rel="noopener noreferrer">الموقع الرسمي '+ic('ext',13)+'</a>'+
-    '<a class="btn ghost sm" href="mailto:'+esc(o.e)+'?subject='+encodeURIComponent('Anfrage Freiwilligendienst')+'">'+ic('mailic',13)+' راسلهم</a>'+
+    '<button class="btn soft sm" onclick="mailDraft(\''+o.id+'\')">'+ic('mailic',13)+' ابعت إيميل جاهز</button>'+
     '<button class="btn ghost sm" onclick="copyText(\''+js(o.e)+'\',\'تم نسخ البريد\')">انسخ البريد</button>'+
-    '<button class="btn ghost sm" onclick="mailDraft(\''+o.id+'\')">مسودة إيميل</button>'+
   '</div></article>';
 }
-function mailDraft(id){
-  const o=ORGS.find(x=>x.id===id); if(!o) return;
-  const n=userName()||'[الاسم]';
+function mailBody(o, n){
+  n = (n||'').trim() || '[Ihr Name]';
   const lvl=(S.a.lang.de&&S.a.lang.de!=='unknown')?S.a.lang.de:'A2';
-  const body='Sehr geehrte Damen und Herren,\n\n'+
+  return 'Sehr geehrte Damen und Herren,\n\n'+
     'mein Name ist '+n+' und ich interessiere mich sehr für einen Freiwilligendienst bei '+o.n+'.\n'+
     'Mein Deutschniveau ist '+lvl+'. Ich suche '+(o.t==='camp'?'ein kurzes Workcamp':(o.t==='inland'?'ein FSJ/BFD in Deutschland':'einen internationalen Freiwilligendienst (weltwärts/IJFD)'))+'.\n\n'+
     'Könnten Sie mir bitte mitteilen:\n'+
@@ -179,13 +177,25 @@ function mailDraft(id){
     '- Gibt es eine finanzielle Unterstützung oder Unterkunft?\n\n'+
     'Gerne sende ich Ihnen meinen Lebenslauf zu.\n\n'+
     'Vielen Dank für Ihre Zeit.\nMit freundlichen Grüßen\n'+n;
-  openSheet('<h3>مسودة إيميل إلى '+esc(o.n)+'</h3>'+
-    '<p class="small muted" style="margin-top:6px">نص قصير وواضح بالألمانية — عدّله قبل الإرسال، ولا تكتب أي معلومة غير صحيحة عنك.</p>'+
-    '<pre style="white-space:pre-wrap; direction:ltr; text-align:left; font-family:var(--font-lat); font-size:.82rem; line-height:1.7; background:var(--surface-3); border:1px solid var(--border); border-radius:12px; padding:14px; margin-top:12px; max-height:44vh; overflow:auto">'+esc(body)+'</pre>'+
-    '<div class="row" style="margin-top:14px">'+
-    '<a class="btn" href="mailto:'+esc(o.e)+'?subject='+encodeURIComponent('Anfrage Freiwilligendienst')+'&body='+encodeURIComponent(body)+'">افتح بريدك بالرسالة</a>'+
-    '<button class="btn soft" onclick="copyText(\''+js(body)+'\',\'تم نسخ الرسالة\')">انسخ النص</button>'+
+}
+let MDO = null;
+function mailDraft(id){
+  const o=ORGS.find(x=>x.id===id); if(!o) return; MDO = o;
+  const n=userName();
+  openSheet('<h3>إيميل إلى '+esc(o.n)+'</h3>'+
+    '<p class="small muted" style="margin:6px 0 10px">الرسالة جاهزة بالألمانية. <b>غيّر اسمك فقط</b> ثم أرسلها.</p>'+
+    '<div class="field"><label>اسمك الكامل</label><input class="inp" id="mdName" value="'+esc(n)+'" placeholder="Vor- und Nachname" oninput="mailUpd()"></div>'+
+    '<p class="small" style="margin-top:8px">إلى: <b dir="ltr">'+esc(o.e)+'</b></p>'+
+    '<pre id="mdPre" style="white-space:pre-wrap; direction:ltr; text-align:left; font-family:var(--font-lat); font-size:.82rem; line-height:1.7; background:var(--surface-3); border:1px solid var(--border); border-radius:12px; padding:14px; margin-top:10px">'+esc(mailBody(o,n))+'</pre>'+
+    '<div class="row" style="margin-top:14px; flex-wrap:wrap">'+
+    '<a class="btn" id="mdSend" href="mailto:'+esc(o.e)+'?subject='+encodeURIComponent('Anfrage Freiwilligendienst')+'&body='+encodeURIComponent(mailBody(o,n))+'">'+ic('mailic',15)+' افتح بريدي وأرسل</a>'+
+    '<button class="btn soft" onclick="copyText(mailBody(MDO,document.getElementById(\'mdName\').value),\'تم نسخ الرسالة\')">انسخ الرسالة</button>'+
     '<button class="btn ghost" onclick="closeSheet()">إغلاق</button></div>');
+}
+function mailUpd(){
+  const n = document.getElementById('mdName').value;
+  document.getElementById('mdPre').textContent = mailBody(MDO,n);
+  document.getElementById('mdSend').href = 'mailto:'+MDO.e+'?subject='+encodeURIComponent('Anfrage Freiwilligendienst')+'&body='+encodeURIComponent(mailBody(MDO,n));
 }
 
 /* ================= الإقامة والتأشيرات ================= */
