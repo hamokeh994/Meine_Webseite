@@ -20,9 +20,22 @@ function analyzeCV(text){
   if(email) good.push('البريد الإلكتروني موجود وقابل للقراءة آليًا'); else { bad.push('لا يوجد بريد إلكتروني قابل للقراءة — بدونه قد لا يصلك رد أصلًا'); score-=14; }
   if(phone) good.push('رقم الهاتف موجود'); else { warn.push('أضف رقم هاتف بصيغة دولية: ‎+49…'); score-=8; }
 
-  const dates=(t.match(/((0?[1-9]|1[0-2])[./](19|20)\d{2})|((19|20)\d{2}\s?[–\-—]\s?((19|20)\d{2}|heute|jetzt|present))/gi)||[]);
-  if(dates.length>=3) good.push('التواريخ مكتوبة بصيغة واضحة ومتكررة (MM/YYYY)');
-  else { warn.push('التواريخ غير واضحة أو قليلة — استخدم صيغة موحّدة مثل 09/2021 – 08/2024 لكل محطة'); score-=10; }
+  /* التواريخ: نفحص الصيغ المستخدمة، لا وجودها فقط */
+  const DT_FORMS = [
+    ['MM/JJJJ', /\b(0?[1-9]|1[0-2])\/(19|20)\d{2}\b/g],
+    ['MM.JJJJ', /\b(0?[1-9]|1[0-2])\.(19|20)\d{2}\b/g],
+    ['TT.MM.JJJJ', /\b\d{1,2}\.\d{1,2}\.(19|20)\d{2}\b/g],
+    ['MM-JJJJ', /\b(0?[1-9]|1[0-2])-(19|20)\d{2}\b/g],
+    ['اسم الشهر + السنة (مثل Januar 2020)', /\b(jan|feb|mär|mar|apr|mai|jun|jul|aug|sep|okt|nov|dez)[a-zäöü]*\.?\s+(19|20)\d{2}\b/gi]
+  ];
+  const tDates = t.replace(/(geburtsdatum|geboren(?: am)?|born|date of birth)[^\n]*/gi,'');
+  const usedForms = DT_FORMS.map(f=>({n:f[0], c:(tDates.match(f[1])||[]).length})).filter(x=>x.c>0);
+  const rangeCnt = (t.match(/((0?[1-9]|1[0-2])[./]|\b)(19|20)\d{2}\s*[–\-—]\s*(((0?[1-9]|1[0-2])[./])?(19|20)\d{2}|heute|jetzt|aktuell|present)/gi)||[]).length;
+  const dateCnt = usedForms.reduce((n,x)=>n+x.c,0) + (rangeCnt && !usedForms.length ? rangeCnt : 0);
+  const mixedDates = usedForms.length>1;
+  if(dateCnt<3){ warn.push('التواريخ غير واضحة أو قليلة — استخدم صيغة موحّدة مثل 09/2021 – 08/2024 لكل محطة'); score-=10; }
+  else if(mixedDates){ warn.push('التواريخ مكتوبة بأكثر من صيغة ('+usedForms.map(x=>x.n).join(' و ')+') — وحّدها كلها على MM/JJJJ. اختلاف الصيغ يربك الأنظمة ويبدو إهمالًا للقارئ'); score-=10; }
+  else good.push('التواريخ بصيغة موحّدة ('+usedForms[0].n+')');
 
   const years=(t.match(/(19|20)\d{2}/g)||[]).map(Number);
   if(years.length>=4){
@@ -31,6 +44,22 @@ function analyzeCV(text){
     if(inc>0 && dec>0 && Math.min(inc,dec)/Math.max(inc,dec) > .55){ warn.push('ترتيب التواريخ يبدو غير منتظم — اختر ترتيبًا واحدًا (الأحدث أولًا هو الأشيع في ألمانيا) والتزم به'); score-=6; }
     else good.push('التسلسل الزمني يبدو منتظمًا');
   }
+  /* فجوات زمنية بين المحطات (أكثر من 6 أشهر) — يسألون عنها في المقابلة */
+  const spans=[]; const rg=/(?:(0?[1-9]|1[0-2])[./])?((?:19|20)\d{2})\s*[–\-—]\s*(?:(?:(0?[1-9]|1[0-2])[./])?((?:19|20)\d{2})|heute|jetzt|aktuell|present)/gi; let gm;
+  const nowD=new Date();
+  while((gm=rg.exec(t))){ const a=+gm[2]*12+((+gm[1]||1)-1); const b=gm[4]? (+gm[4]*12+((+gm[3]||12)-1)) : nowD.getFullYear()*12+nowD.getMonth(); spans.push([a,b]); }
+  if(spans.length>=2){
+    spans.sort((x,y)=>x[0]-y[0]); let gap=0;
+    for(let i=1;i<spans.length;i++){ const g=spans[i][0]-spans[i-1][1]; if(g>6) gap=Math.max(gap,g); }
+    if(gap>6){ warn.push('توجد فجوة زمنية نحو '+gap+' شهرًا بين محطتين — اكتب سببها بسطر قصير (دورة لغة، رعاية عائلية، هجرة…) بدل تركها فارغة'); score-=6; }
+  }
+  const sumWords = (t.match(/\b(profil|kurzprofil|über mich|zusammenfassung|summary)\b/i)||[]).length;
+  if(!sumWords) warn.push('لا يوجد ملخص قصير (Profil) في الأعلى — جملتان تقولان من أنت وما تبحث عنه تجعل القارئ يكمل');
+  const bulletLines = lines.filter(l=>/^[-•*·–—▪]/.test(l));
+  const withNum = bulletLines.filter(l=>/\d/.test(l)).length;
+  if(bulletLines.length>=3 && withNum===0){ warn.push('لا توجد أرقام ولا نتائج في مهامك (مثل: «50 طلبية يوميًا»، «فريق من 6 أشخاص») — الأرقام تقنع أكثر من الأوصاف'); score-=5; }
+  if(/(^|\s)(ich)\s/i.test(t) && lines.some(l=>/^(ich)\s/i.test(l))){ warn.push('تبدأ بعض الأسطر بـ«Ich» — في السيرة الألمانية تُكتب المهام بلا ضمير (مثال: «Kommissionierung von Waren»)'); score-=4; }
+  if(/verantwortlich für|zuständig für|tätigkeiten:|aufgaben:/i.test(t) && bulletLines.length<3){ warn.push('عبارات مثل «Verantwortlich für» دون تفاصيل ضعيفة — اكتب ما فعلته بالتحديد'); score-=3; }
 
   const deHits = DE_COMMON.reduce((n,w)=> n + (low.split(new RegExp('\\b'+w+'\\b','g')).length-1), 0);
   const deRatio = words.length? deHits/words.length : 0;
@@ -58,7 +87,8 @@ function analyzeCV(text){
   if(/foto|photo|bild/i.test(low)) warn.push('انتبه: الصورة ليست إلزامية. إذا استخدمتها، لا تضع أي معلومة مهمة داخل الصورة لأن الأنظمة لا تقرؤها');
 
   score=Math.max(25, Math.min(100, Math.round(score)));
-  return { score, good, warn, bad, sections, words:words.length, email:!!email, phone:!!phone };
+  const top = bad.concat(warn.filter(w=>!/Persönliche Daten|الصورة ليست إلزامية/.test(w))).slice(0,3);
+  return { score, good, warn, bad, top, mixedDates, sections, words:words.length, email:!!email, phone:!!phone };
 }
 
 /* ================= شاشة الـCV ================= */
@@ -125,11 +155,14 @@ function cvAnalyzeUI(){
   if(a){
     h += '<div class="card pad-lg"><div class="scorewrap">'+ring(a.score)+
       '<div><h3>نتيجة الـCV</h3><p class="small muted">'+esc(S.cv.fileName||'نص ملصوق')+' · '+num(a.words)+' كلمة</p></div></div>';
+    if(a.top && a.top.length) h += '<div class="note warn" style="margin-top:14px">'+ic('alert',17)+'<div><b>ابدأ بهذه '+(a.top.length===1?'النقطة':'النقاط')+' أولًا:</b><ol style="margin:6px 0 0; padding-inline-start:20px">'+a.top.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div></div>';
     if(a.good.length) h += '<div style="margin-top:16px"><div class="pill green">نقاط قوية</div><ul class="ticks" style="margin-top:10px">'+a.good.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
     if(a.warn.length) h += '<div style="margin-top:16px"><div class="pill amber">تحسينات</div><ul class="ticks warn" style="margin-top:10px">'+a.warn.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
     if(a.bad.length)  h += '<div style="margin-top:16px"><div class="pill red">مشاكل مهمة</div><ul class="ticks bad" style="margin-top:10px">'+a.bad.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
-    h += '<div class="row" style="margin-top:18px"><button class="btn" onclick="CVTAB=\'match\';rerender()">خصّصها لإعلان وظيفة</button>'+
-      '<button class="btn ghost" onclick="CVTAB=\'build\';rerender()">ابنِ نسخة متوافقة مع ATS</button></div></div>';
+    h += '<div class="card tint flat" style="margin-top:18px"><b>أصلح السيرة دفعة واحدة</b><p class="small muted" style="margin:4px 0 10px">نقرأ سيرتك ونعيد كتابتها بقالب ألماني نظيف (Arial، عناوين قياسية، تواريخ موحّدة MM/JJJJ) — فتحصل على Word وPDF جاهزين. لا نضيف أي معلومة من عندنا.</p>'+
+      '<button class="btn lg block" onclick="cvImport()">'+ic('check',16)+' حسّن سيرتي وأنشئ نسخة احترافية</button></div>'+
+      '<div class="row" style="margin-top:14px"><button class="btn ghost" onclick="go(\'tailor\')">خصّصها لإعلان وظيفة (سيرة + رسالة)</button>'+
+      '<button class="btn ghost" onclick="CVTAB=\'build\';rerender()">ابنِ سيرة من الصفر</button></div></div>';
     h += '<div class="note warn">'+ic('alert',18)+'<div><b>ما لا يستطيع هذا التحليل رؤيته:</b> التنسيق البصري (أعمدة، صور، أيقونات، خطوط غير قياسية) والأخطاء الإملائية الدقيقة. التحليل يفحص النص المستخرج وبنيته فقط. ولا يوجد ما يُسمى «متوافق 100% مع كل ATS» — الأنظمة تختلف؛ الهدف هو <span class="de">gute ATS-Lesbarkeit</span>: قابلية قراءة عالية.</div></div>';
   }
   h += '<div class="card"><h3 style="margin-bottom:10px">قواعد الـCV القابل للقراءة آليًا</h3><div class="grid c2">'+
@@ -212,6 +245,156 @@ function cvMatchUI(){
 }
 function runMatch(){ S.jd=(document.getElementById('jd')||{}).value||''; save(); rerender(); }
 
+/* ================= توحيد التواريخ: كل التواريخ في السيرة بصيغة واحدة MM/JJJJ (والحالية heute) ================= */
+const CV_MONTHS = {
+  jan:1,januar:1,january:1,'يناير':1,'كانون الثاني':1,'كانون ثاني':1,
+  feb:2,februar:2,february:2,'فبراير':2,'شباط':2,
+  mar:3,'mär':3,maerz:3,'märz':3,march:3,'مارس':3,'آذار':3,'اذار':3,
+  apr:4,april:4,'أبريل':4,'ابريل':4,'نيسان':4,
+  mai:5,may:5,'مايو':5,'أيار':5,'ايار':5,
+  jun:6,juni:6,june:6,'يونيو':6,'حزيران':6,
+  jul:7,juli:7,july:7,'يوليو':7,'تموز':7,
+  aug:8,august:8,'أغسطس':8,'اغسطس':8,'آب':8,'اب':8,
+  sep:9,sept:9,september:9,'سبتمبر':9,'أيلول':9,'ايلول':9,
+  okt:10,oct:10,oktober:10,october:10,'أكتوبر':10,'اكتوبر':10,'تشرين الأول':10,'تشرين الاول':10,
+  nov:11,november:11,'نوفمبر':11,'تشرين الثاني':11,'تشرين ثاني':11,
+  dez:12,dec:12,dezember:12,december:12,'ديسمبر':12,'كانون الأول':12,'كانون الاول':12
+};
+const CV_NOW = /^(heute|jetzt|aktuell|derzeit|laufend|gegenwart|present|now|current|bis heute|bis jetzt|bis dato|الآن|الان|حتى الآن|حتى الان|حاليا|حاليًا|إلى الآن|الى الان|لليوم|الحين)$/i;
+function cvDt(s){
+  let v = String(s==null?'':s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[–—]/g,'-').trim();
+  if(!v) return '';
+  if(CV_NOW.test(v)) return 'heute';
+  const mm = n => (n<10?'0':'')+n, ok = n => n>=1 && n<=12;
+  let m;
+  if((m=v.match(/^(\d{1,2})\s*[./\-\s]\s*((?:19|20)\d{2})$/)) && ok(+m[1])) return mm(+m[1])+'/'+m[2];
+  if((m=v.match(/^((?:19|20)\d{2})\s*[./\-]\s*(\d{1,2})$/)) && ok(+m[2])) return mm(+m[2])+'/'+m[1];
+  if((m=v.match(/^(\d{1,2})\s*[./\-]\s*(\d{1,2})\s*[./\-]\s*((?:19|20)\d{2})$/)) && ok(+m[2])) return mm(+m[2])+'/'+m[3];
+  if((m=v.match(/^((?:19|20)\d{2})\s*[./\-]\s*(\d{1,2})\s*[./\-]\s*(\d{1,2})$/)) && ok(+m[2])) return mm(+m[2])+'/'+m[1];
+  if((m=v.match(/^(?:\d{1,2}\.?\s+)?([^\d,]+?)\.?\s*,?\s*((?:19|20)\d{2})$/))){
+    const k = m[1].trim().toLowerCase().replace(/\.$/,'').replace(/^ال/,'');
+    const n = CV_MONTHS[k] || CV_MONTHS[m[1].trim().toLowerCase().replace(/\.$/,'')];
+    if(n) return mm(n)+'/'+m[2];
+  }
+  if(/^(19|20)\d{2}$/.test(v)) return v;
+  return String(s).trim();
+}
+/* تاريخ الميلاد: TT.MM.JJJJ */
+function cvBirth(s){
+  let v = String(s==null?'':s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim(), m;
+  if(!v) return '';
+  const p = n => (n<10?'0':'')+n;
+  if((m=v.match(/^(\d{1,2})\s*[./\-]\s*(\d{1,2})\s*[./\-]\s*((?:19|20)\d{2})$/)) && +m[2]<=12 && +m[1]<=31) return p(+m[1])+'.'+p(+m[2])+'.'+m[3];
+  if((m=v.match(/^((?:19|20)\d{2})\s*[./\-]\s*(\d{1,2})\s*[./\-]\s*(\d{1,2})$/)) && +m[2]<=12 && +m[3]<=31) return p(+m[3])+'.'+p(+m[2])+'.'+m[1];
+  if((m=v.match(/^(\d{1,2})\.?\s+([^\d,]+?)\.?\s*,?\s*((?:19|20)\d{2})$/))){
+    const n = CV_MONTHS[m[2].trim().toLowerCase().replace(/\.$/,'')];
+    if(n && +m[1]<=31) return p(+m[1])+'.'+p(n)+'.'+m[3];
+  }
+  return v;
+}
+function cvRange(from,to){
+  const a = cvDt(from), b = cvDt(to);
+  return a && b ? a+' – '+b : (a||b||'');
+}
+/* حقل تاريخ: عند مغادرته يُكتب بالصيغة الموحّدة فورًا */
+function inpD(label,arr,i,k,v,ph){
+  return '<div class="field"><label>'+esc(label)+'</label><input class="inp" value="'+esc(cvDt(v))+'" placeholder="'+esc(ph||'')+'" oninput="bArr(\''+arr+'\','+i+',\''+k+'\',this.value)" onchange="var d=cvDt(this.value);this.value=d;bArr(\''+arr+'\','+i+',\''+k+'\',d)"></div>';
+}
+
+/* ================= من نص السيرة المرفوعة إلى بيانات المنشئ (قراءة تقريبية — المستخدم يراجع) ================= */
+function cvParse(text){
+  const raw = String(text||'').split(/\r?\n/).map(l=>l.replace(/\s+$/,'').replace(/^\s+/,''));
+  const SEC = [
+    ['pers', /^(persönliche daten|personal data|personalien|persönliches|kontakt(?:daten)?|personal details|البيانات الشخصية)$/i],
+    ['profile', /^(profil|kurzprofil|über mich|zusammenfassung|summary|about me|berufsprofil|ملخص)$/i],
+    ['exp', /^(berufserfahrung|berufliche erfahrung|beruflicher werdegang|arbeitserfahrung|praktische erfahrung|werdegang|work experience|professional experience|experience|الخبرة المهنية|الخبرة)$/i],
+    ['edu', /^(ausbildung|bildung|schulbildung|bildungsweg|schulische ausbildung|studium|akademische ausbildung|education|weiterbildung|fortbildungen?|zertifikate|التعليم)$/i],
+    ['skills', /^(kenntnisse|edv-?kenntnisse|it-?kenntnisse|fachkenntnisse|weitere kenntnisse|fähigkeiten|kompetenzen|skills|المهارات)$/i],
+    ['lang', /^(sprachen|sprachkenntnisse|languages|اللغات)$/i],
+    ['other', /^(weitere angaben|sonstiges|interessen|hobbys?|hobbies|referenzen|zusätzliche angaben|persönliche interessen)$/i]
+  ];
+  const DT = '(?:(?:0?[1-9]|1[0-2])\\s*[./]\\s*(?:19|20)\\d{2}|(?:19|20)\\d{2}|[A-Za-zÄÖÜäöüß]{3,10}\\.?\\s+(?:19|20)\\d{2}|heute|jetzt|aktuell|present|derzeit|laufend|gegenwart)';
+  const RANGE = new RegExp('^(?:seit\\s+)?('+DT+')\\s*(?:[-–—]|bis|to)\\s*('+DT+')\\s*[:,\\-–—|]?\\s*(.*)$','i');
+  const SINGLE = new RegExp('^(?:seit\\s+)?('+DT+')\\s*[:,\\-–—|]?\\s*(.*)$','i');
+  const headOf = l => { const k = l.replace(/[:：]\s*$/,'').replace(/^[#*\-\s]+|[*\s]+$/g,'').trim(); if(k.length>40||/\d/.test(k)) return null; const h = SEC.find(x=>x[1].test(k)); return h?h[0]:null; };
+  const out = emptyB(); out.exp=[]; out.edu=[];
+  const email=(text.match(/[\w.+-]+@[\w-]+\.[\w.]{2,}/)||[])[0]; if(email) out.email=email;
+  const phone=(text.match(/(\+?\d[\d\s\-/()]{7,}\d)/)||[])[0]; if(phone && !/^(19|20)\d{2}/.test(phone.trim())) out.phone=phone.trim();
+  const bd=(text.match(/(?:geburtsdatum|geboren(?: am)?|born)[:\s]*([0-9]{1,2}[./-][0-9]{1,2}[./-](?:19|20)\d{2})/i)||[])[1]; if(bd) out.birth=cvBirth(bd);
+  const addrL = raw.find(l=>/\b\d{5}\s+[A-ZÄÖÜ][\wäöüß\-]+/.test(l) && !/@/.test(l) && l.length<90);
+  if(addrL) out.addr = addrL.replace(/^(adresse|anschrift|wohnort)[:\s]*/i,'').trim();
+  /* الاسم والمسمى: أول سطرين نظيفين قبل أي عنوان قسم */
+  const pre=[]; for(const l of raw){ if(!l) continue; if(headOf(l)) break; if(/^lebenslauf$|^curriculum vitae$|^cv$/i.test(l)) continue; pre.push(l); if(pre.length>=6) break; }
+  const nameL = pre.find(l=>/^[A-Za-zÄÖÜäöüßéèçñ.'\- ]{4,45}$/.test(l) && l.trim().split(/\s+/).length>=2 && l.trim().split(/\s+/).length<=4);
+  if(nameL) out.name = nameL.trim();
+  const titleL = pre.find(l=>l!==nameL && !/[@\d]/.test(l) && l.length<=60 && /[A-Za-zÄÖÜäöüß]{4}/.test(l));
+  if(titleL) out.title = titleL.trim();
+
+  let cur = null, ent = null; const sections = {};
+  const flush = () => { ent = null; };
+  raw.forEach(l=>{
+    if(!l) { return; }
+    const h = headOf(l);
+    if(h){ cur = h; sections[h] = sections[h]||[]; flush(); return; }
+    if(!cur) return;
+    sections[cur].push(l);
+  });
+  const isBullet = l => /^[-•*·–—▪►✓]\s*/.test(l);
+  const clean = l => l.replace(/^[-•*·–—▪►✓]\s*/,'').trim();
+  const splitCity = s => { const p = s.split(/\s*,\s*/); return { a:p[0]||'', b:p.slice(1).join(', ') }; };
+  const build = (lines, kind) => {
+    const list = []; let e = null;
+    lines.forEach(l=>{
+      const m = l.match(RANGE) || (kind==='edu' ? l.match(SINGLE) : null);
+      if(m && !isBullet(l)){
+        e = { from:m[1], to:m.length===4?m[2]:'', rest:(m.length===4?m[3]:m[2])||'', nb:[], bl:[] }; list.push(e);
+        if(e.rest) e.nb.push(e.rest);
+        return;
+      }
+      if(!e){ e = { from:'', to:'', rest:'', nb:[], bl:[] }; list.push(e); }
+      if(isBullet(l) || e.nb.length>=2) e.bl.push(clean(l)); else e.nb.push(clean(l));
+    });
+    return list.filter(x=>x.nb.length||x.bl.length);
+  };
+  build(sections.exp||[],'exp').forEach(e=>{
+    let role = e.nb[0]||'', comp = '', city = '';
+    if(e.nb.length>=2){ const c = splitCity(e.nb[1]); comp = c.a; city = c.b; }
+    else { const pr = role.split(/\s*,\s*|\s+(?:bei|@)\s+|\s+[–-]\s+/); if(pr.length>=2){ role = pr[0]; comp = pr[1]; city = pr.slice(2).join(', '); } }
+    out.exp.push({ role, comp, city, from:cvDt(e.from), to:cvDt(e.to), b:e.bl.join('\n') });
+  });
+  build(sections.edu||[],'edu').forEach(e=>{
+    const deg = e.nb[0]||''; let school='', city='';
+    if(e.nb.length>=2){ const c = splitCity(e.nb[1]); school = c.a; city = c.b; }
+    out.edu.push({ deg, school, city, from:cvDt(e.from), to:cvDt(e.to) });
+  });
+  if(!out.exp.length) out.exp = emptyB().exp;
+  if(!out.edu.length) out.edu = emptyB().edu;
+  out.skills = (sections.skills||[]).map(clean).join(',').split(/[,;•·|]/).map(x=>x.trim()).filter(x=>x && x.length<60).join(', ');
+  out.langs = (sections.lang||[]).map(clean).filter(x=>x && !/führerschein/i.test(x)).join('\n');
+  out.summary = (sections.profile||[]).join(' ').slice(0,400);
+  const lic = ((sections.other||[]).concat(raw)).find(l=>/führerschein/i.test(l)); if(lic) out.lic = clean(lic).replace(/^(weitere angaben|sonstiges)[:\s]*/i,'');
+  return out;
+}
+function cvImportRun(){
+  const t = S.cv.text; if(!t){ toast('ارفع سيرتك أو الصق نصها أولًا'); return; }
+  closeSheet();
+  S.cv.bBackup = S.cv.b ? JSON.stringify(S.cv.b) : '';
+  S.cv.b = cvParse(t); S.cv.importNote = true; save();
+  CVTAB='build'; rerender(); window.scrollTo(0,0);
+  toast('أنشأنا نسخة جديدة من سيرتك — راجع كل حقل');
+}
+function cvImportUndo(){
+  if(!S.cv.bBackup) return;
+  S.cv.b = JSON.parse(S.cv.bBackup); S.cv.bBackup=''; S.cv.importNote=false; save(); rerender(); toast('أعدنا بياناتك السابقة');
+}
+function cvImport(){
+  const b = S.cv.b; const has = b && (b.name || (b.exp||[]).some(e=>e.role||e.comp));
+  if(has){
+    openSheet('<h3>استبدال بيانات المنشئ؟</h3><p class="small muted" style="margin-top:8px">عندك بيانات مكتوبة في «أنشئ سيرة جديدة». إن تابعنا ستُستبدل بما قرأناه من سيرتك المرفوعة (ويمكنك التراجع بعدها).</p>'+
+      '<div class="row" style="margin-top:14px"><button class="btn" onclick="cvImportRun()">نعم، استبدلها</button><button class="btn ghost" onclick="closeSheet()">لا، ابقِ بياناتي</button></div>');
+  } else cvImportRun();
+}
+
 /* ================= منشئ الـCV ================= */
 function emptyB(){ return { name:'', title:'', summary:'', addr:'', phone:'', email:'', birth:'', nat:'',
   exp:[{role:'',comp:'',city:'',from:'',to:'',b:''}], edu:[{deg:'',school:'',city:'',from:'',to:''}],
@@ -224,7 +407,8 @@ function bDel(arr,i){ B()[arr].splice(i,1); save(); rerender(); }
 
 function cvBuildUI(){
   const b=B();
-  let h='<div class="note info">'+ic('info',18)+'<div>لن نكتب عنك أي خبرة أو مهارة أو شهادة. اكتب أنت الحقائق، ونحن نرتبها في شكل <span class="de">Lebenslauf</span> ألماني نظيف وقابل للقراءة الآلية.</div></div>';
+  let h = S.cv.importNote ? '<div class="note good">'+ic('check',18)+'<div><b>هذه نسختك الجديدة من سيرتك المرفوعة.</b> قرأناها آليًا وقد نخطئ في تقسيم بعض الأسطر — راجع كل حقل وصحّحه. التواريخ وُحّدت على MM/JJJJ. أسفل الصفحة: اختر القالب ثم نزّل Word أو PDF، أو <button class="linkbtn" onclick="go(\'tailor\')">خصّصها لإعلان وظيفة</button>.'+(S.cv.bBackup?' <button class="linkbtn" onclick="cvImportUndo()">تراجع عن الاستبدال</button>':'')+'</div></div>' : '';
+  h += '<div class="note info">'+ic('info',18)+'<div>لن نكتب عنك أي خبرة أو مهارة أو شهادة. اكتب أنت الحقائق، ونحن نرتبها في شكل <span class="de">Lebenslauf</span> ألماني نظيف وقابل للقراءة الآلية.</div></div>';
   h += '<div class="card pad-lg stack"><h3>البيانات الشخصية</h3><div class="grid c2">'+
     inp('الاسم الكامل','name',b.name,'Vor- und Nachname')+
     inp('المسمى المهني المستهدف','title',b.title,'مثال: Fachkraft für Lagerlogistik')+
@@ -233,7 +417,7 @@ function cvBuildUI(){
     inp('المدينة (تظهر في سطر التاريخ بالرسالة)','city',b.city,'Hamburg')+
     inp('الهاتف','phone',b.phone,'+49 …')+
     inp('البريد الإلكتروني','email',b.email,'name@mail.de')+
-    inp('تاريخ الميلاد (اختياري)','birth',b.birth,'TT.MM.JJJJ')+
+    '<div class="field"><label>تاريخ الميلاد (اختياري)</label><input class="inp" value="'+esc(cvBirth(b.birth))+'" placeholder="TT.MM.JJJJ" oninput="bSet(\'birth\',this.value)" onchange="var d=cvBirth(this.value);this.value=d;bSet(\'birth\',d)"></div>'+
   '</div></div>';
 
   h += '<div class="card pad-lg stack"><div class="row" style="justify-content:space-between"><h3>الخبرة المهنية — Berufserfahrung</h3><button class="btn soft sm" onclick="bAdd(\'exp\')">'+ic('plus',14)+' أضف</button></div>';
@@ -242,7 +426,7 @@ function cvBuildUI(){
       inpA('المسمى الوظيفي','exp',i,'role',e.role,'Position')+
       inpA('الشركة','exp',i,'comp',e.comp,'Firma')+
       inpA('المدينة','exp',i,'city',e.city,'Ort')+
-      '<div class="row" style="gap:8px">'+inpA('من','exp',i,'from',e.from,'MM/JJJJ')+inpA('إلى','exp',i,'to',e.to,'MM/JJJJ أو heute')+'</div>'+
+      '<div class="row" style="gap:8px">'+inpD('من','exp',i,'from',e.from,'MM/JJJJ')+inpD('إلى','exp',i,'to',e.to,'MM/JJJJ أو heute')+'</div>'+
       '</div><div class="field" style="margin-top:10px"><label>المهام (سطر لكل مهمة)</label>'+
       '<textarea class="inp" style="min-height:90px" placeholder="مثال: Kommissionierung und Verpackung von Waren" oninput="bArr(\'exp\','+i+',\'b\',this.value)">'+esc(e.b)+'</textarea></div>'+
       (b.exp.length>1?'<button class="linkbtn" style="margin-top:8px" onclick="bDel(\'exp\','+i+')">احذف هذه المحطة</button>':'')+'</div>';
@@ -255,7 +439,7 @@ function cvBuildUI(){
       inpA('الشهادة / التخصص','edu',i,'deg',e.deg,'Abschluss')+
       inpA('المدرسة / الجامعة','edu',i,'school',e.school,'Schule / Hochschule')+
       inpA('المدينة والبلد','edu',i,'city',e.city,'Ort, Land')+
-      '<div class="row" style="gap:8px">'+inpA('من','edu',i,'from',e.from,'MM/JJJJ')+inpA('إلى','edu',i,'to',e.to,'MM/JJJJ')+'</div>'+
+      '<div class="row" style="gap:8px">'+inpD('من','edu',i,'from',e.from,'MM/JJJJ')+inpD('إلى','edu',i,'to',e.to,'MM/JJJJ')+'</div>'+
       '</div>'+(b.edu.length>1?'<button class="linkbtn" style="margin-top:8px" onclick="bDel(\'edu\','+i+')">احذف</button>':'')+'</div>';
   });
   h += '</div>';
@@ -267,7 +451,7 @@ function cvBuildUI(){
   '</div>';
 
   h += '<div class="card pad-lg"><h3 style="margin-bottom:4px">القالب</h3>'+
-    '<p class="small muted">القوالب الثلاثة كلها قابلة للقراءة الآلية: عمود واحد، بلا جداول ولا صور، وعناوين ألمانية قياسية.</p>'+
+    '<p class="small muted">القوالب الخمسة كلها قابلة للقراءة الآلية: عمود واحد، بلا جداول ولا صور، وعناوين ألمانية قياسية.</p>'+
     '<div class="row" style="margin-top:12px">'+
       CV_TPLS.map(t=>'<button class="chip '+(cvTpl()===t[0]?'on':'')+'" onclick="setTpl(\''+t[0]+'\')">'+esc(t[1])+'</button>').join('')+
     '</div>'+
@@ -287,7 +471,9 @@ function cvBuildUI(){
 const CV_TPLS=[
   ['ats','ATS Simple','الأبسط والأأمن: بلا خطوط فاصلة ولا ألوان — يمرّ عبر أكثر الأنظمة تشددًا.'],
   ['pro','Professional','اسم أكبر وخطوط فاصلة تحت العناوين — يبقى نظيفًا للقراءة الآلية ويبدو أوضح للعين البشرية.'],
-  ['min','Minimal','مضغوط لصفحة واحدة — مناسب عندما تكون خبرتك قصيرة أو تريد كل شيء في صفحة.']
+  ['klassisch','Klassisch','القالب الألماني التقليدي: التواريخ في عمود يسار والتفاصيل يمين، والاسم في الوسط — يفضّله كثير من الشركات الألمانية.'],
+  ['modern','Modern','لون كحلي للاسم والعناوين فقط، عمود واحد بلا صور — أنيق ويبقى قابلًا للقراءة الآلية.'],
+  ['min','Minimal','مضغوط لصفحة واحدة مع عناوين واضحة وخطوط فاصلة — مناسب عندما تكون خبرتك قصيرة.']
 ];
 function cvTpl(){ return (S.cv && S.cv.tpl) || 'ats'; }
 function setTpl(t){ S.cv.tpl=t; save(); rerender(); }
@@ -304,16 +490,16 @@ function cvText(){
   if(b.addr) L.push('Adresse: '+b.addr);
   if(b.phone) L.push('Telefon: '+b.phone);
   if(b.email) L.push('E-Mail: '+b.email);
-  if(b.birth) L.push('Geburtsdatum: '+b.birth);
+  if(b.birth) L.push('Geburtsdatum: '+cvBirth(b.birth));
   if(b.summary){ L.push(''); L.push('PROFIL'); L.push(b.summary); }
   const ex=b.exp.filter(e=>e.role||e.comp);
   if(ex.length){ L.push(''); L.push('BERUFSERFAHRUNG');
-    ex.forEach(e=>{ L.push((e.from||'')+' – '+(e.to||'')+'  '+(e.role||'')+(e.comp?', '+e.comp:'')+(e.city?', '+e.city:''));
+    ex.forEach(e=>{ L.push(cvRange(e.from,e.to)+'  '+(e.role||'')+(e.comp?', '+e.comp:'')+(e.city?', '+e.city:''));
       (e.b||'').split(/\n/).filter(Boolean).forEach(x=>L.push('- '+x.trim())); });
   }
   const ed=b.edu.filter(e=>e.deg||e.school);
   if(ed.length){ L.push(''); L.push('AUSBILDUNG');
-    ed.forEach(e=>L.push((e.from||'')+' – '+(e.to||'')+'  '+(e.deg||'')+(e.school?', '+e.school:'')+(e.city?', '+e.city:'')));
+    ed.forEach(e=>L.push(cvRange(e.from,e.to)+'  '+(e.deg||'')+(e.school?', '+e.school:'')+(e.city?', '+e.city:'')));
   }
   if(b.skills){ L.push(''); L.push('KENNTNISSE'); b.skills.split(',').map(s=>s.trim()).filter(Boolean).forEach(s=>L.push('- '+s)); }
   if(b.langs){ L.push(''); L.push('SPRACHEN'); b.langs.split(/\n/).filter(Boolean).forEach(s=>L.push('- '+s.trim())); }
@@ -328,17 +514,17 @@ function renderCvPreview(){
   let h='<div class="cvpaper '+tpl+'">';
   h += '<h2>'+esc(b.name||'Vor- und Nachname')+'</h2>';
   if(b.title) h += '<div class="meta">'+esc(b.title)+'</div>';
-  h += '<div class="meta" style="margin-top:6px">'+[b.addr,b.phone,b.email,b.birth].filter(Boolean).map(esc).join(' · ')+'</div>';
+  h += '<div class="meta" style="margin-top:6px">'+[b.addr,b.phone,b.email,cvBirth(b.birth)].filter(Boolean).map(esc).join(' · ')+'</div>';
   if(tpl==='pro') h += '<div class="headrule"></div>';
   if(b.summary) h += '<h3>Profil</h3><p>'+esc(b.summary)+'</p>';
   const ex=b.exp.filter(e=>e.role||e.comp);
   if(ex.length){ h+='<h3>Berufserfahrung</h3>'; ex.forEach(e=>{
-    h+='<div class="entry"><div class="top"><span>'+esc(e.role||'')+'</span><span>'+esc((e.from||'')+' – '+(e.to||''))+'</span></div>'+
+    h+='<div class="entry"><div class="top"><span>'+esc(e.role||'')+'</span><span>'+esc(cvRange(e.from,e.to))+'</span></div>'+
     '<div class="sub">'+esc([e.comp,e.city].filter(Boolean).join(', '))+'</div>'+
     (e.b?'<ul>'+e.b.split(/\n/).filter(Boolean).map(x=>'<li>'+esc(x.trim())+'</li>').join('')+'</ul>':'')+'</div>'; }); }
   const ed=b.edu.filter(e=>e.deg||e.school);
   if(ed.length){ h+='<h3>Ausbildung</h3>'; ed.forEach(e=>{
-    h+='<div class="entry"><div class="top"><span>'+esc(e.deg||'')+'</span><span>'+esc((e.from||'')+' – '+(e.to||''))+'</span></div>'+
+    h+='<div class="entry"><div class="top"><span>'+esc(e.deg||'')+'</span><span>'+esc(cvRange(e.from,e.to))+'</span></div>'+
     '<div class="sub">'+esc([e.school,e.city].filter(Boolean).join(', '))+'</div></div>'; }); }
   if(b.skills){ h+='<h3>Kenntnisse</h3><ul>'+b.skills.split(',').map(s=>s.trim()).filter(Boolean).map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>'; }
   if(b.langs){ h+='<h3>Sprachen</h3><ul>'+b.langs.split(/\n/).filter(Boolean).map(s=>'<li>'+esc(s.trim())+'</li>').join('')+'</ul>'; }

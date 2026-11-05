@@ -8,35 +8,68 @@
       لا يُرسَل إليها بريدك ولا هاتفك ولا عنوانك — فقط الإعلان والخبرات والمهارات.
    قاعدة ثابتة: لا اختراع. ما لا تدعمه معلوماتك يظهر كـ «فجوة» ولا يُكتب في السيرة. */
 
-const TL_SKIP = /^(wir bieten|das bieten wir|ihre vorteile|bewerbung|kontakt|über uns|about us)/i;
+const TL_SKIP = /^(wir bieten|das bieten wir|was wir bieten|ihre vorteile|bewerbung|kontakt|ansprechpartner|über uns|about us)/i;
 
 const AR_CHARS = /[\u0600-\u06FF]/;
 function tlState(){ if(!S.tl) S.tl = { ad:'', link:'', extra:'', ok:[], qa:{}, pos:'', firma:'', person:'', edited:{}, res:null, consent:false, done:false }; return S.tl; }
 function tlListDe(a){ return a.length<2 ? (a[0]||'') : a.slice(0,-1).join(', ')+' und '+a[a.length-1]; }
 
 /* ---------- تحليل الإعلان ---------- */
+/* تنظيف ما يُستخرج من الإعلان: لا نريد جملة كاملة ولا أداة تعريف ولا كلمات عشوائية في السيرة والرسالة */
+const TL_TITLE_PRE = /^(?:(?:zum\s+)?(?:nächstmöglichen|naechstmoeglichen)\s+(?:zeitpunkt|termin)|ab\s+sofort(?:\s+oder\s+später)?|zur\s+verstärkung\s+(?:unseres|unserer)\s+\S+(?:\s+\S+)?|wir\s+suchen|wir\s+stellen\s+ein|stellenangebot|stellenanzeige|jobangebot|stellenausschreibung|jobs?|karriere|(?:für\s+)?(?:unseren|unsere|unser)\s+standort\s+\S+)\s*[:,\-–]*\s*/i;
+function tlCleanTitle(t){
+  let v = String(t||'').replace(/\s+/g,' ').trim();
+  for(let i=0;i<4;i++){ const n = v.replace(TL_TITLE_PRE,'').replace(/^(?:einen|eine|einen|ein|als)\s+/i,'').trim(); if(n===v) break; v = n; }
+  v = v.replace(/\s*(?:[-–,]\s*)?(?:in\s+)?(?:voll|teil)zeit(?:\s*[\/&]\s*(?:voll|teil)zeit)?\b.*$/i,'').replace(/\s*[\(\[]\s*(?:voll|teil)zeit.*?[\)\]]/i,'').replace(/[,\-–:;\s]+$/,'').trim();
+  if(v.length>70){ const c = v.slice(0,70); v = c.slice(0, Math.max(c.lastIndexOf(' '),30)); }
+  return v.charAt(0).toUpperCase()+v.slice(1);
+}
+function tlCleanCompany(c){
+  const w = String(c||'').trim().split(/\s+/), keep = /^(?:und|&|von|van|de|zu|für|\+)$/i;
+  let st = 0;
+  w.forEach((x,i)=>{ if(!/^[A-ZÄÖÜ&0-9]/.test(x) && !keep.test(x)) st = i+1; });
+  let out = w.slice(st);
+  while(out.length>1 && /^(?:die|der|das|ihr|ihre|unser|unsere|wir|bei|firma|ein|eine)$/i.test(out[0])) out.shift();
+  return out.join(' ');
+}
+/* كلمات لا تدل على مهارة: لا تُعرض كاقتراح فلا تدخل السيرة */
+const TL_NOISE = new Set(('bereich bereiche wort schrift schriftlich mündlich anstellung vollzeit teilzeit erfahrung erfahrungen kenntnisse kenntnis fähigkeit fähigkeiten tolles tolle tollen unbefristete unbefristeten befristete attraktive attraktiven angenehmes angenehme flexible flexiblen zukunft sichere sicheren arbeitsplatz arbeitsplätze arbeitszeit arbeitszeiten möglichkeit möglichkeiten entwicklung verantwortung vorteil vorteile vorteilen stelle bewerbung bewerbungen unterlagen gehalt vergütung bezahlung urlaub kollegen kollegin mitarbeiter mitarbeitende mitarbeiterin angebot anzeige zeitpunkt standort firmen branche sowie dazu hierfür hierzu deren dessen welche welcher welches eigene eigenen eigener eigenes persönlich persönliche persönlichen hohe hohen hoher hohes große großen großer großes kleine kleinen guter guten gutes beste besten besser mehr weitere weiteren weiterer tägliche täglichen laufende laufenden anfallende anfallenden verschiedene verschiedenen diverse diversen allgemeine allgemeinen jeweils ggf gegebenenfalls zusätzlich zusätzliche zusätzlichen einschließlich einschl insbesondere beispielsweise etwa rund bitte telefonisch per online email e-mail mail homepage website gern gerne pflege waren sicherstellung durchführung unterstützung mitarbeit erledigung verantwortlich ansprechpartner ansprechpartnerin frau herr kontakt wünschenswert vorausgesetzt voraussetzung voraussetzungen erforderlich erforderliche notwendig notwendige nötig').split(/\s+/));
+function tlKeywords(ad, p){
+  const lines = (p.tasks||[]).concat(p.reqs||[]);
+  const src = lines.length>=3 ? lines.join('\n') : ad;
+  const skip = new Set();
+  const addW = x => String(x||'').toLowerCase().match(/[a-zäöüß0-9]{3,}/g)?.forEach(w=>skip.add(w));
+  addW(p.company); addW(p.title); if(p.person) addW(p.person.name); addW(tlCityOf(ad));
+  return jdKeywords(src+'\n'+src).filter(k=>
+    !TL_NOISE.has(k) && !skip.has(k) && !/^-|-$|^\d+$/.test(k) && (k.length>=5 || (/^[a-z]{3,4}$/.test(k) && new RegExp('\\b'+k.toUpperCase()+'\\b').test(ad)) )
+  ).slice(0,16);
+}
+function tlCityOf(ad){ const m = ad.match(/\b(?:in|standort|ort)[:\s]+([A-ZÄÖÜ][a-zäöüß\-]{2,})/); return m ? m[1] : ''; }
+
 function tlParseAd(ad){
   const lines = ad.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
   let title = '';
   const m = ad.match(/^\s*(.{3,100}?)\s*[\(\[]\s*(?:m\s*\/\s*w\s*\/\s*d|w\s*\/\s*m\s*\/\s*d|m\s*\/\s*f\s*\/\s*d|gn|all genders)\s*[\)\]]/im);
-  title = m ? m[1].replace(/^[-–•*\s]+/,'').trim() : (lines[0]||'').slice(0,90);
+  title = tlCleanTitle(m ? m[1].replace(/^[-–•*\s]+/,'').trim() : (lines[0]||'').slice(0,120));
   const cm = ad.match(/([A-ZÄÖÜ][\wÄÖÜäöüß&.\- ]{2,60}?\s(?:GmbH(?: & Co\. KG)?|AG|KG|SE|UG|e\.V\.|mbH))/);
-  const company = cm ? cm[1].trim() : '';
-  const pm = ad.match(/(?:Ansprechpartner(?:in)?|Ihr Kontakt|Kontakt)\s*[:\-]?\s*(Frau|Herr)\s+((?:Dr\.\s+)?[A-ZÄÖÜ][\wäöüß\-]+(?:\s+[A-ZÄÖÜ][\wäöüß\-]+)?)/);
+  const company = cm ? tlCleanCompany(cm[1]) : '';
+  const pm = ad.match(/(?:Ansprechpartner(?:in)?|Ihr Kontakt|Kontakt)[ \t]*[:\-]?[ \t]*(Frau|Herr)[ \t]+((?:Dr\.[ \t]+)?[A-ZÄÖÜ][\wäöüß\-]+(?:[ \t]+[A-ZÄÖÜ][\wäöüß\-]+)?)/);
   const person = pm ? { anrede:pm[1], name:pm[2] } : null;
   const tasks = [], reqs = [];
   let cur = null;
   lines.forEach(l=>{
     const head = (l.length<70 && /[:：]\s*$/.test(l)) ||
-      /^(ihre aufgaben|aufgaben|das erwartet sie|ihr profil|anforderungen|wir erwarten|das bringen sie mit|sie bringen mit|was sie mitbringen|qualifikation(?:en)?|ihr einsatz|wir bieten|das bieten wir|ihre vorteile)/i.test(l);
+      /^(ihre aufgaben|deine aufgaben|aufgaben|tätigkeiten|ihre tätigkeiten|ihr aufgabengebiet|aufgabengebiet|ihre verantwortung|das erwartet sie|was sie erwartet|was dich erwartet|ihr profil|dein profil|anforderungen|voraussetzungen|wir erwarten|das bringen sie mit|das bringst du mit|sie bringen mit|du bringst mit|was sie mitbringen|was du mitbringst|das sollten sie mitbringen|qualifikation(?:en)?|ihre qualifikation(?:en)?|ihr einsatz|wir bieten|das bieten wir|was wir bieten|was wir ihnen bieten|ihre vorteile)/i.test(l);
     if(head){
       const lc = l.toLowerCase();
-      cur = /aufgabe|erwartet sie|einsatz/.test(lc) ? tasks : (/profil|anforder|erwarten|mitbring|qualifik/.test(lc) ? reqs : null);
+      cur = /aufgabe|tätigkeit|verantwortung|erwartet sie|sie erwartet|dich erwartet|einsatz/.test(lc) ? tasks : (/profil|anforder|voraussetz|erwarten|mitbring|qualifik/.test(lc) ? reqs : null);
       return;
     }
     if(cur && l.length>6 && l.length<260 && !TL_SKIP.test(l)) cur.push(l.replace(/^[-–•*·▪►\d.)\s]+/,'').trim());
   });
-  return { title:title, company:company, person:person, tasks:tasks.slice(0,10), reqs:reqs.slice(0,12), kws:jdKeywords(ad).filter(k=>!/^(ansprechpartner\w*|frau|herr|kontakt|bewerbung)$/.test(k)) };
+  const res = { title:title, company:company, person:person, tasks:tasks.slice(0,10), reqs:reqs.slice(0,12), kws:[] };
+  res.kws = tlKeywords(ad, res);
+  return res;
 }
 function tlFactsText(parts){
   const t = tlState();
@@ -49,7 +82,7 @@ function tlLocal(){
   const t = tlState(), p = tlParseAd(t.ad), b = B();
   const unk = [];
   const tr = x => { const r = tlTr(x); if(r===null){ unk.push(x.trim()); return ''; } return r; };
-  const exp0 = b.exp.filter(e=>e.role||e.comp).map(e=>({ role:tr(e.role||''), company:e.comp||'', city:e.city||'', from:e.from||'', to:e.to||'',
+  const exp0 = b.exp.filter(e=>e.role||e.comp).map(e=>({ role:tr(e.role||''), company:e.comp||'', city:e.city||'', from:cvDt(e.from), to:cvDt(e.to),
     bullets:(e.b||'').split(/\n/).map(x=>x.trim()).filter(Boolean).map(tr).filter((x,i,a)=>x && a.indexOf(x)===i) }));
   const skills0 = b.skills.split(/[,،\n]/).map(x=>x.trim()).filter(Boolean).map(tr).filter(Boolean);
   const langs = (b.langs||'').split(/\n/).map(x=>x.trim()).filter(Boolean).map(l=>{ const r = tlTrLang(l); if(r===null){ unk.push(l); return ''; } return r; }).filter(Boolean);
@@ -80,10 +113,10 @@ function tlLocal(){
   }
   const para = [], motiv = (w.warum||'').trim(), t1 = p.tasks[0];
   para.push('mit großem Interesse habe ich Ihre Stellenanzeige für die Position '+(position||'[Position]')+(company?' bei '+company:'')+' gelesen und bewerbe mich hiermit bei Ihnen.'+
-    (motiv ? ' '+motiv : (t1 ? ' Besonders interessiert mich die Aufgabe „'+t1.replace(/[.;]$/,'')+'“.' : '')));
+    (motiv ? ' '+motiv : (t1 && t1.length<=80 && !/\(m\s*\/|\bgmbh\b/i.test(t1) ? ' Besonders interessiert mich die Aufgabe „'+t1.replace(/[.;]$/,'')+'“.' : '')));
   if(top && (top.role||top.bullets.length)){
     const bl = top.bullets.slice(0,3).map(x=>x.replace(/[.;]$/,''));
-    let q = 'In meiner Tätigkeit als '+(top.role||'[Position]')+(top.company?' bei '+top.company:'')+(top.from?' ('+top.from+(top.to?' – '+top.to:'')+')':'');
+    let q = 'In meiner Tätigkeit als '+(top.role||'[Position]')+(top.company?' bei '+top.company:'')+(top.from?' ('+cvRange(top.from,top.to)+')':'');
     q += bl.length ? ' gehörten unter anderem folgende Aufgaben zu meinem Alltag: '+tlListDe(bl)+'.' : ' habe ich praktische Erfahrung gesammelt.';
     const second = exps[1];
     if(second && second.role && rank(second)>0) q += ' Zuvor war ich als '+second.role+(second.company?' bei '+second.company:'')+' tätig.';
@@ -115,7 +148,7 @@ function tlLocal(){
   if(gaps.length) notes.push('متطلبات لا يدعمها شيء في معلوماتك: «'+gaps.slice(0,3).join('» · «')+'». لا تدّعها إلا إن كانت صحيحة.');
   return { engine:'local', positionTitle:position, company:company,
     cv:{ title:position||b.title, summary:summary, experience:experience,
-         education:b.edu.filter(e=>e.deg||e.school).map(e=>({ degree:e.deg||'', school:e.school||'', city:e.city||'', from:e.from||'', to:e.to||'' })),
+         education:b.edu.filter(e=>e.deg||e.school).map(e=>({ degree:e.deg||'', school:e.school||'', city:e.city||'', from:cvDt(e.from), to:cvDt(e.to) })),
          skills:skills, languages:langs },
     letter:letter, keywords:{ used:matched, missing:missing }, notesAr:notes };
 }
@@ -243,9 +276,9 @@ function tlCvPreview(cv){
   if(cv.title) h += '<div class="meta"><b>'+esc(cv.title)+'</b></div>';
   if(cv.summary) h += '<h3>Profil</h3><p>'+esc(cv.summary)+'</p>';
   if(cv.experience.length){ h += '<h3>Berufserfahrung</h3>'+cv.experience.map(e=>
-    '<div class="entry"><div class="top"><span>'+esc(e.role)+'</span><span>'+esc((e.from||'')+' – '+(e.to||''))+'</span></div><div class="sub">'+esc([e.company,e.city].filter(Boolean).join(', '))+'</div>'+
+    '<div class="entry"><div class="top"><span>'+esc(e.role)+'</span><span>'+esc(cvRange(e.from,e.to))+'</span></div><div class="sub">'+esc([e.company,e.city].filter(Boolean).join(', '))+'</div>'+
     (e.bullets.length?'<ul>'+e.bullets.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'</div>').join(''); }
-  if(cv.education.length){ h += '<h3>Ausbildung</h3>'+cv.education.map(e=>'<div class="entry"><div class="top"><span>'+esc(e.degree)+'</span><span>'+esc((e.from||'')+' – '+(e.to||''))+'</span></div><div class="sub">'+esc([e.school,e.city].filter(Boolean).join(', '))+'</div></div>').join(''); }
+  if(cv.education.length){ h += '<h3>Ausbildung</h3>'+cv.education.map(e=>'<div class="entry"><div class="top"><span>'+esc(e.degree)+'</span><span>'+esc(cvRange(e.from,e.to))+'</span></div><div class="sub">'+esc([e.school,e.city].filter(Boolean).join(', '))+'</div></div>').join(''); }
   if(cv.skills.length) h += '<h3>Kenntnisse</h3><ul>'+cv.skills.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
   if(cv.languages.length) h += '<h3>Sprachen</h3><ul>'+cv.languages.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
   if(!cv.experience.length && !cv.skills.length) h += '<p class="muted">لا توجد بيانات كافية — أدخل خبراتك ومهاراتك أعلاه.</p>';

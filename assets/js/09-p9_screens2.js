@@ -347,7 +347,7 @@ SCREENS.profile = function(){
   if(typeof accCard==='function') h += accCard();
   h += '<div class="card pad-lg">'+
     kv('الموقع', S.onb.loc==='in'?'داخل ألمانيا':S.onb.loc==='out'?'خارج ألمانيا':'غير محدد')+
-    kv('الهدف', S.onb.goal?({unknown:'لا أعرف بعد',job:'وظيفة',ausbildung:'Ausbildung',studium:'Studium',dual:'Duales Studium',change:'تغيير مجال'})[S.onb.goal]:'غير محدد')+
+    kv('الهدف', S.onb.goal?({unknown:'لا أعرف بعد',job:'وظيفة',praktikum:'Praktikum',ausbildung:'Ausbildung',studium:'Studium',dual:'Duales Studium',change:'تغيير مجال'})[S.onb.goal]:'غير محدد')+
     kv('المدينة / PLZ', [b.city,b.plz].filter(Boolean).join(' · ')||'غير محدد')+
     kv('التعليم', b.edu?(EDUS.find(e=>e.id===b.edu)||{}).ar:'غير محدد')+
     kv('الخبرة', b.exp?({'0':'بدون خبرة','1_2':'سنة – سنتان','3_5':'3 – 5 سنوات','6p':'أكثر من 5 سنوات'})[b.exp]:'غير محدد')+

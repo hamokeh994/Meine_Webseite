@@ -412,21 +412,38 @@ details.acc .body{padding:0 16px 16px; font-size:.92rem; line-height:1.85}
 .sheet{background:var(--surface); border-radius:20px 20px 0 0; width:100%; max-width:640px; max-height:88vh; overflow-y:auto; padding:var(--s5) var(--s4) calc(var(--s5) + env(safe-area-inset-bottom)); box-shadow:var(--sh3)}
 .sheet .handle{width:42px; height:4px; background:var(--border-strong); border-radius:9px; margin:0 auto var(--s4)}
 @media(min-width:640px){ .sheet-bg{align-items:center; padding:var(--s5)} .sheet{border-radius:var(--r3); max-height:82vh} }
-.cvpaper{background:#fff; border:1px solid var(--border); border-radius:var(--r2); padding:26px 24px; direction:ltr; text-align:left; font-family:var(--font-lat); font-size:.86rem; line-height:1.65; color:#111}
-.cvpaper h2{font-family:var(--font-lat); font-size:1.5rem; margin:0 0 2px; font-weight:600; letter-spacing:-.01em; color:#111}
-.cvpaper h3{font-family:var(--font-lat); font-size:.82rem; font-weight:600; text-transform:uppercase; letter-spacing:.1em; margin:20px 0 7px; padding-bottom:4px; border-bottom:1px solid #ccc; color:#333}
-.cvpaper .meta{color:#444; font-size:.82rem}
+.cvpaper{background:#fff; border:1px solid var(--border); border-radius:var(--r2); padding:26px 24px; direction:ltr; text-align:left; font-family:Arial,Helvetica,sans-serif; font-size:.88rem; line-height:1.6; color:#111}
+.cvpaper h2{font-family:Arial,Helvetica,sans-serif; font-size:1.55rem; margin:0 0 2px; font-weight:700; letter-spacing:-.01em; color:#111}
+.cvpaper h3{font-family:Arial,Helvetica,sans-serif; font-size:.84rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; margin:20px 0 7px; padding-bottom:4px; border-bottom:1px solid #bbb; color:#222}
+.cvpaper .meta{color:#444; font-size:.84rem}
 .cvpaper .entry{margin-bottom:11px}
-.cvpaper .entry .top{display:flex; justify-content:space-between; gap:14px; font-weight:600}
+.cvpaper .entry .top{display:flex; justify-content:space-between; gap:14px; font-weight:700}
 .cvpaper .entry .sub{color:#444}
 .cvpaper ul{margin:4px 0 0; padding-left:17px}
-.cvpaper.pro h2{font-size:1.72rem; letter-spacing:-.02em}
+.cvpaper.pro h2{font-size:1.75rem; letter-spacing:-.02em}
 .cvpaper.pro .headrule{border-bottom:2px solid #222; margin:10px 0 14px}
 .cvpaper.pro h3{border-bottom:1.5px solid #222; color:#222}
-.cvpaper.min{font-size:.82rem; line-height:1.55}
-.cvpaper.min h2{font-size:1.22rem}
-.cvpaper.min h3{border-bottom:0; margin:14px 0 4px; letter-spacing:.16em; color:#555}
-.cvpaper.min .entry{margin-bottom:8px}
+/* Minimal: مضغوط لكن بعناوين واضحة وخط فاصل — يبدو رسميًا أمام الشركات */
+.cvpaper.min{font-size:.82rem; line-height:1.5; padding:22px 24px}
+.cvpaper.min h2{font-size:1.4rem}
+.cvpaper.min h3{font-size:.78rem; border-bottom:1px solid #888; margin:13px 0 5px; letter-spacing:.1em; color:#111}
+.cvpaper.min .entry{margin-bottom:7px}
+.cvpaper.min ul{margin-top:2px}
+/* Klassisch: التاريخ في عمود يسار والتفاصيل يمين (نص واحد متسلسل — يقرؤه الـATS بترتيب صحيح) */
+.cvpaper.klassisch h2{font-size:1.6rem; text-align:center}
+.cvpaper.klassisch .meta{text-align:center}
+.cvpaper.klassisch h3{border-bottom:1.5px solid #222; letter-spacing:.06em}
+.cvpaper.klassisch .entry{display:grid; grid-template-columns:128px 1fr; gap:2px 16px}
+.cvpaper.klassisch .entry .top{display:contents}
+.cvpaper.klassisch .entry .top span:last-child{grid-column:1; grid-row:1; font-weight:700; white-space:nowrap}
+.cvpaper.klassisch .entry .top span:first-child{grid-column:2; grid-row:1; font-weight:700}
+.cvpaper.klassisch .entry .sub{grid-column:2}
+.cvpaper.klassisch .entry ul{grid-column:2}
+/* Modern: لون كحلي للاسم والعناوين فقط — عمود واحد وبلا صور */
+.cvpaper.modern{border-top:5px solid #12355B}
+.cvpaper.modern h2{color:#12355B; font-size:1.75rem}
+.cvpaper.modern h3{color:#12355B; border-bottom:2px solid #12355B; letter-spacing:.07em}
+.cvpaper.modern .entry .top span:first-child{color:#12355B}
 .fadein{animation:fade .32s cubic-bezier(.2,.7,.3,1) both}
 @keyframes fade{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
 @keyframes spin{to{transform:rotate(360deg)}}

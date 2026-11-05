@@ -88,12 +88,22 @@ SCREENS.onb = function(){
   h += '<div class="qcard"><h3 style="margin-bottom:12px">أين أنت حاليًا؟</h3><div class="row">'+
     chip('in','أنا في ألمانيا', L==='in', 'loc') + chip('out','أنا خارج ألمانيا', L==='out','loc') + '</div></div>';
   h += '<div class="qcard"><h3 style="margin-bottom:12px">ما هدفك؟</h3><div class="row">'+
-    [['unknown','لا أعرف — ساعدني'],['job','وظيفة'],['ausbildung','Ausbildung'],['studium','Studium'],['dual','Duales Studium'],['change','تغيير مجال']]
-      .map(o=>chip(o[0],o[1],G===o[0],'goal')).join('')+'</div></div>';
+    [['unknown','لا أعرف — ساعدني'],['job','وظيفة'],['praktikum','Praktikum (تدريب قصير)'],['ausbildung','Ausbildung'],['studium','Studium'],['dual','Duales Studium'],['change','تغيير مجال']]
+      .map(o=>chip(o[0],o[1],G===o[0],'goal')).join('')+'</div>'+
+    '<p class="small muted" id="goalHelp" style="margin-top:10px">'+esc(GOAL_HELP[G]||'اختر هدفك وسنشرح لك ما يعنيه.')+'</p></div>';
   h += '<div class="note info" id="outNote" style="'+(L==='out'?'':'display:none')+'">'+ic('info',18)+'<div>لأنك خارج ألمانيا، ستجد قسمًا خاصًا بالطريق من بلدك: الأوراق، اللغة، التأشيرة، والاعتراف بالشهادة. <button class="linkbtn" onclick="go(\'abroad\')">افتحه الآن</button></div></div>';
   h += '<button class="btn lg block" id="onbNext" '+(L&&G?'':'disabled')+' onclick="finishOnb()">تابع إلى التشخيص</button>';
   h += '</div>';
   return h;
+};
+const GOAL_HELP = {
+  unknown:'لا مشكلة — سنقترح عليك مهنًا من ميولك وظروفك، ثم نشرح لكل واحدة طريق الوصول إليها.',
+  job:'وظيفة مباشرة (Arbeit): تعمل وتتقاضى راتبًا كاملًا من أول يوم. تناسب من لديه خبرة أو شهادة معترف بها.',
+  praktikum:'Praktikum: تدريب عملي قصير (من أسبوعين إلى 6 أشهر) داخل شركة لتجرّب المهنة وتتعلم اللغة وتبني علاقات. قد يكون براتب قليل أو بدون (يختلف حسب نوعه ومدته)، وهو خطوة نحو Ausbildung أو وظيفة.',
+  ausbildung:'Ausbildung: تدريب مهني مدفوع (2 إلى 3.5 سنة) تجمع فيه العمل في شركة والدراسة في مدرسة مهنية، وتنتهي بشهادة مهنية معترف بها.',
+  studium:'Studium: دراسة جامعية (Bachelor / Master) في جامعة أو Fachhochschule، وتحتاج شهادة ثانوية معترفًا بها ولغة بمستوى عالٍ.',
+  dual:'Duales Studium: دراسة جامعية مع عمل في شركة طوال الدراسة براتب شهري — تحصل على شهادة جامعية وخبرة عملية معًا.',
+  change:'تغيير مجال: تنتقل من مهنتك الحالية إلى مهنة جديدة عبر دورة أو Weiterbildung أو دخول جانبي.'
 };
 function chip(v,label,on,key){ return '<button class="chip '+(on?'on':'')+'" onclick="pickOnb(this,\''+key+'\',\''+v+'\')">'+esc(label)+'</button>'; }
 /* التحديد يعدّل الأزرار في مكانها — بلا إعادة رسم وبلا قفزة إلى أعلى الصفحة */
@@ -103,6 +113,7 @@ function pickOnb(el,key,val){
   el.classList.add('on');
   const n=document.getElementById('onbNext'); if(n) n.disabled = !(S.onb.loc && S.onb.goal);
   const o=document.getElementById('outNote'); if(o) o.style.display = (S.onb.loc==='out'?'flex':'none');
+  const gh=document.getElementById('goalHelp'); if(gh && key==='goal') gh.textContent = GOAL_HELP[val]||'';
 }
 function finishOnb(){ S.onb.done=true; save(); go('assess'); }
 
@@ -219,16 +230,25 @@ function ring(score){
    '<circle cx="33" cy="33" r="28" stroke="url(#gr)" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/>'+
    '<defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F5FBF"/><stop offset="1" stop-color="#F2A900"/></linearGradient></defs></svg><b>'+score+'</b></span>';
 }
+function ringL(score){ return '<span style="display:flex; flex-direction:column; align-items:center; gap:2px">'+ring(score)+'<span class="tiny" style="line-height:1.2">توافق معك</span></span>'; }
+const PATH_HELP = {
+  ausbildung:'<b>Ausbildung</b> = تدريب مهني مدفوع (2–3.5 سنة): عمل في شركة + مدرسة مهنية',
+  dual:'<b>Duales Studium</b> = دراسة جامعية + عمل في شركة براتب',
+  studium:'<b>Studium</b> = دراسة جامعية',
+  quer:'<b>دخول جانبي</b> = وظيفة مباشرة دون Ausbildung (عادةً كمساعد أو بخبرتك السابقة)',
+  weiter:'<b>Weiterbildung</b> = دورة تأهيل لمن لديه مهنة سابقة'
+};
 function resultMini(r,i){
   return '<button class="tile" onclick="go(\'career\',\''+r.c.id+'\')"><span class="rank g'+(i+1)+'">'+(i+1)+'</span>'+
     '<span style="flex:1"><b>'+esc(r.c.ar)+'</b><span class="sub de" style="display:block; margin:2px 0 6px">'+esc(r.c.de)+'</span>'+
-    '<span class="row" style="gap:8px"><span class="bar" style="max-width:110px"><i style="width:'+r.score+'%"></i></span><span class="num" style="font-weight:600; font-size:.85rem">'+r.score+'%</span></span></span></button>';
+    '<span class="row" style="gap:8px"><span class="bar" style="max-width:110px"><i style="width:'+r.score+'%"></i></span><span class="num" style="font-weight:600; font-size:.85rem">'+r.score+'%</span><span class="tiny">توافق</span></span></span></button>';
 }
 SCREENS.results = function(){
   if(!S.assessDone) return SCREENS.assess();
   const all = matchAll(), top = all.slice(0,8);
   let h = pageHead('المهن الأقرب لك','الترتيب محسوب من إجاباتك أنت: ميولك، لغتك، تعليمك، هدفك، وظروفك. اضغط أي نتيجة لترى التفاصيل والخطوة التالية.','نتيجة التشخيص');
   h += '<div class="wrap stack-lg" style="padding-bottom:30px">';
+  if(S.onb.goal==='praktikum') h += '<div class="note good">'+ic('check',18)+'<div><b>هدفك: Praktikum.</b> التدريب العملي القصير يمكن عادةً في أغلب هذه المهن، لذلك رتّبناها حسب ميولك ولغتك. تحت كل مهنة نوعها الأساسي (Ausbildung / Studium / وظيفة) لأن الـPraktikum غالبًا خطوة نحوه — واضغط «ابحث عن Praktikum» لتفتح الإعلانات الجاهزة.</div></div>';
   h += nextStepsCard(top[0] && top[0].c.ar);
   h += '<div class="stack">'+top.map((r,i)=>resultCard(r,i)).join('')+'</div>';
   h += '<div class="note warn">'+ic('alert',18)+'<div>هذه نتيجة توجيه (<span class="de">Orientierung</span>) وليست قرارًا نهائيًا ولا تقييمًا رسميًا. المهن الحقيقية تختلف بين الشركات والولايات — استخدم النتيجة كنقطة انطلاق للبحث والسؤال.</div></div>';
@@ -250,16 +270,19 @@ function resultCard(r,i){
         c.p.map(p=>'<span class="pill">'+esc(pathLabel(p))+'</span>').join('')+
         (c.pay?'<span class="pill green">راتب التدريب: '+esc(c.pay)+'</span>':'')+
       '</div></div>'+
-    ring(r.score)+
+    ringL(r.score)+
   '</div>'+
   '<p class="small" style="margin-top:12px">'+esc(c.desc)+'</p>'+
+  '<div class="note info" style="margin-top:10px">'+ic('info',17)+'<div><b>ما نوع هذه الفرصة؟</b><ul class="ticks" style="margin-top:6px">'+c.p.map(p=>'<li>'+(PATH_HELP[p]||esc(pathLabel(p)))+'</li>').join('')+'</ul>'+
+    '<span class="tiny">الرقم ('+r.score+'%) = مدى توافق هذه المهنة مع إجاباتك (ميولك، لغتك، تعليمك، هدفك) — وليس نسبة قبولك في وظيفة.</span></div></div>'+
   (r.why.length? '<div class="note good" style="margin-top:12px">'+ic('check',17)+'<div><b>لماذا تناسبك؟</b> إجاباتك تشير إلى '+esc(r.why.join('، '))+' — وهذه من أهم متطلبات هذه المهنة.</div></div>' : '')+
   (r.gaps.length? '<div class="note warn" style="margin-top:10px">'+ic('alert',17)+'<div><b>ما الذي ينقصك؟</b><ul class="ticks warn" style="margin-top:6px">'+r.gaps.map(g=>'<li>'+esc(g.txt)+'</li>').join('')+'</ul></div></div>' : '')+
   '<details class="acc" style="margin-top:12px"><summary>كيف حُسبت هذه النتيجة؟</summary><div class="body"><div class="stack" style="gap:9px">'+
     F.map(f=>'<div class="factor"><span class="muted">'+esc(f[0])+'</span><span class="bar '+(f[1]>=.75?'t':f[1]>=.5?'':'a')+'"><i style="width:'+Math.round(f[1]*100)+'%"></i></span><span class="num">'+Math.round(f[1]*100)+'%</span></div>').join('')+
     '</div><p class="tiny" style="margin-top:10px">الأوزان: الميول 38% · المسار 20% · اللغة 17% · التعليم 11% · سرعة الدخول 8% · الظروف 6%. النتيجة النهائية تمرّ بمنحنى يوسّع الفروق بين المهن حتى لا تتشابه كل النتائج.</p></div></details>'+
   '<div class="row" style="margin-top:14px"><button class="btn" onclick="go(\'career\',\''+c.id+'\')">التفاصيل والخطوة التالية</button>'+
-  '<button class="btn soft" onclick="searchFor(\''+c.id+'\')">'+ic('search',16)+' ابحث عن فرص تناسبك</button></div>'+
+  '<button class="btn soft" onclick="searchFor(\''+c.id+'\')">'+ic('search',16)+' ابحث عن فرص تناسبك</button>'+
+  (S.onb.goal==='praktikum'?'<button class="btn soft" onclick="searchPrak(\''+c.id+'\')">'+ic('search',16)+' ابحث عن Praktikum</button>':'')+'</div>'+
   '</div>';
 }
 function pathLabel(p){ return {ausbildung:'Ausbildung', dual:'Duales Studium', studium:'Studium', quer:'دخول جانبي', weiter:'Weiterbildung'}[p]||p; }
@@ -290,7 +313,7 @@ SCREENS.career = function(id){
   h += '<div class="card pad-lg"><div class="row" style="justify-content:space-between; align-items:flex-start">'+
     '<div><div class="de" style="font-size:1.02rem; font-weight:600; color:var(--primary-dark)">'+esc(c.de)+'</div>'+
     '<div class="row" style="margin-top:10px">'+c.p.map(p=>'<span class="pill blue">'+esc(pathLabel(p))+'</span>').join('')+'</div></div>'+
-    (r?ring(r.score):'')+'</div>'+
+    (r?ringL(r.score):'')+'</div>'+
     '<div style="margin-top:14px">'+
       kv('المدة', c.dur)+
       kv('الحد الأدنى العملي للغة', c.lang)+
@@ -330,6 +353,11 @@ SCREENS.career = function(id){
 function kv(k,v){ return '<div class="kv"><span>'+esc(k)+'</span><span>'+esc(v)+'</span></div>'; }
 function extLink(url,label,soft){
   return '<a class="btn '+(soft?'soft':'')+'" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' '+ic('ext',15)+'</a>';
+}
+function searchPrak(id){
+  const c = byId(id);
+  SEARCH.term = c.search; SEARCH.art = '34';
+  go('jobs');
 }
 function searchFor(id){
   const c = byId(id);

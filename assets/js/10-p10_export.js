@@ -47,11 +47,12 @@ function wp(o){
   const pPr='<w:pPr>'+
     (o.rule?'<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="2" w:color="B0B8C0"/></w:pBdr>':'')+
     '<w:spacing w:before="'+(o.before||0)+'" w:after="'+(o.after==null?60:o.after)+'" w:line="264" w:lineRule="auto"/>'+
-    (o.ind?'<w:ind w:left="284" w:hanging="142"/>':'')+
-    '<w:jc w:val="left"/></w:pPr>';
-  const rPr='<w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="'+sz+'"/><w:szCs w:val="'+sz+'"/>'+
+    (o.tab?'<w:tabs><w:tab w:val="left" w:pos="'+o.tab+'"/></w:tabs><w:ind w:left="'+o.tab+'" w:hanging="'+o.tab+'"/>':(o.ind?'<w:ind w:left="284" w:hanging="142"/>':''))+
+    (o.center?'<w:jc w:val="center"/>':'<w:jc w:val="left"/>')+'</w:pPr>';
+  const rPr='<w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:sz w:val="'+sz+'"/><w:szCs w:val="'+sz+'"/>'+
     (o.b?'<w:b/>':'')+(o.color?'<w:color w:val="'+o.color+'"/>':'')+(o.caps?'<w:caps/>':'')+'</w:rPr>';
-  return '<w:p>'+pPr+'<w:r>'+rPr+'<w:t xml:space="preserve">'+xesc(o.t||'')+'</w:t></w:r></w:p>';
+  const txt = String(o.t||'').split('\t').map(xesc).join('</w:t><w:tab/><w:t xml:space="preserve">');
+  return '<w:p>'+pPr+'<w:r>'+rPr+'<w:t xml:space="preserve">'+txt+'</w:t></w:r></w:p>';
 }
 function docxBlob(paras){
   const doc='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
@@ -140,28 +141,35 @@ function printBlock(html, opts){
 /* ---------- بناء مستند الـCV ---------- */
 function cvParas(){
   const b=B(), tpl=cvTpl(), P=[];
-  const big = tpl==='pro' ? 22 : tpl==='min' ? 16 : 18;
-  P.push(wp({ t:b.name||'', b:true, sz:big, after:40 }));
-  if(b.title) P.push(wp({ t:b.title, sz:12, color:'444444', after:60 }));
-  const contact=[b.addr,b.phone,b.email,b.birth].filter(Boolean).join('  ·  ');
-  if(contact) P.push(wp({ t:contact, sz:10, color:'444444', after:tpl==='min'?120:180, rule:tpl!=='min' }));
-  const sec = t => P.push(wp({ t, b:true, sz:tpl==='min'?11:12, caps:true, before:180, after:60, rule:tpl==='pro' }));
+  const kl = tpl==='klassisch', acc = tpl==='modern' ? '12355B' : '';
+  const big = tpl==='pro' ? 22 : tpl==='modern' ? 22 : tpl==='min' ? 17 : 18;
+  P.push(wp({ t:b.name||'', b:true, sz:big, after:40, center:kl, color:acc }));
+  if(b.title) P.push(wp({ t:b.title, sz:12, color:'444444', after:60, center:kl }));
+  const contact=[b.addr,b.phone,b.email,cvBirth(b.birth)].filter(Boolean).join('  ·  ');
+  if(contact) P.push(wp({ t:contact, sz:10, color:'444444', after:tpl==='min'?100:180, rule:true, center:kl }));
+  const sec = t => P.push(wp({ t, b:true, sz:tpl==='min'?11:12, caps:true, before:tpl==='min'?140:180, after:60, rule:true, color:acc }));
+  /* Klassisch: التاريخ ثم Tab ثم التفاصيل (عمود تاريخ يسار) — نص متسلسل يقرؤه الـATS */
+  const head = (dates, label) => kl
+    ? wp({ t:dates+'\t'+label, b:true, sz:11, after:0, tab:2000 })
+    : wp({ t:(dates?dates+'   ':'')+label, b:true, sz:11, after:0, color:acc });
+  const sub = line => kl ? wp({ t:'\t'+line, sz:10.5, color:'444444', after:30, tab:2000 }) : wp({ t:line, sz:10.5, color:'444444', after:30 });
+  const bul = x => kl ? wp({ t:'\t•  '+x, sz:10.5, after:20, tab:2000 }) : wp({ t:'•  '+x, sz:10.5, ind:true, after:20 });
   if(b.summary){ sec('Profil'); P.push(wp({ t:b.summary, sz:10.5, after:40 })); }
   const ex=b.exp.filter(e=>e.role||e.comp);
   if(ex.length){ sec('Berufserfahrung');
     ex.forEach(e=>{
-      P.push(wp({ t:((e.from||'')+' – '+(e.to||'')).trim()+'   '+(e.role||''), b:true, sz:11, after:0 }));
+      P.push(head(cvRange(e.from,e.to), e.role||''));
       const line=[e.comp,e.city].filter(Boolean).join(', ');
-      if(line) P.push(wp({ t:line, sz:10.5, color:'444444', after:30 }));
-      (e.b||'').split(/\n/).map(x=>x.trim()).filter(Boolean).forEach(x=> P.push(wp({ t:'•  '+x, sz:10.5, ind:true, after:20 })));
+      if(line) P.push(sub(line));
+      (e.b||'').split(/\n/).map(x=>x.trim()).filter(Boolean).forEach(x=> P.push(bul(x)));
     });
   }
   const ed=b.edu.filter(e=>e.deg||e.school);
   if(ed.length){ sec('Ausbildung');
     ed.forEach(e=>{
-      P.push(wp({ t:((e.from||'')+' – '+(e.to||'')).trim()+'   '+(e.deg||''), b:true, sz:11, after:0 }));
+      P.push(head(cvRange(e.from,e.to), e.deg||''));
       const line=[e.school,e.city].filter(Boolean).join(', ');
-      if(line) P.push(wp({ t:line, sz:10.5, color:'444444', after:30 }));
+      if(line) P.push(sub(line));
     });
   }
   if(b.skills){ sec('Kenntnisse'); b.skills.split(',').map(s=>s.trim()).filter(Boolean).forEach(s=>P.push(wp({ t:'•  '+s, sz:10.5, ind:true, after:20 }))); }

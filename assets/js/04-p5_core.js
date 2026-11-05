@@ -231,6 +231,7 @@ function matchAll(){
     else if(goal==='dual')  fPath = c.p.includes('dual')?1 : c.p.includes('ausbildung')?.6 : .3;
     else if(goal==='studium') fPath = c.p.includes('studium')?1:.3;
     else if(goal==='job')   fPath = (c.p.includes('quer')||c.p.includes('weiter'))?1 : c.spd===3?.8 : c.spd===2?.6:.3;
+    else if(goal==='praktikum') fPath = (c.p.includes('ausbildung')||c.p.includes('dual')||c.p.includes('studium'))?1:.8;
     else if(goal==='change') fPath = (c.p.includes('quer')||c.p.includes('weiter'))?1:.8;
 
     /* 5) سرعة الدخول */
