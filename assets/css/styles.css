@@ -1182,3 +1182,44 @@ ol.steps li{font-size:.87rem; line-height:1.95; color:var(--text-2); margin-bott
 .orgrow>h3{margin:0; flex:1; min-width:0}
 .entity.grant .body>.orgrow{padding-inline-start:104px; min-height:44px}
 @media(max-width:430px){ .entity.grant .body>.orgrow{padding-inline-start:0; margin-top:34px} }
+
+/* ---------- الصفحة الرئيسية v2 ---------- */
+.hv2list{display:grid; gap:10px}
+.hv2card{border:1px solid var(--border); border-radius:var(--r3); background:var(--surface); overflow:hidden; box-shadow:var(--sh1)}
+.hv2h{display:flex; align-items:center; gap:12px; width:100%; text-align:start; padding:10px 12px; background:none; border:0; cursor:pointer; color:inherit; font-family:var(--font-ar)}
+.hv2av{flex:none; width:62px; height:62px; border-radius:14px; overflow:hidden; display:block}
+.hv2av svg{display:block; width:100%; height:100%}
+.hv2t{display:flex; flex-direction:column; min-width:0; flex:1}
+.hv2t b{font-family:var(--font-display); font-weight:900; font-size:1.02rem; line-height:1.45}
+.hv2t span{font-size:.84rem; color:var(--text-secondary); line-height:1.5}
+.hv2h .chev,.hv2morebtn .chev{margin-inline-start:auto; flex:none; width:10px; height:10px; border-inline-end:2px solid var(--text-muted); border-bottom:2px solid var(--text-muted); transform:rotate(45deg); transition:transform .18s}
+.hv2card.on .hv2h .chev,.hv2morewrap.on .chev{transform:rotate(-135deg)}
+.hv2b,.hv2morebody{display:none; padding:0 12px 10px}
+.hv2card.on .hv2b,.hv2morewrap.on .hv2morebody{display:block}
+.hv2i{display:flex; align-items:center; gap:10px; width:100%; text-align:start; padding:10px 4px; background:none; border:0; border-top:1px solid var(--border); cursor:pointer; color:inherit; font-family:var(--font-ar)}
+.hv2i b{display:block; font-size:.92rem; font-weight:700}
+.hv2i span span{display:block; font-size:.8rem; color:var(--text-secondary); line-height:1.5; font-weight:400}
+.hv2i>svg:last-child{margin-inline-start:auto; flex:none; color:var(--text-muted); transform:scaleX(-1)}
+.hv2i:hover{background:var(--surface-3)}
+.hv2ic{flex:none; width:32px; height:32px; border-radius:9px; display:grid; place-items:center; background:var(--green-soft); color:var(--green)}
+.hv2small{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.hv2small button{display:flex; align-items:center; gap:10px; padding:14px; border:1px solid var(--border); border-radius:var(--r3); background:var(--surface); cursor:pointer; color:var(--green); font-family:var(--font-ar)}
+.hv2small b{color:var(--ink); font-size:.95rem}
+.hv2morewrap{border:1px dashed var(--border-strong); border-radius:var(--r3)}
+.hv2morebtn{display:flex; align-items:center; gap:8px; width:100%; padding:10px 14px; background:none; border:0; color:var(--text-secondary); cursor:pointer; font-family:var(--font-ar); font-size:.92rem}
+.jcard{background:var(--surface); border:1px solid var(--border); border-radius:var(--r3); padding:16px; box-shadow:var(--sh1)}
+.jhead{display:flex; align-items:center; gap:10px}
+.jhead>span:nth-child(2){display:flex; flex-direction:column}
+.jhead b{font-family:var(--font-display); font-weight:900; font-size:1.1rem}
+.jic{width:36px; height:36px; border-radius:10px; background:var(--green); color:#fff; display:grid; place-items:center; flex:none}
+.jsec{font-size:.8rem; color:var(--text-secondary); margin:14px 0 6px; font-weight:700}
+.jmatch{display:flex; align-items:center; gap:8px; width:100%; text-align:start; padding:9px 12px; margin-bottom:6px; border:1px solid var(--border); border-radius:10px; background:var(--surface); cursor:pointer; color:inherit; font-family:var(--font-ar); font-size:.92rem}
+.jmatch em{margin-inline-start:auto; font-style:normal; font-size:.78rem; background:var(--success-soft); color:var(--success); padding:1px 9px; border-radius:8px}
+.jempty{border:1px dashed var(--border-strong); border-radius:10px; padding:10px 12px; font-size:.88rem; color:var(--text-secondary)}
+.jrow{display:flex; align-items:center; gap:9px; padding:6px 0; font-size:.92rem; background:none; border:0; width:100%; text-align:start; font-family:var(--font-ar); color:inherit}
+.jrow.ok svg{color:var(--success); flex:none}
+.jrow.todo{color:var(--text-secondary); cursor:pointer}
+.jrow.todo:hover{color:var(--ink)}
+.jdot{flex:none; width:16px; height:16px; border-radius:50%; border:1.8px solid var(--border-strong)}
+.jnext{display:flex; align-items:center; gap:8px; width:100%; margin-top:12px; padding:11px 12px; border:0; border-radius:10px; background:var(--green-soft); color:var(--green); cursor:pointer; text-align:start; font-family:var(--font-ar); font-size:.92rem}
+#searchBtn{padding:0 10px}
