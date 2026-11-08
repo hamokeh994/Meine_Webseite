@@ -106,7 +106,7 @@ SCREENS.home = function(){
   let h = S.status ? statusBar() : '<div class="wrap"><div class="statusbar popin"><span class="sb-txt"><b>ما حدّدت وين عايش</b></span><span class="sb-actions"><button class="btn soft sm" onclick="STATUS_SKIPPED=false;rerender()">حدّد هلق</button></span></div></div>';
 
   h += '<div class="wrap stack-lg" style="padding-top:8px; padding-bottom:30px">';
-  h += '<div><h1 style="font-size:1.7rem">أهلين! شو بدك نعمل اليوم؟</h1></div>';
+  h += '<div class="homehero"><h1>أهلين! شو بدك نعمل اليوم؟</h1><p>خطوة وراء خطوة: من أول سؤال لحد ما تقدّم على شغلك أو تدريبك بألمانيا.</p></div>';
   h += searchBox();
   h += nbaCard();
 
