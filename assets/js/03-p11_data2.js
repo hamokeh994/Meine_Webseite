@@ -187,6 +187,29 @@ const RECOGNITION = {
   regulated:'الطب وطب الأسنان والصيدلة، التمريض والقبالة والمهن الطبية المساعدة، المحاماة والقضاء، التدريس في المدارس الحكومية، الهندسة المعمارية (في بعض الولايات)، ومهن كهربائية/فنية مرتبطة بالسلامة العامة. يُقدَّم الملف إلى ZAB أو الجهة المختصة بالولاية، وقد يُطلب اختبار معرفة أو فترة تأهيل.',
   free:'تكنولوجيا المعلومات والبرمجة، التسويق والمبيعات والإدارة، أغلب المهن التجارية والمكتبية، ومعظم الحرف اليدوية غير التنظيمية. لا تحتاج معادلة رسمية إلزامية، لكن معادلة الشهادة (عبر IHK FOSA أو ZAB) تبقى مفيدة لإظهار المستوى الحقيقي للراتب، وتُحسب أحيانًا نقاطًا إضافية في طلبات مثل بطاقة الفرص.'
 };
+/* صفحة التقديم/التطوع المباشرة لكل منظمة — فُتحت وتحققت من وجودها على موقع المنظمة نفسه (تشرين الثاني 2026).
+   المنظمات غير المذكورة هنا لم نجد لها صفحة تقديم مؤكدة، فيظهر لها «الموقع الرسمي» فقط. */
+const VOL_APPLY = {
+  volunta_ww:  'https://www.volunta.de/auslandsdienste/',
+  volunta_ifd: 'https://www.volunta.de/auslandsdienste/',
+  ib_kassel:   'https://ib-freiwilligendienste.de/freiwilligendienste-ausland',
+  afs:         'https://www.afs.de/programme/freiwilligendienst/',
+  cvjm:        'https://www.cvjm-ag.de/website/de/ag/weltweit/internationalefreiwilligendienste',
+  donbosco:    'https://www.donbosco.de/mitmachen/freiwilligendienst/ausland/',
+  artefact:    'https://www.artefact.de/freiwilligendienste/',
+  adra:        'https://adralive.de/',
+  drk:         'https://www.drk.de/mitwirken/freiwilligendienste-im-drk/',
+  ib:          'https://ib-freiwilligendienste.de/freiwilligendienste-deutschland/jetzt-bewerben',
+  via:         'https://www.via-ev.org/incoming',
+  ice:         'https://freiwilligendienst.de/bewerbung/bewerbung-volunteer-in-deutschland/',
+  icja:        'https://www.icja.de/kurzzeit-engagement/dein-workcamp-finden',
+  icja_bew:    'https://www.icja.de/freiwilligendienst/bewirb-dich-hier-online',
+  sci:         'https://www.sci-d.de/finde-dein-camp',
+  volunta_v:   'https://www.volunta.de/volunteering/',
+  volunta_info:'https://www.volunta.de/anfragen/'
+};
+const VOL_APPLY_LABEL = { intl:'تطوّع بالخارج الآن', inland:'قدّم على سنة التطوع الآن', camp:'اختر معسكرك الآن' };
+
 const OFFICIAL_BODIES = [
   { n:'Make it in Germany', ar:'بوابة الحكومة الألمانية الرسمية', u:'https://www.make-it-in-germany.com',
     d:'البوابة الرسمية للحكومة الاتحادية لأصحاب الكفاءات والطلاب والمتدربين من الخارج؛ تشرح التأشيرات والبحث عن عمل ومعادلة الشهادات.', tel:'+49 30 1815-1111' },

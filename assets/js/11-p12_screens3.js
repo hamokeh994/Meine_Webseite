@@ -160,7 +160,9 @@ function orgCard(o, rec){
     '<p class="small" style="margin-top:var(--s3)">'+esc(o.d)+'</p>'+
     '<div class="why"><b>مناسبة لـ:</b> '+esc(o.f)+'</div>'+
   '</div><div class="foot">'+
-    '<a class="btn sm" href="'+esc(o.u)+'" target="_blank" rel="noopener noreferrer">الموقع الرسمي '+ic('ext',13)+'</a>'+
+    (VOL_APPLY[o.id]?'<a class="btn lg block" style="width:100%" href="'+esc(VOL_APPLY[o.id])+'" target="_blank" rel="noopener noreferrer">'+esc(VOL_APPLY_LABEL[o.t]||'تطوّع الآن')+' '+ic('ext',14)+'</a>':
+      '<p class="tiny muted" style="width:100%; margin:0">لم نتأكد من صفحة تقديم مباشرة لهذه المنظمة — تصفّح موقعها الرسمي.</p>')+
+    '<a class="btn '+(VOL_APPLY[o.id]?'ghost ':'')+'sm" href="'+esc(o.u)+'" target="_blank" rel="noopener noreferrer">الموقع الرسمي '+ic('ext',13)+'</a>'+
     '<button class="btn soft sm" onclick="mailDraft(\''+o.id+'\')">'+ic('mailic',13)+' ابعت إيميل جاهز</button>'+
     '<button class="btn ghost sm" onclick="copyText(\''+js(o.e)+'\',\'تم نسخ البريد\')">انسخ البريد</button>'+
   '</div></article>';
