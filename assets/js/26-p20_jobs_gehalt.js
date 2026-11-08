@@ -110,7 +110,7 @@ SCREENS.plattformen = function(){
         (p.jobs?'<span class="tag alt">وظائف</span>':'')+
         (p.network?'<span class="tag alt">شبكة مهنية</span>':'')+
         (p.pay&&p.pay!=='لا'?'<span class="tag ghost">معلومات رواتب</span>':'')+'</div>'+
-      '<h3 style="margin-top:8px">'+esc(p.ar)+'</h3>'+
+      '<div class="orgrow" style="margin-top:8px">'+obBadge(p.name)+'<h3>'+esc(p.ar)+'</h3></div>'+
       '<p class="de bfde">'+esc(p.name)+'</p>'+
       '<p class="small" style="margin-top:8px; line-height:1.9">'+esc(p.what)+'</p>'+
       '<table class="dtable" style="margin-top:12px"><tbody>'+
@@ -280,7 +280,7 @@ function ghSet(k,v,quiet){ const g=ghState(); g[k]=v; save(); if(!quiet) rerende
 function ghSrcCard(title, badge, what, notes, url, kind){
   return '<div class="entity ghcard"><div class="body">'+
     '<div class="bftop"><span class="tag">'+esc(kind)+'</span></div>'+
-    '<h3 style="margin-top:8px">'+esc(title)+'</h3>'+
+    '<div class="orgrow" style="margin-top:8px">'+obBadge(title)+'<h3>'+esc(title)+'</h3></div>'+
     '<p class="small muted">'+esc(badge)+'</p>'+
     '<p class="small" style="margin-top:8px; line-height:1.9">'+what+'</p>'+
     '<ul class="ticks" style="margin-top:10px">'+notes.map(n=>'<li>'+n+'</li>').join('')+'</ul>'+

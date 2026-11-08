@@ -401,7 +401,7 @@ function grantsResultsHtml(){
 function grantCard(s, cond){
   return '<article class="entity grant'+(cond?' cond':'')+'"><div class="body">'+
     '<span class="stamp">'+(cond?'بشروط':'مناسبة إلك')+'</span>'+
-    '<h3>'+esc(s.ar)+'</h3>'+
+    '<div class="orgrow">'+obBadge(s.de)+'<h3>'+esc(s.ar)+'</h3></div>'+
     '<div class="de tiny" style="margin-top:2px">'+esc(s.de)+'</div>'+
     '<p class="small" style="margin-top:var(--s3)">'+esc(s.fit)+'</p>'+
     '<div class="money">'+esc(s.money)+'</div>'+

@@ -153,7 +153,7 @@ function orgCard(o, rec){
   const type = VOL_TYPES.find(t=>t.id===o.t)||{};
   return '<article class="entity"><div class="body">'+
     '<div class="row" style="justify-content:space-between; align-items:flex-start; gap:var(--s2)">'+
-      '<h3>'+esc(o.n)+'</h3>'+
+      '<div class="orgrow">'+obBadge(o.n)+'<h3>'+esc(o.n)+'</h3></div>'+
       (rec?'<span class="pill teal">قد تناسبك</span>':'')+
     '</div>'+
     '<div class="row" style="margin-top:6px"><span class="pill outline de">'+esc(o.tag)+'</span><span class="pill">'+esc(type.ar||'')+'</span></div>'+
@@ -224,7 +224,7 @@ SCREENS.permits = function(){
     '<div><div class="pill green">مهن غير منظَّمة — يمكن العمل بها مباشرة</div><p class="small" style="margin-top:var(--s2)">'+esc(RECOGNITION.free)+'</p></div>'+
     '</div></div>';
   h += '<div><h2 style="margin-bottom:var(--s3)">الجهات الرسمية</h2><div class="grid c2">'+
-    OFFICIAL_BODIES.map(b=>'<article class="entity"><div class="body"><h3>'+esc(b.n)+'</h3>'+
+    OFFICIAL_BODIES.map(b=>'<article class="entity"><div class="body"><div class="orgrow">'+obBadge(b.n)+'<h3>'+esc(b.n)+'</h3></div>'+
       '<div class="small muted">'+esc(b.ar)+'</div><p class="small" style="margin-top:var(--s2)">'+esc(b.d)+'</p>'+
       (b.tel?'<div class="srcline">'+ic('info',12)+'<span class="num">'+esc(b.tel)+'</span></div>':'')+
       '</div><div class="foot">'+

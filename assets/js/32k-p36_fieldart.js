@@ -75,3 +75,24 @@ function faInject(html, banner){
     return faInject(h, (function(f){ return faBanner(x.f, f.ar, f.de, 'المجال المهني'); })(FIELDS.find(f=>f.id===x.f)||{}));
   };
 })();
+
+/* شارات الجهات: أحرف أولى بلون ثابت لكل جهة (ليست شعارات رسمية) */
+const OB_COLORS = ['#0B2A5B','#1F5FBF','#0E7490','#0F8A5F','#6D4AD1','#C2335F','#C2410C','#B45309','#475569','#3F7D20'];
+const OB_OVERRIDE = { 'bundesagentur':'BA', 'make it in germany':'MiG', 'الصليب الأحمر':'DRK', 'linkedin':'in', 'stepstone':'SS' };
+function obInitials(name){
+  let n = String(name||'').split(/\s[—–-]\s|[:(]/)[0].trim();
+  const low = n.toLowerCase();
+  for(const k in OB_OVERRIDE) if(low.indexOf(k)===0) return OB_OVERRIDE[k];
+  const w = n.split(/[\s-]+/).filter(x=>x && !/^(für|fuer|der|die|das|und|des|dem|in|im|zur|am|an|of|the|e\.?v\.?|gmbh|ggmbh)$/i.test(x));
+  if(/[\u0600-\u06FF]/.test(w[0]||'')) return w[0].replace(/^ال/,'').slice(0,2);
+  if(!w.length) return '•';
+  if(/^[A-ZÄÖÜ]{2,5}$/.test(w[0].replace(/[^A-Za-zÄÖÜ]/g,''))) return w[0].replace(/[^A-Za-zÄÖÜ]/g,'');
+  if(w.length===1) return w[0].slice(0,2).toUpperCase();
+  return w.slice(0,3).map(x=>x.charAt(0).toUpperCase()).join('');
+}
+function obBadge(name, size){
+  const t = obInitials(name); let h = 0;
+  for(let i=0;i<t.length+String(name).length;i++) h = (h*31 + String(name).charCodeAt(i%String(name).length||0))>>>0;
+  const c = OB_COLORS[h % OB_COLORS.length];
+  return '<span class="obadge'+(t.length>3?' s':'')+'" style="--c:'+c+(size?';--s:'+size+'px':'')+'" aria-hidden="true">'+esc(t)+'</span>';
+}

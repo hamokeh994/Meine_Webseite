@@ -1172,3 +1172,13 @@ ol.steps li{font-size:.87rem; line-height:1.95; color:var(--text-2); margin-bott
 .faban .fawm{position:absolute; inset-inline-end:-18px; bottom:-26px; color:var(--c); opacity:.12; pointer-events:none; transform:rotate(-8deg)}
 @media(max-width:480px){ .faban{padding:14px} .faban .faic{width:58px; height:58px} .faban .faic svg{width:36px; height:36px} .faban .fawm svg{width:110px; height:110px} }
 @media print{ .faban .fawm{display:none} }
+
+/* ---------- شارة الجهة (أحرف أولى) ---------- */
+.obadge{flex:none; display:inline-grid; place-items:center; width:var(--s,44px); height:var(--s,44px); border-radius:12px; direction:ltr;
+  font-family:var(--font-display); font-weight:900; font-size:.95rem; letter-spacing:.02em; color:var(--c);
+  background:color-mix(in srgb,var(--c) 14%,var(--surface)); border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--surface))}
+.obadge.s{font-size:.78rem; letter-spacing:0}
+.orgrow{display:flex; align-items:center; gap:12px; min-width:0}
+.orgrow>h3{margin:0; flex:1; min-width:0}
+.entity.grant .body>.orgrow{padding-inline-start:104px; min-height:44px}
+@media(max-width:430px){ .entity.grant .body>.orgrow{padding-inline-start:0; margin-top:34px} }
