@@ -62,7 +62,7 @@ SCREENS.home = function(){
     pathCard('Duales Studium','الدراسة المزدوجة','دراسة جامعية + عمل في شركة بعقد وراتب. تجمع الشهادة الأكاديمية بالخبرة.','kb') +
     pathCard('Studium','الدراسة الجامعية','مسار أكاديمي 3–4 سنوات، بلا راتب وبرسوم فصلية، يفتح وظائف متخصصة.','studium') +
     pathCard('Weiterbildung','التأهيل والتطوير','دورات معتمدة لمن لديه خبرة سابقة، كثير منها ممول من وكالة العمل.','sources') +
-    pathCard('Quereinstieg','الدخول الجانبي','الانتقال إلى مجال جديد اعتمادًا على خبرتك السابقة + تأهيل قصير.','assess') +
+    pathCard('Quereinstieg','تغيير المهنة','الانتقال إلى مجال جديد اعتمادًا على خبرتك السابقة + تأهيل قصير.','assess') +
     pathCard('Anerkennung','الاعتراف بالشهادة','التحقق من شهادتك الأجنبية عبر anabin قبل أي خطوة أخرى.','abroad') +
   '</div></div>';
 
@@ -103,7 +103,7 @@ const GOAL_HELP = {
   ausbildung:'Ausbildung: تدريب مهني مدفوع (2 إلى 3.5 سنة) تجمع فيه العمل في شركة والدراسة في مدرسة مهنية، وتنتهي بشهادة مهنية معترف بها.',
   studium:'Studium: دراسة جامعية (Bachelor / Master) في جامعة أو Fachhochschule، وتحتاج شهادة ثانوية معترفًا بها ولغة بمستوى عالٍ.',
   dual:'Duales Studium: دراسة جامعية مع عمل في شركة طوال الدراسة براتب شهري — تحصل على شهادة جامعية وخبرة عملية معًا.',
-  change:'تغيير مجال: تنتقل من مهنتك الحالية إلى مهنة جديدة عبر دورة أو Weiterbildung أو دخول جانبي.'
+  change:'تغيير مجال: تنتقل من مهنتك الحالية إلى مهنة جديدة عبر دورة أو Weiterbildung أو تغيير المهنة.'
 };
 function chip(v,label,on,key){ return '<button class="chip '+(on?'on':'')+'" onclick="pickOnb(this,\''+key+'\',\''+v+'\')">'+esc(label)+'</button>'; }
 /* التحديد يعدّل الأزرار في مكانها — بلا إعادة رسم وبلا قفزة إلى أعلى الصفحة */
@@ -235,7 +235,7 @@ const PATH_HELP = {
   ausbildung:'<b>Ausbildung</b> = تدريب مهني مدفوع (2–3.5 سنة): عمل في شركة + مدرسة مهنية',
   dual:'<b>Duales Studium</b> = دراسة جامعية + عمل في شركة براتب',
   studium:'<b>Studium</b> = دراسة جامعية',
-  quer:'<b>دخول جانبي</b> = وظيفة مباشرة دون Ausbildung (عادةً كمساعد أو بخبرتك السابقة)',
+  quer:'<b>تغيير المهنة</b> = وظيفة مباشرة دون Ausbildung (عادةً كمساعد أو بخبرتك السابقة)',
   weiter:'<b>Weiterbildung</b> = دورة تأهيل لمن لديه مهنة سابقة'
 };
 function resultMini(r,i){
@@ -285,7 +285,7 @@ function resultCard(r,i){
   (S.onb.goal==='praktikum'?'<button class="btn soft" onclick="searchPrak(\''+c.id+'\')">'+ic('search',16)+' ابحث عن Praktikum</button>':'')+'</div>'+
   '</div>';
 }
-function pathLabel(p){ return {ausbildung:'Ausbildung', dual:'Duales Studium', studium:'Studium', quer:'دخول جانبي', weiter:'Weiterbildung'}[p]||p; }
+function pathLabel(p){ return {ausbildung:'Ausbildung', dual:'Duales Studium', studium:'Studium', quer:'تغيير المهنة', weiter:'Weiterbildung'}[p]||p; }
 
 /* ================= مجال ================= */
 SCREENS.field = function(fid){

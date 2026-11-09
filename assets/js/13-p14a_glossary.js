@@ -207,7 +207,7 @@ const GLOSS = [
 ['die Meisterprüfung','امتحان الماستر الحرفي'],
 ['die Umschulung','إعادة التأهيل لمهنة أخرى'],
 ['die Einstiegsqualifizierung','تأهيل تمهيدي قبل التدريب'],
-['der Quereinstieg','الدخول الجانبي إلى مهنة'],
+['der Quereinstieg','تغيير المهنة إلى مهنة'],
 ['die Industrie- und Handelskammer (IHK)','غرفة الصناعة والتجارة'],
 ['die Handwerkskammer (HWK)','غرفة الحرف'],
 ['der Hauptschulabschluss','شهادة التعليم الأساسي'],

@@ -212,7 +212,7 @@ const CAREERS = [
  search:'Berufskraftfahrer', study:null},
 
 {id:'disponent', ar:'منسّق نقل (Disponent)', de:'Disponent/in Transport & Logistik', f:'log', p:['quer','weiter'],
- t:{comp:3,num:3,det:3,ppl:3,cust:2}, lang:'B2', edu:'mittel', spd:2, shift:0, dur:'دخول جانبي بعد خبرة أو Ausbildung لوجستي', pay:null,
+ t:{comp:3,num:3,det:3,ppl:3,cust:2}, lang:'B2', edu:'mittel', spd:2, shift:0, dur:'تغيير المهنة بعد خبرة أو Ausbildung لوجستي', pay:null,
  desc:'تخطيط الجولات وتوزيع الشاحنات والسائقين — مدخل شائع لأصحاب خبرة اللوجستيات القادمين من الخارج.',
  learn:['تخطيط الجولات وبرامج TMS','إدارة السائقين والوقت','حل المشاكل اللحظية'],
  req:['خبرة سابقة في النقل عادةً','ألمانية B2 للتواصل السريع','هدوء تحت الضغط'],

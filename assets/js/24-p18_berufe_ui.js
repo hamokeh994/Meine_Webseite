@@ -210,24 +210,8 @@ SCREENS.beruf = function(id){
     '<p class="tiny muted" style="margin-top:10px">في BERUFENET اكتب اسم المهنة في خانة البحث — بحثهم لا يدعم رابطًا جاهزًا بفلتر، ولا نتظاهر بأنه يدعمه.</p>'+
   '</div>';
 
-  /* المصطلحات */
-  h += '<div class="card pad-lg"><h3>مصطلحات المهنة — Fachbegriffe</h3>'+
-    '<p class="small muted" style="margin-top:6px">هذه الكلمات هي ما ستسمعه في المقابلة وفي أول يوم عمل. احفظها قبل التقديم.</p>'+
-    '<div class="glist" style="margin-top:12px">'+
-      b.voc.map(v=>'<div class="grow"><span class="de">'+esc(v[0])+'</span><span>'+esc(v[1])+'</span></div>').join('')+
-    '</div>'+
-    '<div class="row" style="margin-top:12px"><button class="btn soft sm" onclick="bfCopyVoc(\''+b.id+'\')">انسخ كل المصطلحات</button>'+
-    '<button class="btn ghost sm" onclick="go(\'glossary\')">المعجم المهني الكامل</button></div>'+
-  '</div>';
-
-  /* أسئلة المقابلة */
-  h += '<div class="card pad-lg"><h3>أسئلة مقابلة خاصة بهذه المهنة</h3>'+
-    '<div class="stack" style="margin-top:12px">'+
-      b.q.map(q=>'<div class="qrow"><span class="de">'+esc(q)+'</span></div>').join('')+
-    '</div>'+
-    '<div class="row" style="margin-top:12px"><button class="btn soft sm" onclick="go(\'ivbank\')">بنك أسئلة المقابلات الكامل</button>'+
-    '<button class="btn ghost sm" onclick="bfCopyQ(\''+b.id+'\')">انسخ الأسئلة</button></div>'+
-  '</div>';
+  /* المصطلحات والأسئلة — قابلة للتحديد والطباعة والتصدير (p40) */
+  h += bfSelBlock(b);
 
   /* مهن مشابهة */
   if(b.sim && b.sim.length){

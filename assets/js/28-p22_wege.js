@@ -403,33 +403,33 @@ async function umDocx(){
 
 /* ================= 3. Quereinstieg ================= */
 SCREENS.quereinstieg = function(){
-  let h = pageHead('Quereinstieg — الدخول الجانبي إلى مجال جديد','دخول مهنة أو مجال من خلفية مختلفة عن المسار التقليدي، اعتمادًا على خبرتك ومهاراتك القابلة للنقل — لا على شهادة جديدة بالضرورة.','Quereinstieg / Beruflicher Einstieg');
+  let h = pageHead('Quereinstieg — تغيير المهنة إلى مجال جديد','دخول مهنة أو مجال من خلفية مختلفة عن المسار التقليدي، اعتمادًا على خبرتك ومهاراتك القابلة للنقل — لا على شهادة جديدة بالضرورة.','Quereinstieg / Beruflicher Einstieg');
   h += '<div class="wrap stack-lg" style="padding-bottom:30px">';
 
   h += '<div class="card pad-lg"><h3>Was bedeutet Quereinstieg?</h3>'+
     '<p class="small" style="margin-top:10px; line-height:2">أن تدخل مجالًا أو مهنة لم تتدرّب عليها رسميًا، اعتمادًا على ما تملكه فعلًا. صاحب العمل يوظّفك لأن خبرتك ومهاراتك تكفي للمهمة، وليس لأنك تحمل شهادة تلك المهنة.</p>'+
     '<p class="small muted" style="margin-top:10px; line-height:2">يعتمد نجاحه حسب المهنة على مزيج من: <b class="de">Berufserfahrung</b> · <b>مهارات قابلة للنقل (transferable skills)</b> · <b class="de">Weiterbildung</b> · <b class="de">Qualifizierung</b> · <b class="de">Einarbeitung</b> داخل الشركة · <b class="de">Praktikum</b>.</p>'+
-    '<div class="note warn" style="margin-top:14px">'+ic('alert',18)+'<div><b>حدّ مهم:</b> الدخول الجانبي غير ممكن في المهن المنظّمة قانونًا (reglementierte Berufe) — مثل التمريض والطب والصيدلة والمحاماة وكثير من المهن الصحية والتربوية. هذه تتطلب مؤهلًا معترفًا به قانونًا، ولا يغني عنه أي قدر من الخبرة.</div></div>'+
+    '<div class="note warn" style="margin-top:14px">'+ic('alert',18)+'<div><b>حدّ مهم:</b> تغيير المهنة غير ممكن في المهن المنظّمة قانونًا (reglementierte Berufe) — مثل التمريض والطب والصيدلة والمحاماة وكثير من المهن الصحية والتربوية. هذه تتطلب مؤهلًا معترفًا به قانونًا، ولا يغني عنه أي قدر من الخبرة.</div></div>'+
   '</div>';
 
   h += '<div class="card pad-lg"><h3>Quereinstieg ≠ المسارات الأخرى</h3>'+
     '<ul class="ticks" style="margin-top:10px">'+
-    ['<b class="de">Quereinstieg ≠ Umschulung</b> — الدخول الجانبي لا ينتهي بشهادة مهنية جديدة، وإعادة التأهيل تنتهي بها.',
+    ['<b class="de">Quereinstieg ≠ Umschulung</b> — تغيير المهنة لا ينتهي بشهادة مهنية جديدة، وإعادة التأهيل تنتهي بها.',
      '<b class="de">Quereinstieg ≠ Ausbildung</b> — لا عقد تدريب ولا مدرسة مهنية ولا امتحان أمام الغرفة.',
-     '<b class="de">Quereinstieg ≠ Weiterbildung</b> — التأهيل يطوّر مؤهلك الحالي، والدخول الجانبي ينقلك إلى مجال آخر.',
+     '<b class="de">Quereinstieg ≠ Weiterbildung</b> — التأهيل يطوّر مؤهلك الحالي، وتغيير المهنة ينقلك إلى مجال آخر.',
      '<b class="de">Quereinstieg ≠ Einstiegsqualifizierung</b> — الأخيرة برنامج رسمي محدد بقانون هدفه الوصول إلى Ausbildung.']
      .map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
 
   h += '<div class="card pad-lg"><h3>كيف تنجح فيه عمليًا؟</h3><ol class="steps" style="margin-top:12px">'+
     [['اكتب مهاراتك القابلة للنقل','ليس المسمى الوظيفي بل ما تجيده فعلًا: التعامل مع الزبائن، الدقة، القيادة، اللغات، التنظيم، العمل تحت ضغط.'],
-     ['اختر مجالًا يقبل الدخول الجانبي','القطاعات التي فيها نقص كوادر تقبل أكثر: اللوجستيك، التجزئة، الضيافة، الرعاية المساعدة، بعض مجالات IT، النظافة وإدارة المرافق، النقل.'],
+     ['اختر مجالًا يقبل تغيير المهنة','القطاعات التي فيها نقص كوادر تقبل أكثر: اللوجستيك، التجزئة، الضيافة، الرعاية المساعدة، بعض مجالات IT، النظافة وإدارة المرافق، النقل.'],
      ['أضف تأهيلًا قصيرًا يسدّ الفجوة','رخصة رافعة، شهادة سلامة، دورة برمجة، شهادة لغة، رخصة قيادة — شيء ملموس يظهر في السيرة الذاتية.'],
      ['اطلب Praktikum قصيرًا','أسبوعان يثبتان جديتك أكثر من أي رسالة تقديم، ويعطيانك مرجعًا ألمانيًا.'],
      ['أعد كتابة سيرتك الذاتية للمجال الجديد','رتّب الخبرات بحيث يظهر ما يخدم الوظيفة الجديدة أولًا، واشرح التحوّل في رسالة التقديم بجملتين.'],
      ['اشرح التحوّل في المقابلة بثقة','لماذا تغيّر، ماذا فعلت عمليًا لتثبت جديتك، وماذا تنقل معك من مجالك القديم.']]
      .map(s=>'<li><b>'+esc(s[0])+'</b> — '+esc(s[1])+'</li>').join('')+'</ol>'+
     '<div class="row" style="margin-top:14px; flex-wrap:wrap">'+
-      '<button class="btn soft sm" onclick="ivSetCat(\'quer\');go(\'ivbank\')">أسئلة مقابلة المتحوّلين</button>'+
+      '<button class="btn soft sm" onclick="ivSetCat(\'quer\');go(\'ivbank\')">أسئلة مقابلة الراغبين بتغيير مهنتهم</button>'+
       '<button class="btn soft sm" onclick="go(\'cv\')">أعد بناء سيرتك الذاتية</button>'+
       extLink(Q_BA_WECHS,'وكالة العمل — Beruf wechseln', true)+
       extLink(Q_ANERK,'هل مهنتك منظّمة؟ تحقق هنا', true)+
@@ -452,11 +452,11 @@ function qeBody(){
      'Quereinstieg ≠ Einstiegsqualifizierung — الأخيرة برنامج رسمي محدد بقانون']
      .map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></section>';
 }
-function qePrint(){ printDoc({ title:'Quereinstieg — الدخول الجانبي', sub:'التعريف والفروق وكيف تنجح فيه', body:qeBody(), sources:WEGE_SRC }); }
+function qePrint(){ printDoc({ title:'Quereinstieg — تغيير المهنة', sub:'التعريف والفروق وكيف تنجح فيه', body:qeBody(), sources:WEGE_SRC }); }
 async function qeDocx(){
   const P=[wp({ t:'Was bedeutet Quereinstieg?', b:true, sz:13, rule:true, after:60 }),
            wp({ t:'دخول مهنة أو مجال من خلفية مختلفة، اعتمادًا على الخبرة والمهارات القابلة للنقل. غير ممكن في المهن المنظّمة قانونًا.', sz:10.5, after:60 })];
-  await saveDocx('Quereinstieg.docx','Quereinstieg — الدخول الجانبي','التعريف والفروق', P, WEGE_SRC, 'Quereinstieg');
+  await saveDocx('Quereinstieg.docx','Quereinstieg — تغيير المهنة','التعريف والفروق', P, WEGE_SRC, 'Quereinstieg');
 }
 
 /* ================= 4. Einstiegsqualifizierung (EQ) ================= */
@@ -491,7 +491,7 @@ SCREENS.eq = function(){
     ['<b class="de">EQ ≠ Ausbildung</b> — لا شهادة مهنية في نهايتها ولا امتحان أمام الغرفة.',
      '<b class="de">EQ ≠ Umschulung</b> — إعادة التأهيل لمن لديه مسار مهني سابق ويريد شهادة جديدة.',
      '<b class="de">EQ ≠ Weiterbildung</b> — التأهيل يطوّر مؤهلًا موجودًا، وEQ تمهّد لأول مؤهل.',
-     '<b class="de">EQ ≠ Quereinstieg</b> — الدخول الجانبي ليس برنامجًا رسميًا محددًا بقانون.']
+     '<b class="de">EQ ≠ Quereinstieg</b> — تغيير المهنة ليس برنامجًا رسميًا محددًا بقانون.']
      .map(x=>'<li>'+x+'</li>').join('')+'</ul>'+
     '<div class="note info" style="margin-top:14px">'+ic('info',18)+'<div><b>لماذا هي مفيدة للقادمين الجدد تحديدًا؟</b> لأنها تحلّ أكبر مشكلتين في التقديم على Ausbildung: نقص الخبرة الألمانية، وعدم معرفة الشركة بك. بعد أشهر داخل الشركة تصبح شخصًا معروفًا لا اسمًا في ملف.</div></div>'+
   '</div>';

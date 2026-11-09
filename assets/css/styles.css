@@ -1223,3 +1223,42 @@ ol.steps li{font-size:.87rem; line-height:1.95; color:var(--text-2); margin-bott
 .jdot{flex:none; width:16px; height:16px; border-radius:50%; border:1.8px solid var(--border-strong)}
 .jnext{display:flex; align-items:center; gap:8px; width:100%; margin-top:12px; padding:11px 12px; border:0; border-radius:10px; background:var(--green-soft); color:var(--green); cursor:pointer; text-align:start; font-family:var(--font-ar); font-size:.92rem}
 #searchBtn{padding:0 10px}
+
+/* ===== Phase 1 (2026-11): vocabulary rows, selection toolbar, print fixes ===== */
+.vocrow{display:grid; grid-template-columns:auto minmax(0,1fr) minmax(0,1fr); gap:10px 14px; align-items:center; min-width:0;
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--r1); padding:10px 12px; cursor:pointer; position:relative}
+.vocrow.q{grid-template-columns:auto auto minmax(0,1fr)}
+.vocrow .de{font-family:var(--font-lat); direction:ltr; text-align:left; unicode-bidi:isolate; font-weight:700; font-size:.88rem; line-height:1.6; overflow-wrap:break-word; word-break:normal; letter-spacing:0; min-width:0}
+.vocrow .ar{font-family:var(--font-ar); direction:rtl; text-align:right; unicode-bidi:isolate; font-size:.92rem; line-height:1.7; min-width:0; overflow-wrap:break-word}
+.vocrow input{width:20px; height:20px; accent-color:var(--green); margin:0; cursor:pointer}
+.vocrow.sel{border-color:var(--green); background:var(--green-soft)}
+.vocrow .no{font-family:var(--font-lat); font-size:.72rem; color:var(--text-3); direction:ltr}
+@media(max-width:620px){ .vocrow{grid-template-columns:auto minmax(0,1fr)} .vocrow .ar{grid-column:2} .vocrow.q .de{grid-column:3} .vocrow.q{grid-template-columns:auto auto minmax(0,1fr)} }
+.selbar{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.selbar .cnt{font-size:.82rem; color:var(--text-2); margin-inline-start:auto}
+.selgrp{margin-top:14px}
+.selgrp > h4{font-size:.95rem; margin-bottom:8px; display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+
+@media print{
+  @page{ margin:16mm 14mm 20mm;
+    @bottom-center{ content:"Seite " counter(page) " / " counter(pages); font:8pt 'Cairo',sans-serif; color:#555 }
+    @bottom-left{ content:"Hekmat-logistics · Karriere Navigator"; font:7pt 'JetBrains Mono',monospace; color:#0B2A5B } }
+  /* the old position:fixed footer was painted over table rows and hid them: the copyright now lives in the page margin boxes and in the legal page at the end */
+  .docfoot{ display:none !important }
+  .pdf.branded,.brandwrap{ padding-bottom:0 !important }
+  #printArea,.pdf,.pdf *{ overflow:visible !important }
+  .docfoot{ overflow:hidden !important }
+  .pdf section{ break-inside:auto !important; page-break-inside:auto !important }
+  .pdf .box{ break-inside:auto !important; page-break-inside:auto !important }
+  .pdf .box > b:first-child{ break-after:avoid }
+  .pdf table{ table-layout:auto !important; width:100% !important; max-width:100% !important }
+  .pdf thead{ display:table-header-group }
+  .pdf tr,.pdf li{ break-inside:avoid; page-break-inside:avoid }
+  .pdf td,.pdf th{ overflow-wrap:break-word; word-break:normal; hyphens:manual; vertical-align:top; unicode-bidi:plaintext }
+  .pdf td.de,.pdf th.de,.pdf .de{ unicode-bidi:isolate; direction:ltr; text-align:left; letter-spacing:0 }
+  .pdf td.ar{ direction:rtl; text-align:right }
+  .pdf td.no,.pdf th.no{ width:9mm; text-align:center; direction:ltr }
+  .pdf h2,.pdf h3{ break-after:avoid; page-break-after:avoid }
+  .pdf img,.pdf svg{ max-width:100% }
+  .pdf p{ orphans:3; widows:3 }
+}

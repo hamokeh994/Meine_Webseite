@@ -16,7 +16,7 @@ const HUBS = [
     { id:'dualstudium', ic:'cap',     ar:'الدراسة المزدوجة',   de:'Duales Studium',     tone:'y', sub:'دراسة + عمل بعقد وراتب. الأنواع الأربعة، الفرق عن التدريب المهني، وكيف تبدأ خطوة بخطوة.', cta:'افهم Duales Studium' },
     { id:'weiterbildung', ic:'award', ar:'التأهيل والترقّي',    de:'Weiterbildung',      tone:'',  sub:'Fachwirt · Betriebswirt · Meister · Techniker · AdA وغيرها — مع الشروط والتمويل.', cta:'اعرف مساراتك' },
     { id:'umschulung',  ic:'bolt',    ar:'إعادة التأهيل',       de:'Umschulung',         tone:'o', sub:'شهادة مهنية جديدة في مهنة أخرى: الخطوات، ما تحتاجه، وكيف يبدأ التمويل.', cta:'افتح Umschulung' },
-    { id:'quereinstieg', ic:'compass', ar:'الدخول الجانبي',     de:'Quereinstieg',       tone:'',  sub:'الدخول إلى مجال جديد بخبرتك أنت — أين ينجح وأين يستحيل قانونًا.', cta:'افتح Quereinstieg' },
+    { id:'quereinstieg', ic:'compass', ar:'تغيير المهنة',     de:'Quereinstieg',       tone:'',  sub:'الدخول إلى مجال جديد بخبرتك أنت — أين ينجح وأين يستحيل قانونًا.', cta:'افتح Quereinstieg' },
     { id:'eq',          ic:'shield',  ar:'التأهيل التمهيدي',    de:'Einstiegsqualifizierung', tone:'y', sub:'تدريب عملي طويل داخل شركة هدفه الوصول إلى مكان تدريب مهني — منظّم بـ § 54a SGB III.', cta:'افتح EQ' },
     { id:'ausbildung',  ic:'cap',     ar:'ابحث عن Ausbildung', de:'Ausbildungsplatz',   tone:'',  sub:'أماكن تدريب حقيقية عبر البحث الرسمي لوكالة العمل، بفلاتر عربية.', cta:'ابحث الآن' },
     { id:'studium',     ic:'cap',     ar:'ابحث عن Studium',    de:'Studiengangsuche',   tone:'o', sub:'التخصصات الجامعية عبر Hochschulkompass وبحث وكالة العمل.', cta:'ابحث عن تخصص' }
@@ -102,7 +102,7 @@ SCREENS.home = function(){
     pathCard('Duales Studium','الدراسة المزدوجة','دراسة جامعية + عمل في شركة بعقد وراتب. تجمع الشهادة بالخبرة.','dualstudium') +
     pathCard('Umschulung','إعادة التأهيل','شهادة مهنية جديدة في مهنة أخرى، بعد استشارة وموافقة تمويل.','umschulung') +
     pathCard('Weiterbildung','التأهيل والترقّي','Meister وFachwirt وTechniker — سلّم الترقّي بعد الشهادة المهنية.','weiterbildung') +
-    pathCard('Quereinstieg','الدخول الجانبي','الانتقال إلى مجال جديد بخبرتك السابقة + تأهيل قصير.','quereinstieg') +
+    pathCard('Quereinstieg','تغيير المهنة','الانتقال إلى مجال جديد بخبرتك السابقة + تأهيل قصير.','quereinstieg') +
     pathCard('Einstiegsqualifizierung','التأهيل التمهيدي','تدريب عملي طويل داخل شركة هدفه الوصول إلى Ausbildung.','eq') +
   '</div></div>';
 
