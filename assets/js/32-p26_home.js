@@ -131,7 +131,7 @@ NAV.length = 0;
   ['quereinstieg','Quereinstieg','compass','المهن والتأهيل'],
   ['eq','Einstiegsqualifizierung','shield','المهن والتأهيل'],
   ['ausbildung','ابحث عن Ausbildung','cap','المهن والتأهيل'],
-  ['studium','ابحث عن Studium','cap','المهن والتأهيل'],
+  ['studium','ابحث عن جامعة','cap','المهن والتأهيل'],
 
   ['cv','السيرة الذاتية','doc','التقديم والمقابلة'],
   ['bewerbung','Bewerbung','mail','التقديم والمقابلة'],

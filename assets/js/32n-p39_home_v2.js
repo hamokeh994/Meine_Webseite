@@ -27,7 +27,7 @@ const HV2_CARDS = [
     ['weiterbildung','award','Weiterbildung','Meister وFachwirt وTechniker بعد الشهادة'],
     ['quereinstieg','compass','Quereinstieg','الانتقال إلى مجال جديد بخبرتك']] },
   { k:'stu', bg:'success', t:'أبحث عن دراسة جامعية (Studium)', sub:'تخصصات، جامعات، منح', items:[
-    ['studium','search','دوّر على Studium','تخصصات الجامعات الألمانية'],
+    ['studium','search','ابحث عن جامعة','جامعات وHochschulen حسب الولاية، تخصصات بالعربية، ANABIN وZAB'],
     ['grants','award','المنح الدراسية','منح حقيقية وكيف تجهّز ملفك'],
     ['abroad','globe','طريقك إلى ألمانيا','الأوراق واللغة والتأشيرة واعتراف الشهادة']] },
   { k:'cv', bg:'success', t:'أجهّز ملفّ التقديم', sub:'سيرة، رسالة، متابعة الطلبات', items:[

@@ -1267,3 +1267,22 @@ ol.steps li{font-size:.87rem; line-height:1.95; color:var(--text-2); margin-bott
 .ausnav .chip b.num{display:inline-grid; place-items:center; min-width:18px; height:18px; border-radius:9px; background:var(--green-soft); color:var(--green); font-size:.7rem}
 .ausnav .chip.on b.num{background:#fff}
 @media(min-width:1000px){ .grid.c3{grid-template-columns:repeat(3,1fr)} }
+
+/* ===== Phase 4: university finder ===== */
+.unibar{padding-bottom:6px}
+.unibox{padding:0; overflow:hidden}
+.unihead{display:flex; justify-content:space-between; align-items:center; gap:12px; width:100%; background:transparent; border:0; padding:14px 16px; cursor:pointer; text-align:start; font-family:var(--font-ar); color:inherit}
+.uniarrow{transition:transform .2s; display:grid; place-items:center; flex:none}
+.unibox.open .uniarrow{transform:rotate(90deg)}
+.unibody{padding:0 16px 16px; border-top:1px solid var(--border); font-size:.92rem; line-height:1.9}
+.unibody h4{font-size:.95rem; color:var(--ink)}
+.unicard.uk-priv{border-inline-start:5px solid var(--orange, #E8590C)}
+.unicard.uk-uni{border-inline-start:5px solid var(--green, #16794C)}
+.unicard.uk-hs{border-inline-start:5px solid var(--secondary, #1C5FA6)}
+.tag.unik.uk-priv{background:#FFE8CC; color:#9C3D00}
+.tag.unik.uk-uni{background:#D3F0E0; color:#0B5A33}
+.tag.unik.uk-hs{background:#D6E6FB; color:#124A8A}
+:root[data-theme="dark"] .tag.unik.uk-priv{background:#4a2a0a; color:#ffc98a}
+:root[data-theme="dark"] .tag.unik.uk-uni{background:#10372a; color:#9fe3bd}
+:root[data-theme="dark"] .tag.unik.uk-hs{background:#14305a; color:#a9cbff}
+ol.steps{padding-inline-start:20px; display:grid; gap:6px; margin:6px 0}
