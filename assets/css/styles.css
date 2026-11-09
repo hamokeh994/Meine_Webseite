@@ -1262,3 +1262,8 @@ ol.steps li{font-size:.87rem; line-height:1.95; color:var(--text-2); margin-bott
   .pdf img,.pdf svg{ max-width:100% }
   .pdf p{ orphans:3; widows:3 }
 }
+.ausnav{flex-wrap:nowrap; overflow-x:auto; padding-bottom:8px; scrollbar-width:thin}
+.ausnav .chip{flex:none; white-space:nowrap}
+.ausnav .chip b.num{display:inline-grid; place-items:center; min-width:18px; height:18px; border-radius:9px; background:var(--green-soft); color:var(--green); font-size:.7rem}
+.ausnav .chip.on b.num{background:#fff}
+@media(min-width:1000px){ .grid.c3{grid-template-columns:repeat(3,1fr)} }
