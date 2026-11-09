@@ -176,3 +176,19 @@ function wbmSend(e){
     return h.slice(0,k+marker.length) + add + h.slice(k+marker.length);
   };
 })();
+/* printing / Word of the Weiterbildung guide now also includes the practical block */
+(function(){
+  const strip = s => String(s).replace(/<[^>]+>/g,'');
+  const _body = wbBody;
+  wbBody = function(){
+    let h = '<section><h2>Fachwirt · Betriebswirt · Meister</h2>'+WBQ.map(q=>
+      '<div class="box"><b>'+esc(q.ar)+'</b><div class="de">'+esc(q.de)+'</div><div>'+esc(strip(q.was))+'</div><table>'+
+      '<tr><td>الشروط</td><td>'+esc(strip(q.vor))+'</td></tr><tr><td>أين</td><td>'+esc(strip(q.ort))+'</td></tr>'+
+      '<tr><td>الشكل</td><td>'+esc(strip(q.form))+'</td></tr><tr><td>المدة</td><td>'+esc(strip(q.dauer))+'</td></tr>'+
+      '<tr><td>التكاليف</td><td>'+esc(strip(q.kost))+'</td></tr></table></div>').join('')+'</section>';
+    h += '<section><h2>مؤسسات تعليمية — Bildungsanbieter</h2><table><thead><tr><th>المؤسسة</th><th>المدينة</th><th>النوع</th><th>الموقع</th></tr></thead><tbody>'+
+      WBI.map(i=>'<tr><td>'+esc(i.name)+'</td><td>'+esc(i.city)+'</td><td>'+esc(i.mode)+'</td><td class="de">'+esc(i.site)+(i.mail?'<br>'+esc(i.mail):'')+'</td></tr>').join('')+'</tbody></table>'+
+      '<p class="meta">روابط تم التحقق منها بتاريخ 09.11.2026 — الأسعار والمواعيد تتغير.</p></section>';
+    return h + _body();
+  };
+})();
