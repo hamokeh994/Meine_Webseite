@@ -68,7 +68,7 @@ SCREENS.visa = function(){
   h += '<div class="chiprow"><button class="chip'+(!VISAF?' on':'')+'" onclick="VISAF=null;rerender()">الكل ('+VISAS.length+')</button>'+
     VISAS.map(v=>'<button class="chip'+(VISAF===v.id?' on':'')+'" onclick="VISAF=\''+v.id+'\';rerender()">'+esc(v.ar)+'</button>').join('')+'</div>';
   h += '<div class="stack-lg">'+VISAS.filter(v=>!VISAF||v.id===VISAF).map(v=>
-    '<article class="entity visacard"><div class="body"><div class="bftop"><span class="tag unik">'+ic(v.icon,13)+' '+esc(v.de.match(/§[^)]*/)?v.de.match(/§[^)]*/)[0]:'')+'</span></div>'+
+    '<article class="entity visacard"><div class="body"><div class="bftop"><span class="tag unik de" dir="ltr">'+ic(v.icon,13)+' '+esc(v.de.match(/§[^)]*/)?v.de.match(/§[^)]*/)[0]:'')+'</span></div>'+
     '<h3 style="margin-top:8px">'+esc(v.ar)+'</h3><p class="de bfde">'+esc(v.de)+'</p>'+
     '<table class="dtable" style="margin-top:12px"><tbody>'+
       '<tr><td>لمن تناسب؟</td><td>'+esc(v.who)+'</td></tr>'+
