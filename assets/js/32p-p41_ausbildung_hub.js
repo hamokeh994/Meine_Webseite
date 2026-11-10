@@ -9,7 +9,8 @@ const AUS_TABS = [
   ['weiter','Weiterbildung','award','Weiterbildung'],
   ['dual','الدراسة المزدوجة','cap','Duales Studium'],
   ['um','Umschulung','bolt','Umschulung'],
-  ['quer','تغيير المهنة','compass','Quereinstieg']
+  ['quer','تغيير المهنة','compass','Quereinstieg'],
+  ['kb','دليل التدريب المهني','book','Ausbildung Handbuch']
 ];
 function ausTab(k){ AUSTAB = k; rerender(); try{ document.querySelector('.colmain').scrollTo({top:0}); window.scrollTo(0,0); }catch(e){} }
 function ausBody(html){
@@ -76,6 +77,7 @@ SCREENS.ausbildung = function(){
     else if(AUSTAB==='dual') body = ausBody(SCREENS.dualstudium());
     else if(AUSTAB==='um') body = ausBody(SCREENS.umschulung());
     else if(AUSTAB==='quer') body = ausBody(SCREENS.quereinstieg());
+    else if(AUSTAB==='kb') body = ausBody(SCREENS.kb());
   }catch(e){ body = '<div class="note warn">'+ic('alert',18)+'<div>تعذّر عرض هذا القسم. أعد المحاولة أو افتحه من القائمة الجانبية.</div></div>'; }
   h += body.replace(/^<div class="wrap stack-lg"[^>]*>/,'<div class="stack-lg">');
   /* prev / next */

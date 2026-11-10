@@ -110,12 +110,12 @@ hr{border:0; height:1px; background:var(--border); margin:0}
 /* ---------- 3. TYPOGRAPHY ---------- */
 h1,h2,h3,h4{font-family:var(--font-display); line-height:1.4; margin:0; text-wrap:balance; font-weight:900; color:var(--ink)}
 h2{color:var(--green)}
-h1{font-size:var(--t-h1); letter-spacing:-.01em}
+h1{font-size:var(--t-h1); letter-spacing:0}
 h2{font-size:var(--t-h2)}
 h3{font-size:var(--t-h3)}
 h4{font-size:.98rem}
 p{margin:0}
-.de{font-family:var(--font-lat); font-weight:700; direction:ltr; unicode-bidi:isolate; overflow-wrap:anywhere; letter-spacing:-.01em}
+.de{font-family:var(--font-lat); font-weight:700; direction:ltr; unicode-bidi:isolate; overflow-wrap:anywhere; letter-spacing:0}
 .num{font-family:var(--font-lat); font-weight:700; font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:isolate; white-space:nowrap}
 .muted{color:var(--text-secondary)}
 .tiny{font-size:var(--t-tiny); line-height:1.7; color:var(--text-muted)}
@@ -146,7 +146,7 @@ p{margin:0}
 }
 .brand{display:flex; align-items:center; gap:var(--s2); cursor:pointer; background:none; border:0; padding:0; min-width:0}
 .brand .mark{width:34px; height:34px; border-radius:10px; background:var(--green); border:2px solid var(--yellow); display:grid; place-items:center; flex:none}
-.brand b{font-family:var(--font-display); font-size:.95rem; font-weight:900; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block; max-width:100%; color:var(--text-primary)}
+.brand b{font-family:var(--font-display); font-size:.95rem; font-weight:900; letter-spacing:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block; max-width:100%; color:var(--text-primary)}
 .brand span span{display:block; font-size:.64rem; color:var(--green); line-height:1.25; font-family:var(--font-lat); font-weight:700; letter-spacing:.02em}
 .topbar .spacer{flex:1}
 .sidenav{display:none}
@@ -413,14 +413,14 @@ details.acc .body{padding:0 16px 16px; font-size:.92rem; line-height:1.85}
 .sheet .handle{width:42px; height:4px; background:var(--border-strong); border-radius:9px; margin:0 auto var(--s4)}
 @media(min-width:640px){ .sheet-bg{align-items:center; padding:var(--s5)} .sheet{border-radius:var(--r3); max-height:82vh} }
 .cvpaper{background:#fff; border:1px solid var(--border); border-radius:var(--r2); padding:26px 24px; direction:ltr; text-align:left; font-family:Arial,Helvetica,sans-serif; font-size:.88rem; line-height:1.6; color:#111}
-.cvpaper h2{font-family:Arial,Helvetica,sans-serif; font-size:1.55rem; margin:0 0 2px; font-weight:700; letter-spacing:-.01em; color:#111}
+.cvpaper h2{font-family:Arial,Helvetica,sans-serif; font-size:1.55rem; margin:0 0 2px; font-weight:700; letter-spacing:0; color:#111}
 .cvpaper h3{font-family:Arial,Helvetica,sans-serif; font-size:.84rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; margin:20px 0 7px; padding-bottom:4px; border-bottom:1px solid #bbb; color:#222}
 .cvpaper .meta{color:#444; font-size:.84rem}
 .cvpaper .entry{margin-bottom:11px}
 .cvpaper .entry .top{display:flex; justify-content:space-between; gap:14px; font-weight:700}
 .cvpaper .entry .sub{color:#444}
 .cvpaper ul{margin:4px 0 0; padding-left:17px}
-.cvpaper.pro h2{font-size:1.75rem; letter-spacing:-.02em}
+.cvpaper.pro h2{font-size:1.75rem; letter-spacing:0}
 .cvpaper.pro .headrule{border-bottom:2px solid #222; margin:10px 0 14px}
 .cvpaper.pro h3{border-bottom:1.5px solid #222; color:#222}
 /* Minimal: مضغوط لكن بعناوين واضحة وخط فاصل — يبدو رسميًا أمام الشركات */
@@ -663,7 +663,7 @@ ol.steps li{font-size:.87rem; line-height:1.95; color:var(--text-2); margin-bott
 .hubcard.y{border-top-color:var(--yellow)} .hubcard.y .hic{background:var(--yellow); color:var(--ink); border-color:var(--yellow-dark)}
 .hubcard.o{border-top-color:var(--orange)} .hubcard.o .hic{background:var(--orange-soft); color:#8A3F0A; border-color:var(--orange-line)}
 .hubcard b{font-family:var(--font-display); font-weight:900; font-size:1.04rem; line-height:1.45; display:block}
-.hubcard .hde{font-family:var(--font-lat); font-weight:700; font-size:.74rem; color:var(--green); letter-spacing:-.01em; display:block; margin-top:1px}
+.hubcard .hde{font-family:var(--font-lat); font-weight:700; font-size:.74rem; color:var(--green); letter-spacing:0; display:block; margin-top:1px}
 .hubcard .hsub{font-size:.85rem; color:var(--text-secondary); line-height:1.75; flex:1}
 .hubcard .hcta{font-size:.84rem; font-weight:700; color:var(--ink); display:inline-flex; align-items:center; gap:6px;
   background:var(--orange); padding:7px 13px; border-radius:var(--r1); align-self:flex-start; margin-top:2px}
@@ -1303,3 +1303,41 @@ ol.steps{padding-inline-start:20px; display:grid; gap:6px; margin:6px 0}
 /* ===== Phase 5c: kununu box ===== */
 .kununu{border-inline-start:6px solid var(--yellow, #F2A900); background:linear-gradient(180deg,var(--surface),var(--surface-3))}
 .kn-ic{flex:none; width:52px; height:52px; border-radius:16px; display:grid; place-items:center; background:var(--yellow-soft, #FFF1C2); color:var(--orange, #B45309)}
+
+/* ===== Task 3: typography root-cause fixes (no manual spacing, no negative letter-spacing) =====
+   1) German text used a MONOSPACE font (JetBrains Mono) which looks like widely spaced letters -> proportional font with full German support.
+   2) Arabic inside elements that carry letter-spacing / uppercase / LTR-isolated numeric classes broke the joining of letters -> reset for Arabic text. */
+:root{ --font-de:'Cairo','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif }
+.de,.fc-front.de,.fc-back.de,.qrow .de,.ivtitle .de,.ivpart.good .de,.appfoot .af-d.de,.vocrow .de,.hubcard .hde,.grow .gde,.eyebrow,.bfde,.bfsub{ font-family:var(--font-de); letter-spacing:0; font-variant-ligatures:common-ligatures }
+.de{ font-weight:600 }
+.pdf .de,.pdf .bfsub,.pdf .legalpage .de,.pdf td.de,.pdf th.de{ font-family:var(--font-de) !important; letter-spacing:0 }
+.arx{ letter-spacing:0 !important; word-spacing:normal !important; text-transform:none !important; font-family:var(--font-ar) !important; direction:rtl; unicode-bidi:plaintext }
+.num.arx{ white-space:normal !important }
+td,th,li,p,h1,h2,h3,h4,span,div,button,label,summary{ word-spacing:normal }
+table td,table th{ unicode-bidi:plaintext }
+table td .de,table th .de{ unicode-bidi:isolate }
+
+/* progress bar + checklist */
+.pbar{height:12px; border-radius:99px; background:var(--surface-3); border:1px solid var(--border); overflow:hidden; margin:10px 0}
+.pbar i{display:block; height:100%; background:linear-gradient(90deg,var(--green),var(--green-mid,#2fa36b)); border-radius:99px; transition:width .25s}
+.pclrow{display:grid; grid-template-columns:auto auto 1fr; gap:10px; align-items:start; padding:11px 12px; border:1px solid var(--border); border-radius:var(--r2,12px); background:var(--surface); margin-bottom:8px; cursor:pointer}
+.pclrow input{width:22px; height:22px; accent-color:var(--green); margin:0; cursor:pointer}
+.pclrow .pn{font-family:var(--font-lat); font-size:.75rem; color:var(--text-3); min-width:18px; text-align:center; padding-top:3px}
+.pclrow .pt{line-height:1.8; font-size:.92rem; min-width:0}
+.pclrow.done{background:var(--green-soft); border-color:var(--green)}
+.pclrow.done .pt{opacity:.8; text-decoration:line-through; text-decoration-thickness:1px}
+.pclrow .linkbtn{font-size:.82rem}
+/* tables (visa conditions, permits comparison) */
+.vtable{width:100%; border-collapse:collapse; font-size:.9rem; table-layout:auto}
+.vtable th{background:var(--green-soft); color:var(--ink); text-align:start; padding:10px 12px; font-weight:800; border-bottom:2px solid var(--green)}
+.vtable td{padding:10px 12px; border-bottom:1px solid var(--border); vertical-align:top; line-height:1.85; overflow-wrap:break-word}
+.vtable tr:nth-child(even) td{background:var(--surface-3)}
+.tablewrap{overflow-x:auto}
+/* phases + handbook sections */
+.phasecard{display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:start}
+.phno{display:grid; place-items:center; width:40px; height:40px; border-radius:50%; background:var(--green); color:#fff; font-family:var(--font-lat); font-weight:800; flex:none}
+.kbsec{margin-top:10px}
+.kbsechead{display:flex; gap:12px; align-items:center; margin:18px 0 10px; padding-bottom:8px; border-bottom:2px solid var(--green)}
+.visacard .dtable td:first-child{width:28%}
+@media(max-width:620px){ .hv2small{grid-template-columns:1fr} .visacard .dtable td:first-child{width:34%} }
+@media(min-width:621px){ .hv2small{grid-template-columns:repeat(3,1fr)} }
