@@ -169,3 +169,14 @@ karriere-navigator_7.original.html.bak   النسخة الأصلية قبل ال
 - كل الروابط الخارجية تستخدم `rel="noopener noreferrer"`.
 - كل إدخال مستخدم يمرّ عبر `esc()` قبل الإدراج في DOM.
 - لا بيانات شخصية تُرسل لأي جهة — كل شيء في متصفح المستخدم فقط.
+
+## النشر على Vercel (بدون بناء)
+
+الموقع ثابت: `index.html` + مجلد `assets/` في جذر المستودع، وملف `vercel.json` يضبط ذلك (ولا يوجد build).
+`.vercelignore` يمنع نشر `supabase/` و`build.sh` و`dist/`.
+
+1. ارفع المستودع إلى GitHub (انظر أعلاه).
+2. في vercel.com: **Add New → Project → Import Git Repository** → اختر المستودع → **Framework Preset: Other** → Deploy.
+3. أي `git push` إلى `main` ينشر نسخة جديدة تلقائيًا.
+
+أو من الطرفية (يلزم Node): `npx vercel --prod` داخل مجلد المشروع.
