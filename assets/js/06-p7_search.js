@@ -59,7 +59,7 @@ SCREENS.jobs = function(){
     '<p class="small muted" style="margin-top:6px">المهنة: <b>'+esc(SEARCH.term||'(كل المهن)')+'</b> · المكان: <b>'+esc(SEARCH.ort||userOrt()||'(كل ألمانيا)')+'</b> · نصف القطر: <b>'+esc((RADII.find(r=>r[0]===SEARCH.umkreis)||['','—'])[1])+'</b> · النوع: <b>'+esc((ART.find(a=>a[0]===SEARCH.art)||['','—'])[1])+'</b>'+(SEARCH.zeit.length?' · وقت العمل: <b>'+esc(SEARCH.zeit.map(z=>(ZEIT.find(x=>x[0]===z)||[])[1]).join('، '))+'</b>':'')+'</p>'+
     '<div class="row" style="margin-top:14px">'+extLink(currentUrl(),'افتح البحث الحقيقي')+
     '<button class="btn ghost sm" onclick="copyText(\''+js(currentUrl())+'\',\'تم نسخ رابط البحث\')">انسخ الرابط</button></div></div>';
-  h += suggestChips(c=>true, S.assessDone?'مقترحة لك حسب تشخيصك':'مهن شائعة للبدء');
+  if(S.assessDone) h += suggestChips(c=>true, 'مقترحة لك حسب تشخيصك');   /* the generic «مهن شائعة» block was removed on request */
   h += '<div><h2 style="margin-bottom:12px">مصادر رسمية أخرى</h2><div class="stack">'+
     srcCard('mig')+srcCard('eures')+srcCard('now')+'</div></div>';
   h += '<div class="note warn">'+ic('alert',18)+'<div>احذر من أي جهة تطلب مالًا مقابل «تأمين عقد عمل» أو «Ausbildung مضمون». البحث في وكالة العمل و<span class="de">Ausbildung.de</span> وغرف IHK مجاني بالكامل.</div></div>';

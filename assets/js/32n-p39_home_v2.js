@@ -146,7 +146,6 @@ SCREENS.praktikum = function(){
     '<li>اسأل في الشركة هل التدريب مدفوع وهل يعطونك شهادة تدريب (Praktikumsbescheinigung) في النهاية.</li>'+
     '<li>إن كنت تتلقى دعمًا من Jobcenter أو وكالة العمل، اسأل مستشارك قبل البدء.</li>'+
   '</ul></div>';
-  h += '<div class="card pad-lg"><h3 style="margin-bottom:10px">جملة جاهزة</h3><p class="de" style="font-size:1.02rem">Gerne würde ich ein Praktikum in Ihrem Betrieb absolvieren.</p><p class="small muted">يسعدني أن أنجز تدريبًا عمليًا في شركتكم.</p></div>';
   h += '<div class="row"><button class="btn soft" onclick="go(\'cv\')">'+ic('doc',16)+' جهّز سيرتك</button><button class="btn ghost" onclick="go(\'bewerbung\')">'+ic('mail',16)+' اكتب رسالة</button></div>';
   h += '</div>';
   return h;
