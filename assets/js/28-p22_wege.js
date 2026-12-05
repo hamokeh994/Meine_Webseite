@@ -145,7 +145,7 @@ SCREENS.dualstudium = function(){
 
   /* كيف أبدأ */
   h += '<div class="card pad-lg"><h3>Wie starte ich ein Duales Studium?</h3>'+
-    '<ol class="steps" style="margin-top:14px">'+DUAL_STEPS.map(s=>'<li><b>'+esc(s.t)+'</b> — '+s.d+'</li>').join('')+'</ol>'+
+    '<ol class="steps" style="margin-top:14px">'+DUAL_STEPS.map(s=>'<li><b>'+esc(s.t)+':</b> '+s.d+'</li>').join('')+'</ol>'+
     '<div class="row" style="margin-top:16px; flex-wrap:wrap">'+
       extLink(Q_BA_DUAL,'وكالة العمل — Duales Studium')+
       extLink(Q_HSK,'Hochschulkompass — بحث التخصصات', true)+
@@ -256,7 +256,7 @@ function dsBody(){
     '</div></section>';
   });
   h += '<section class="pagebreak"><h2>Wie starte ich ein Duales Studium?</h2><div class="box"><ul>'+
-    DUAL_STEPS.map((s,i)=>'<li><b>'+(i+1)+'. '+esc(s.t)+'</b> — '+esc(s.d.replace(/<[^>]+>/g,''))+'</li>').join('')+'</ul></div></section>';
+    DUAL_STEPS.map((s,i)=>'<li><b>'+(i+1)+'. '+esc(s.t)+':</b> '+esc(s.d.replace(/<[^>]+>/g,''))+'</li>').join('')+'</ul></div></section>';
   h += '<section><h2>Was brauche ich?</h2><div class="box">'+
     '<div><u>من المؤسسة التعليمية:</u></div><ul><li>Hochschulzugangsberechtigung حسب الحالة</li><li>شروط التخصص</li><li>إثبات لغة عند الحاجة</li><li>الاعتراف بالشهادة الأجنبية</li></ul>'+
     '<div><u>من الشركة:</u></div><ul><li>Lebenslauf</li><li>Anschreiben</li><li>Zeugnisse</li><li>Vorstellungsgespräch</li><li>Auswahlverfahren / Assessment Center</li></ul>'+
@@ -296,7 +296,7 @@ async function dsDocx(){
     P.push(wp({ t:'التحديات:', b:true, sz:10, after:20 })); t.nach.forEach(x=>P.push(wp({ t:'×  '+x, sz:10, ind:true, after:16 })));
   });
   P.push(wp({ t:'Wie starte ich ein Duales Studium?', b:true, sz:12.5, rule:true, before:160, after:60 }));
-  DUAL_STEPS.forEach((s,i)=>P.push(wp({ t:(i+1)+'. '+s.t+' — '+s.d.replace(/<[^>]+>/g,''), sz:10.5, after:25 })));
+  DUAL_STEPS.forEach((s,i)=>P.push(wp({ t:(i+1)+'. '+s.t+': '+s.d.replace(/<[^>]+>/g,''), sz:10.5, after:25 })));
   await saveDocx('Duales_Studium.docx','Duales Studium — الدراسة المزدوجة','التعريف والأنواع وكيف تبدأ', P, WEGE_SRC, 'Duales Studium');
 }
 async function dsDocxCheck(){
