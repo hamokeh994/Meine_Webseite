@@ -1,5 +1,4 @@
 /* ===== p44 · Phase 4 — "ابحث عن جامعة": ANABIN/ZAB bar, search engine, subjects in Arabic, regulated vs non-regulated professions ===== */
-const UNI_ORIG_STUDIUM = SCREENS.studium;                    // original Studium screen (kept, shown in the last tab)
 const UNI_ST = { BW:'بادن-فورتمبيرغ', BY:'بافاريا', BE:'برلين', BB:'براندنبورغ', HB:'بريمن', HH:'هامبورغ', HE:'هسن', MV:'مكلنبورغ-فوربومرن', NI:'ساكسونيا السفلى', NW:'شمال الراين-وستفاليا', RP:'راينلاند-بفالتس', SL:'سارلاند', SN:'ساكسونيا', ST:'ساكسونيا-أنهالت', SH:'شليسفيغ-هولشتاين', TH:'تورينغن' };
 const UNI_ST_DE = { BW:'Baden-Württemberg', BY:'Bayern', BE:'Berlin', BB:'Brandenburg', HB:'Bremen', HH:'Hamburg', HE:'Hessen', MV:'Mecklenburg-Vorpommern', NI:'Niedersachsen', NW:'Nordrhein-Westfalen', RP:'Rheinland-Pfalz', SL:'Saarland', SN:'Sachsen', ST:'Sachsen-Anhalt', SH:'Schleswig-Holstein', TH:'Thüringen' };
 const UNI_REG = { north:['شمال ألمانيا',['HH','HB','SH','NI','MV']], east:['شرق ألمانيا',['BE','BB','SN','ST','TH']], west:['غرب ألمانيا',['NW','RP','SL']], mid:['وسط ألمانيا',['HE']], south:['جنوب ألمانيا',['BY','BW']] };
@@ -186,7 +185,6 @@ function uniRegTab(){
     '<div class="row" style="margin-top:12px; flex-wrap:wrap">'+lnk(UNI_LINKS.anerk,'Anerkennung in Deutschland — البوابة الرسمية')+lnk(UNI_LINKS.fosa,'IHK FOSA')+lnk(UNI_LINKS.mig,'Make it in Germany — الاعتراف')+lnk(UNI_LINKS.zab,'ZAB')+lnk(UNI_LINKS.anabin,'ANABIN')+'</div></div>'+
   '<div class="note warn">'+ic('alert',18)+'<div>الأمثلة أعلاه عامة؛ تصنيف مهنتك بالضبط يتغير بحسب الولاية والمهنة. تأكد من البوابة الرسمية، ولا تدفع لأي وسيط مقابل «ضمان الاعتراف».</div></div>';
 }
-function uniOldTab(){ try{ return ausBody(UNI_ORIG_STUDIUM()); }catch(e){ return ''; } }
 function ausBodyU(h){ return typeof ausBody==='function'? ausBody(h) : h; }
 SCREENS.studium = function(){
   let h = pageHead('ابحث عن جامعة','Universität finden — ابحث حسب الولاية والمدينة والنوع، وتحقق من شهادتك أولًا.','Universität finden');
@@ -194,6 +192,6 @@ SCREENS.studium = function(){
   const tabs = [['search','محرك البحث','search'],['fach','الدراسة بالعربية','book'],['reg','مهن منظّمة وغير منظّمة','shield'],['old','بحث رسمي إضافي','link']];
   h += '<div class="wrap" style="padding-bottom:6px"><div class="chiprow ausnav" role="tablist">'+tabs.map(t=>'<button class="chip'+(UNIT===t[0]?' on':'')+'" role="tab" aria-selected="'+(UNIT===t[0])+'" onclick="uniTab(\''+t[0]+'\')">'+ic(t[2],13)+' '+esc(t[1])+'</button>').join('')+'</div></div>';
   h += '<div class="wrap" style="padding-bottom:30px"><div class="stack-lg">'+
-    (UNIT==='search'?uniSearchTab():UNIT==='fach'?uniFachTab():UNIT==='reg'?uniRegTab():ausBodyU(UNI_ORIG_STUDIUM()))+'</div></div>';
+    (UNIT==='search'?uniSearchTab():UNIT==='fach'?uniFachTab():UNIT==='reg'?uniRegTab():'')+'</div></div>';
   return h;
 };
