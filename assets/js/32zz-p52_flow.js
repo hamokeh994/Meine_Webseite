@@ -5,6 +5,8 @@
    Everything else (sections, sidebar, journey card ...) is hidden — not deleted — so we can place it later.
    To bring the sidebar back: set SIDEBAR_VISIBLE = true. */
 const SIDEBAR_VISIBLE = false;
+const TABBAR_VISIBLE = false;   // bottom bar on phones (home / plan / search / more) — hidden: the guided flow + top bar are enough
+(function(){ if(!TABBAR_VISIBLE){ const st=document.createElement('style'); st.textContent='.tabbar{display:none !important} :root{--nav-h:0px}'; document.head.appendChild(st); } })();
 (function(){
   if(!SIDEBAR_VISIBLE){
     const st = document.createElement('style');
