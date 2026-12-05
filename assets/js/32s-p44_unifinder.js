@@ -73,7 +73,7 @@ function uniCard(u,i){
 function uniResHtml(){
   const L = uniFiltered();
   const c = {uni:0,hs:0,privat:0}; L.forEach(u=>c[u.kind]++);
-  let h = '<p class="small muted" style="margin:2px 0 12px"><b>'+num(L.length)+'</b> نتيجة — '+num(c.uni)+' جامعات حكومية · '+num(c.hs)+' Hochschulen/FH · '+num(c.privat)+' خاصة</p>';
+  let h = '<p class="small muted" style="margin:2px 0 12px"><b>'+num(L.length)+'</b> نتيجة — '+num(c.uni)+' جامعات حكومية · '+num(c.hs)+' <span class="de">Hochschulen / FH</span> · '+num(c.privat)+' خاصة</p>';
   if(!L.length) return h + '<div class="empty">'+ic('search',28)+'<h3>لا توجد نتائج</h3><p class="small muted">غيّر الولاية أو النوع، أو امسح كلمة البحث.</p><button class="btn" onclick="uniReset()">امسح الفلاتر</button></div>';
   return h + '<div class="grid c2">'+L.map(uniCard).join('')+'</div>';
 }
@@ -133,7 +133,7 @@ function uniSearchTab(){
       '<div class="field"><label for="uniF">التخصص</label><select class="inp" id="uniF" onchange="uniSet(\'fach\',this.value)">'+fachOpts+'</select></div>'+
     '</div>'+
     '<div><div class="small muted" style="margin-bottom:6px">نوع المؤسسة</div><div class="chiprow">'+
-      [['all','الكل'],['uni','جامعات حكومية (Universität)'],['hs','Hochschulen / Fachhochschulen (HAW)'],['privat','جامعات خاصة']].map(x=>'<button class="chip'+(UNIF.kind===x[0]?' on':'')+'" onclick="uniSet(\'kind\',\''+x[0]+'\')">'+esc(x[1])+'</button>').join('')+'</div></div>'+
+      [['all','الكل'],['uni','جامعات حكومية (<span class="de">Universität</span>)'],['hs','<span class="de">Hochschulen / Fachhochschulen (HAW)</span>'],['privat','جامعات خاصة']].map(x=>'<button class="chip'+(UNIF.kind===x[0]?' on':'')+'" onclick="uniSet(\'kind\',\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div></div>'+
     '<button class="btn ghost sm" onclick="uniReset()" style="align-self:flex-start">امسح الفلاتر</button></div>';
   if(UNIF.fach!=='all'){
     const f = UNI_FACH[+UNIF.fach];

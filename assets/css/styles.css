@@ -1358,3 +1358,21 @@ table td .de,table th .de{ unicode-bidi:isolate }
 .hschips{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}
 .hschips span{font-size:.74rem; padding:2px 9px; border-radius:99px; background:var(--surface-3); border:1px solid var(--border); color:var(--text-2)}
 .hsgo{flex:none; color:var(--green); transform:scaleX(-1)}
+
+/* ===== Guided home (one question at a time) ===== */
+.flowwrap{max-width:860px; margin:0 auto; padding-top:28px; padding-bottom:40px}
+.flowq{text-align:center; margin-bottom:22px}
+.flowq h1{font-size:clamp(1.7rem,4.2vw,2.3rem); margin:10px 0 6px}
+.flowstep{display:inline-grid; place-items:center; width:38px; height:38px; border-radius:50%; background:var(--green); color:#fff; font-family:var(--font-lat); font-weight:800}
+.flowbtns{display:grid; gap:14px}
+.flowbtns.two{grid-template-columns:1fr}
+.flowbtns.three{grid-template-columns:1fr}
+@media(min-width:640px){ .flowbtns.two{grid-template-columns:1fr 1fr} .flowbtns.three{grid-template-columns:repeat(3,1fr)} }
+.flowbig{display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; padding:28px 18px; background:var(--surface); border:2px solid var(--border);
+  border-radius:var(--r3,18px); cursor:pointer; font-family:var(--font-ar); color:inherit; transition:transform .14s, box-shadow .16s, border-color .16s}
+.flowbig:hover{transform:translateY(-3px); box-shadow:var(--sh2); border-color:var(--green)}
+.flowbig b{font-family:var(--font-display); font-weight:900; font-size:1.3rem}
+.flowbig .fic{width:68px; height:68px; border-radius:20px; display:grid; place-items:center; background:var(--green-soft); color:var(--green)}
+.flowbtns > .flowbig:nth-child(2) .fic{background:var(--yellow-soft,#FFF1C2); color:var(--orange,#B45309)}
+.flowbtns > .flowbig:nth-child(3) .fic{background:var(--blue-soft,#DCEBFB); color:var(--secondary,#1C5FA6)}
+.flowloc{display:flex; justify-content:center; align-items:center; gap:12px; margin-bottom:12px; padding:8px 14px; background:var(--surface-3); border:1px solid var(--border); border-radius:99px; width:fit-content; margin-inline:auto}
