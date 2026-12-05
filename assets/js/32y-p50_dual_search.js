@@ -9,14 +9,17 @@ const DUAL_SRC = [
   const orig = SCREENS.dualstudium;
   SCREENS.dualstudium = function(){
     let h = orig.apply(this, arguments);
-    const marker = '<div class="wrap stack-lg" style="padding-bottom:30px">';
-    const k = h.indexOf(marker);
+    /* place the box right after the "Wie starte ich ein Duales Studium?" card */
+    const h3 = h.indexOf('Wie starte ich ein Duales Studium?');
+    const endMark = '</p></div>';
+    const k = h3<0 ? -1 : h.indexOf(endMark, h3);
     if(k<0) return h;
+    const at = k + endMark.length;
     const box = '<div class="card pad-lg dualsearch" id="dualSearch"><h2 style="margin-bottom:6px">'+ic('search',20)+' البحث عن دراسة مزدوجة</h2>'+
       '<p class="small muted" style="margin-bottom:12px">أربعة مصادر لإيجاد برامج وأماكن الدراسة المزدوجة (Duales Studium). كل زر يفتح الموقع في تبويب جديد.</p>'+
       '<div class="stack">'+DUAL_SRC.map(s=>
         '<a class="taskrow" href="'+esc(s[1])+'" target="_blank" rel="noopener noreferrer"><span><b>'+esc(s[0])+'</b><span class="sub">'+esc(s[2])+'</span></span>'+ic('ext',16)+'</a>').join('')+'</div>'+
       '<p class="tiny muted" style="margin-top:10px">المواقع تتغير باستمرار؛ تأكد من شروط كل برنامج وموعد التقديم عند الجهة نفسها.</p></div>';
-    return h.slice(0,k+marker.length) + box + h.slice(k+marker.length);
+    return h.slice(0,at) + box + h.slice(at);
   };
 })();
