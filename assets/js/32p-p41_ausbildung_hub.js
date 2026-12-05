@@ -17,6 +17,19 @@ function ausBody(html){
   const i = html.indexOf('<div class="wrap stack-lg');
   return i>0 ? html.slice(i) : html;
 }
+const AUS_FIND = [
+  ['Ausbildungssuche (Arbeitsagentur)','https://www.arbeitsagentur.de/ausbildungsplatzsuche','بحث رسمي، وفي كمان تطبيق AzubiWelt.'],
+  ['IHK Lehrstellenbörse','https://www.ihk-lehrstellenboerse.de','لمهن التجارة والصناعة، ومنها اللوجستيك.'],
+  ['Lehrstellenradar','https://www.lehrstellen-radar.de','للمهن الحرفية (Handwerk).'],
+  ['ausbildung.de','https://www.ausbildung.de','منصة فيها إعلانات من الشركات.'],
+  ['Azubiyo','https://www.azubiyo.de','منصة فيها إعلانات من الشركات.'],
+  ['AUBI-plus','https://www.aubi-plus.de','منصة فيها إعلانات من الشركات.']
+];
+function ausFindBox(){
+  return '<div class="card pad-lg" id="ausFind"><h2 style="margin-bottom:6px">'+ic('search',20)+' البحث عن Ausbildung</h2>'+
+    '<p class="small muted" style="margin-bottom:12px">مصادر لإيجاد أماكن التدريب. كل زر يفتح الموقع في تبويب جديد.</p><div class="stack">'+
+    AUS_FIND.map(x=>'<a class="taskrow" href="'+esc(x[1])+'" target="_blank" rel="noopener noreferrer"><span><b>'+esc(x[0])+'</b><span class="sub">'+esc(x[2])+'</span></span>'+ic('ext',16)+'</a>').join('')+'</div></div>';
+}
 function ausExplain(){
   const row = (a,b)=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>';
   let h = '<div class="stack-lg">';
@@ -71,7 +84,7 @@ SCREENS.ausbildung = function(){
   try{
     if(AUSTAB==='explain') body = ausExplain();
     else if(AUSTAB==='berufe') body = ausBody(SCREENS.berufe());
-    else if(AUSTAB==='search') body = ausBody(AUS_ORIG_SEARCH());
+    else if(AUSTAB==='search'){ body = ausBody(AUS_ORIG_SEARCH()); body = body.replace(/<\/div>\s*$/, ausFindBox()+'</div>'); }
     else if(AUSTAB==='eq') body = ausBody(SCREENS.eq());
     else if(AUSTAB==='weiter') body = ausBody(SCREENS.weiterbildung());
     else if(AUSTAB==='dual') body = ausBody(SCREENS.dualstudium());
