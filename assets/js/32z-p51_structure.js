@@ -8,9 +8,10 @@ try{ delete SCREENS.home_old; }catch(e){}
 /* ---- 1) tabbed hubs: several old pages -> one page with tabs. Old ids stay valid (they render the hub on their tab). ---- */
 function hubBody(html){ const i = html.search(/<div class="wrap stack(-lg)?"/); return i>0 ? html.slice(i) : html; }
 const HUB_OF = {};            // screen id -> visible nav id of its hub
+const HUB_ORIG = {};          // screen id -> the original (un-hubbed) screen function
 function makeHub(def){
   const orig = {};
-  def.tabs.forEach(t=>{ orig[t[0]] = SCREENS[t[0]]; HUB_OF[t[0]] = def.nav; });
+  def.tabs.forEach(t=>{ orig[t[0]] = SCREENS[t[0]]; HUB_ORIG[t[0]] = SCREENS[t[0]]; HUB_OF[t[0]] = def.nav; });
   def.tabs.forEach(t=>{
     const id = t[0], f = function(arg){
       let h = pageHead(def.title, def.sub, def.eyebrow);

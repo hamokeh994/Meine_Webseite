@@ -1424,3 +1424,27 @@ table td .de,table th .de{ unicode-bidi:isolate }
 .fachrow.on{background:var(--green-soft)}
 .fachrow .ar{font-weight:700}
 .fachrow .de{font-size:.85rem; direction:ltr; text-align:left; color:var(--text-2)}
+
+/* ===== Flow v3 ===== */
+.flowprog.dots{max-width:460px}
+.flowprog.dots .fp{background:transparent; border:0; cursor:pointer; padding:0; font-family:var(--font-ar); color:inherit}
+.flowprog.dots .fp:disabled{cursor:default; opacity:.55}
+.flowprog.dots .fp i{width:16px; height:16px; border-radius:50%; background:var(--surface); border:3px solid var(--border); content:""}
+.flowprog.dots .fp.on i{background:var(--green); border-color:var(--green); box-shadow:0 0 0 5px var(--green-soft)}
+.flowprog.dots .fp.done i{background:var(--green); border-color:var(--green)}
+.flowprog.dots .fp em{font-size:.8rem}
+.flowprog.dots .fpl{margin:0 8px 18px}
+/* platforms: compact rows, details on click */
+.pfd-list{display:flex; flex-direction:column; gap:6px}
+.pfd{border:1px solid var(--border); border-radius:var(--r2,12px); background:var(--surface)}
+.pfd > summary{display:flex; align-items:center; gap:10px; padding:8px 12px; cursor:pointer; list-style:none; font-size:.92rem}
+.pfd > summary::-webkit-details-marker{display:none}
+.pfd > summary::after{content:"+"; margin-inline-start:auto; font-weight:800; color:var(--green)}
+.pfd[open] > summary::after{content:"–"}
+.pfd .obadge{width:30px; height:30px; font-size:.7rem; flex:none}
+.pfd .tag{font-size:.68rem}
+.pfdbody{padding:4px 14px 14px; border-top:1px dashed var(--border)}
+.pfdbody .entity{border:0; box-shadow:none; background:transparent; padding:0}
+/* residence filters */
+.permdesc{margin:6px 0 2px; padding:8px 12px; background:var(--green-soft); border-radius:var(--r2,12px); font-size:.9rem; color:var(--ink)}
+.permquick{margin-top:4px}
