@@ -23,7 +23,7 @@ const FLOW_GOALS = {
                  ['cv','doc','جهّز ملف التقديم — تدريب مهني','سيرة ذاتية ورسالة تقديم لمكان تدريب'],
                  ['interview','mic','أتدرّب على المقابلة','أسئلة وأجوبة وتمرين']] },
   study: { ar:'دراسة', icon:'cap', sub:'دراسة جامعية', de:'Studium',
-           opts:[['studium','search','ابحث عن دراسة جامعية','جامعات، تخصصات، ANABIN وZAB'],
+           opts:[['studium','search','ابحث عن دراسة جامعية','جامعات، تخصصات، ANABIN و ZAB'],
                  ['cv','doc','جهّز ملف التقديم — دراسة','سيرة ذاتية ورسالة تحفيزية للجامعة']] }
 };
 const FLOW_IN  = [['permits','shield','الإقامة والأوراق','أنواع الإقامة ودليل المقيمين بألمانيا'],['arrival','home','بعد الوصول: التسجيل والسكن','Anmeldung، بنك، تأمين صحي، سكن']];
@@ -61,10 +61,10 @@ SCREENS.home = function(){
 SCREENS.flow = function(g){
   const goal = FLOW_GOALS[g] || FLOW_GOALS[(S.flow||{}).goal] || FLOW_GOALS.work;
   const loc = flowLoc() || 'in';
-  let h = pageHead(goal.ar, 'خياراتك حسب هدفك ووضعك ('+(loc==='in'?'جوّا':'برّا')+' ألمانيا).', goal.de);
+  let h = pageHead(goal.ar, goal.sub, goal.de);
   h += '<div class="wrap stack-lg" style="padding-bottom:30px">';
-  h += '<div><h2 style="margin-bottom:10px">'+esc(goal.sub)+'</h2><div class="taskgrid">'+goal.opts.map(flowTile).join('')+'</div></div>';
-  h += '<div><h2 style="margin-bottom:10px">'+(loc==='in'?'خاص بمن يعيش في ألمانيا':'خاص بمن يعيش خارج ألمانيا')+'</h2><div class="taskgrid">'+(loc==='in'?FLOW_IN:FLOW_OUT).map(flowTile).join('')+'</div></div>';
+  h += '<div><h2 style="margin-bottom:16px">ماذا تريد أن تفعل؟</h2><div class="taskgrid">'+goal.opts.map(flowTile).join('')+'</div></div>';
+  h += '<div><h2 style="margin-bottom:16px">'+(loc==='in'?'خاص بمن يعيش في ألمانيا':'خاص بمن يعيش خارج ألمانيا')+'</h2><div class="taskgrid">'+(loc==='in'?FLOW_IN:FLOW_OUT).map(flowTile).join('')+'</div></div>';
   h += '<div class="row"><button class="btn ghost" onclick="go(\'home\')">'+ic('home',16)+' غيّر هدفي أو وضعي</button></div>';
   return h + '</div>';
 };

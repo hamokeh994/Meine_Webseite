@@ -134,7 +134,7 @@ function ivEval(){
   out.push(['لغة الإجابة', isDe, isDe?'أجبت بالألمانية — هذا ما سيحدث في المقابلة الحقيقية':'الإجابة ليست بالألمانية. تدرّب على قولها بالألمانية ولو ببساطة']);
   out.push(['التحديد', hasNum, (hasNum?'ذكرت أرقامًا أو تواريخ ملموسة — هذا يعطي إجابتك مصداقية':'لا توجد أرقام ولا تواريخ — أضف «كم» و«متى» ليصدّقك من يسمعك')]);
   out.push(['البنية', sents>=3, sents>=3?'إجابتك مقسّمة إلى جمل واضحة':'اجعلها 3–5 جمل: الموقف، ما فعلت، النتيجة']);
-  out.push(['كلمات الحشو', fillers<=2, fillers<=2?'قليلة — جيد':'كثيرة ('+fillers+') — احذف كلمات مثل halt وirgendwie']);
+  out.push(['كلمات الحشو', fillers<=2, fillers<=2?'قليلة — جيد':'كثيرة ('+fillers+') — احذف كلمات مثل halt و irgendwie']);
   const passed=out.filter(o=>o[1]).length;
   document.getElementById('ivRes').innerHTML =
     '<div class="card tint flat"><div class="row" style="justify-content:space-between"><b>التقييم</b><span class="pill '+(passed>=4?'green':passed>=3?'amber':'red')+'">'+passed+' من 5</span></div>'+
@@ -302,7 +302,7 @@ SCREENS.abroad = function(){
      ['ابدأ اللغة فورًا','B1 هو الشرط العام للتأشيرة. اللغة أطول خطوة، فابدأها أولًا.','language'],
      ['جهّز الأوراق','شهادات مترجمة ومصدّقة، جواز، سجل عدلي، شهادة لغة.','kb'],
      ['ابحث عن مكان تدريب أو عمل','المصادر الرسمية + مراسلة الشركات مباشرة.','ausbildung'],
-     ['قدّم بملف كامل','Lebenslauf وAnschreiben مخصصان لكل شركة.','cv'],
+     ['قدّم بملف كامل','Lebenslauf و Anschreiben مخصصان لكل شركة.','cv'],
      ['بعد القبول: التأشيرة','عبر السفارة الألمانية في بلدك، بالمستندات والمواعيد الرسمية.','kb'],
      ['بعد الوصول: التسجيل','سكن، Anmeldung، حساب بنكي، تأمين صحي، رقم ضريبي.','kb']]
      .map((s,i)=>'<div class="step"><span class="dot">'+(i+1)+'</span><div><h4>'+esc(s[0])+'</h4><p class="small muted" style="margin-top:3px">'+esc(s[1])+'</p><button class="linkbtn" style="margin-top:5px" onclick="go(\''+s[2]+'\')">افتح</button></div></div>').join('')+

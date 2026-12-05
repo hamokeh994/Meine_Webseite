@@ -31,7 +31,7 @@ const HUBS = [
   { g:'العمل والراتب', de:'Job & Gehalt', items:[
     { id:'jobs',        ic:'search',  ar:'البحث عن وظيفة',      de:'Jobsuche',           tone:'',  sub:'فلاتر عربية تفتح بحثًا حقيقيًا في وكالة العمل الاتحادية.', cta:'ابحث عن وظيفة' },
     { id:'plattformen', ic:'globe',   ar:'منصات البحث',         de:'Jobportale',         tone:'y', sub:'LinkedIn · XING · kununu · StepStone · Indeed وغيرها — ماذا تجد في كل واحدة ومتى تفيدك.', cta:'قارن المنصات' },
-    { id:'gehalt',      ic:'award',   ar:'مقارنة الرواتب',      de:'Gehaltsvergleich',   tone:'o', sub:'أدخل بياناتك وافتح Entgeltatlas وLohnspiegel وkununu جنبًا إلى جنب — بلا أرقام مخترعة.', cta:'قارن الراتب' }
+    { id:'gehalt',      ic:'award',   ar:'مقارنة الرواتب',      de:'Gehaltsvergleich',   tone:'o', sub:'أدخل بياناتك وافتح Entgeltatlas و Lohnspiegel و kununu جنبًا إلى جنب — بلا أرقام مخترعة.', cta:'قارن الراتب' }
   ]},
   { g:'اللغة والمصطلحات', de:'Sprache', items:[
     { id:'deutsch',     ic:'lang',    ar:'تعلّم الألمانية',     de:'Deutsch lernen',     tone:'y', sub:'LernLaterne وخطة عملية للانتقال من الألمانية العامة إلى لغة مهنتك.', cta:'ابدأ التعلّم' },
@@ -101,7 +101,7 @@ SCREENS.home = function(){
     pathCard('Ausbildung','التدريب المهني','تعمل في شركة وتدرس في مدرسة مهنية، براتب من اليوم الأول.','berufe') +
     pathCard('Duales Studium','الدراسة المزدوجة','دراسة جامعية + عمل في شركة بعقد وراتب. تجمع الشهادة بالخبرة.','dualstudium') +
     pathCard('Umschulung','إعادة التأهيل','شهادة مهنية جديدة في مهنة أخرى، بعد استشارة وموافقة تمويل.','umschulung') +
-    pathCard('Weiterbildung','التأهيل والترقّي','Meister وFachwirt وTechniker — سلّم الترقّي بعد الشهادة المهنية.','weiterbildung') +
+    pathCard('Weiterbildung','التأهيل والترقّي','Meister و Fachwirt و Techniker — سلّم الترقّي بعد الشهادة المهنية.','weiterbildung') +
     pathCard('Quereinstieg','تغيير المهنة','الانتقال إلى مجال جديد بخبرتك السابقة + تأهيل قصير.','quereinstieg') +
     pathCard('Einstiegsqualifizierung','التأهيل التمهيدي','تدريب عملي طويل داخل شركة هدفه الوصول إلى Ausbildung.','eq') +
   '</div></div>';

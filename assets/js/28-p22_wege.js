@@ -112,7 +112,7 @@ SCREENS.dualstudium = function(){
   let h = pageHead('Duales Studium — الدراسة المزدوجة','دراسة جامعية وممارسة عملية في وقت واحد. هذا القسم يشرح الفرق الحقيقي عن التدريب المهني، وأنواع الدراسة المزدوجة الأربعة، وكيف تبدأ خطوة بخطوة.','Duales Studium');
   h += '<div class="wrap stack-lg" style="padding-bottom:30px">';
 
-  h += '<div class="note warn">'+ic('alert',18)+'<div><b>تصحيح شائع:</b> الدراسة المزدوجة ليست حكرًا على الـFachhochschule. وفق وكالة العمل الاتحادية، تقدّمها <b>Universitäten وFachhochschulen وDuale Hochschulen وBerufsakademien</b> — والمؤسسة تختلف حسب البرنامج والولاية.</div></div>';
+  h += '<div class="note warn">'+ic('alert',18)+'<div><b>تصحيح شائع:</b> الدراسة المزدوجة ليست حكرًا على الـFachhochschule. وفق وكالة العمل الاتحادية، تقدّمها <b>Universitäten و Fachhochschulen و Duale Hochschulen و Berufsakademien</b> — والمؤسسة تختلف حسب البرنامج والولاية.</div></div>';
 
   h += '<div class="card pad-lg"><h3>Was ist ein Duales Studium?</h3>'+
     '<p class="small" style="margin-top:10px; line-height:2"><b>Duales Studium = Studium + Praxis im Unternehmen.</b><br>'+
@@ -233,7 +233,7 @@ function dsBody(){
   let h = '<section><h2>Was ist ein Duales Studium?</h2><div class="box">'+
     '<p><b>Duales Studium = Studium + Praxis im Unternehmen.</b></p>'+
     '<p>أنت طالب في مؤسسة تعليم عالٍ ومرتبط في الوقت نفسه بشركة بعقد. تتناوب بين فترات دراسة وفترات عمل وتتقاضى أجرًا.</p>'+
-    '<p>تقدّمها Universitäten وFachhochschulen وDuale Hochschulen وBerufsakademien — حسب البرنامج والولاية.</p>'+
+    '<p>تقدّمها Universitäten و Fachhochschulen و Duale Hochschulen و Berufsakademien — حسب البرنامج والولاية.</p>'+
     '<p>وفق وكالة العمل الاتحادية: يجب أن يكون معك عقد تدريب أو ممارسة موقّع مع شركة قبل التسجيل في المؤسسة التعليمية.</p></div></section>';
   h += '<section><h2>الفرق بين Ausbildung و Duales Studium</h2><table>'+
     '<tr><th>البند</th><th>Ausbildung</th><th>Duales Studium</th></tr>'+
@@ -284,7 +284,7 @@ async function dsDocx(){
   const P=[];
   P.push(wp({ t:'Was ist ein Duales Studium?', b:true, sz:13, rule:true, after:70 }));
   P.push(wp({ t:'Duales Studium = Studium + Praxis im Unternehmen.', b:true, sz:11, after:40 }));
-  P.push(wp({ t:'أنت طالب في مؤسسة تعليم عالٍ ومرتبط بشركة بعقد. تقدّمها Universitäten وFachhochschulen وDuale Hochschulen وBerufsakademien حسب البرنامج والولاية. يجب أن يكون معك عقد موقّع مع شركة قبل التسجيل.', sz:10.5, after:80 }));
+  P.push(wp({ t:'أنت طالب في مؤسسة تعليم عالٍ ومرتبط بشركة بعقد. تقدّمها Universitäten و Fachhochschulen و Duale Hochschulen و Berufsakademien حسب البرنامج والولاية. يجب أن يكون معك عقد موقّع مع شركة قبل التسجيل.', sz:10.5, after:80 }));
   DUAL_TYPES.forEach(t=>{
     P.push(wp({ t:t.ar+' — '+t.de, b:true, sz:12.5, rule:true, before:150, after:50 }));
     P.push(wp({ t:t.kurz, b:true, sz:10.5, after:30 }));
@@ -309,7 +309,7 @@ async function dsDocxCheck(){
 
 /* ================= 2. Umschulung ================= */
 const UM_STEPS = [
-  ['حدّد المهنة الجديدة','ما المهنة التي تريد الحصول على شهادتها؟ استخدم قسم «المهن والتدريب» وBERUFENET.'],
+  ['حدّد المهنة الجديدة','ما المهنة التي تريد الحصول على شهادتها؟ استخدم قسم «المهن والتدريب» و BERUFENET.'],
   ['تحقق أن Umschulung هو المسار الصحيح','إن كنت تريد شهادة مهنية جديدة → Umschulung. إن كنت تريد تطوير مهنتك الحالية → Weiterbildung. إن كنت تريد الدخول بخبرتك بلا شهادة جديدة → Quereinstieg.'],
   ['Beratung bei der Agentur für Arbeit أو Jobcenter','هذه الخطوة أساسية: الاستشارة تسبق التسجيل. من يسجّل في دورة قبل موافقة الجهة الممولة قد يخسر التمويل.'],
   ['تحقق من شروط الدعم والتمويل','الدعم يعتمد على حالتك الفردية. أداة التمويل الشائعة هي Bildungsgutschein — وليست حقًا تلقائيًا لكل شخص.'],
@@ -490,7 +490,7 @@ SCREENS.eq = function(){
   h += '<div class="card pad-lg"><h3>EQ ليست…</h3><ul class="xs" style="margin-top:10px">'+
     ['<b class="de">EQ ≠ Ausbildung</b> — لا شهادة مهنية في نهايتها ولا امتحان أمام الغرفة.',
      '<b class="de">EQ ≠ Umschulung</b> — إعادة التأهيل لمن لديه مسار مهني سابق ويريد شهادة جديدة.',
-     '<b class="de">EQ ≠ Weiterbildung</b> — التأهيل يطوّر مؤهلًا موجودًا، وEQ تمهّد لأول مؤهل.',
+     '<b class="de">EQ ≠ Weiterbildung</b> — التأهيل يطوّر مؤهلًا موجودًا، و EQ تمهّد لأول مؤهل.',
      '<b class="de">EQ ≠ Quereinstieg</b> — تغيير المهنة ليس برنامجًا رسميًا محددًا بقانون.']
      .map(x=>'<li>'+x+'</li>').join('')+'</ul>'+
     '<div class="note info" style="margin-top:14px">'+ic('info',18)+'<div><b>لماذا هي مفيدة للقادمين الجدد تحديدًا؟</b> لأنها تحلّ أكبر مشكلتين في التقديم على Ausbildung: نقص الخبرة الألمانية، وعدم معرفة الشركة بك. بعد أشهر داخل الشركة تصبح شخصًا معروفًا لا اسمًا في ملف.</div></div>'+

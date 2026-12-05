@@ -139,7 +139,7 @@ function uniSearchTab(){
     h += '<div class="note info">'+ic('info',18)+'<div>اخترت التخصص <b>'+esc(f[0])+'</b> (<span class="de">'+esc(f[1])+'</span>). لا نملك قاعدة موثوقة تربط كل تخصص بكل جامعة، لذلك نعرض كل المؤسسات في المنطقة، وللتأكد من وجود التخصص في جامعة بعينها استعمل <a href="'+UNI_LINKS.hsk+'" target="_blank" rel="noopener noreferrer">Hochschulkompass</a> أو صفحة التخصصات في بطاقة الجامعة.</div></div>';
   }
   h += '<div id="uniRes">'+uniResHtml()+'</div>';
-  h += '<div class="note warn">'+ic('alert',18)+'<div>هذه القائمة <b>ليست كاملة</b>؛ تضم '+UNIS.length+' مؤسسة (جامعات وHochschulen وخاصة) في كل الولايات. كل رابط فُتح وتم التحقق منه بتاريخ '+UNI_CHECKED+'. للقائمة الكاملة استخدم <a href="'+UNI_LINKS.hskHome+'" target="_blank" rel="noopener noreferrer">Hochschulkompass</a>.</div></div>';
+  h += '<div class="note warn">'+ic('alert',18)+'<div>هذه القائمة <b>ليست كاملة</b>؛ تضم '+UNIS.length+' مؤسسة (جامعات و Hochschulen وخاصة) في كل الولايات. كل رابط فُتح وتم التحقق منه بتاريخ '+UNI_CHECKED+'. للقائمة الكاملة استخدم <a href="'+UNI_LINKS.hskHome+'" target="_blank" rel="noopener noreferrer">Hochschulkompass</a>.</div></div>';
   return h;
 }
 function uniFachTab(){

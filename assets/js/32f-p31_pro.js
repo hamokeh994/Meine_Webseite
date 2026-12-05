@@ -77,7 +77,7 @@ function proCardPart(){
 /* ---------- صفحة Pro ---------- */
 SCREENS.pro = function(){
   const plans = proPlans();
-  let h = pageHead('Pro — تصدير بلا حدود','التشخيص والتصفّح والبحث والمعجم والمزامنة تبقى مجانية. Pro يفتح كل أدوات التصدير: Word وPDF.','Pro');
+  let h = pageHead('Pro — تصدير بلا حدود','التشخيص والتصفّح والبحث والمعجم والمزامنة تبقى مجانية. Pro يفتح كل أدوات التصدير: Word و PDF.','Pro');
   h += '<div class="wrap stack-lg" style="padding-bottom:30px">';
   if(!KN_PAY){
     return h+'<div class="note info">'+ic('info',18)+'<div>الاشتراك غير متاح حاليًا.</div></div></div>';
@@ -143,7 +143,7 @@ SCREENS.bedingungen = function(){
     'المزوّد هو صاحب الموقع، أما الدفع والفوترة فتتم عبر Lemon Squeezy بصفته البائع المسجَّل وتنطبق شروطه على عملية الشراء.');
   h += sec('2 · Leistung · الخدمة',
     'Pro schaltet die Export-Funktionen (Word-Dateien, Druck/PDF) der Anwendung frei. Alle übrigen Funktionen bleiben kostenlos. Inhalte dienen der allgemeinen Information und ersetzen keine Rechts- oder Berufsberatung.',
-    'يفتح Pro أدوات التصدير (Word وPDF). باقي الميزات مجانية، والمحتوى معلومات عامة وليس استشارة قانونية أو مهنية.');
+    'يفتح Pro أدوات التصدير (Word و PDF). باقي الميزات مجانية، والمحتوى معلومات عامة وليس استشارة قانونية أو مهنية.');
   h += sec('3 · Laufzeit und Kündigung · المدة والإلغاء',
     'Das Abonnement verlängert sich automatisch um den gewählten Zeitraum (monatlich oder jährlich), bis es gekündigt wird. Die Kündigung ist jederzeit mit Wirkung zum Ende des bezahlten Zeitraums möglich — über „Verträge hier kündigen" auf dieser Website, ohne Anmeldung.',
     'يتجدّد الاشتراك تلقائيًا حتى تلغيه، ويمكن الإلغاء في أي وقت ويسري عند نهاية الفترة المدفوعة، عبر صفحة «إلغاء الاشتراك» بلا تسجيل دخول.');

@@ -171,7 +171,7 @@ SCREENS.legal = function(){
     '</ul></div>';
 
   h += '<div class="card pad-lg"><h3>حقوق النشر داخل الملفات التي تنزّلها</h3>'+
-    '<p class="small muted" style="margin-top:8px; line-height:1.9">كل ملف PDF أو Word تُنشئه من المنصة يحتوي على اسم '+esc(BRAND.name)+' وعلامة مائية خفيفة في الخلفية وFooter فيه حقوق النشر وإخلاء المسؤولية والمصادر وتاريخ الإنشاء.</p>'+
+    '<p class="small muted" style="margin-top:8px; line-height:1.9">كل ملف PDF أو Word تُنشئه من المنصة يحتوي على اسم '+esc(BRAND.name)+' وعلامة مائية خفيفة في الخلفية و Footer فيه حقوق النشر وإخلاء المسؤولية والمصادر وتاريخ الإنشاء.</p>'+
     '<div class="note info" style="margin-top:12px">'+ic('info',18)+'<div><b>استثناء مقصود:</b> السيرة الذاتية (Lebenslauf) ورسالة التقديم (Anschreiben) تُطبعان <b>بلا علامة مائية وبلا Footer</b>. هذان مستندان شخصيان تُرسلهما إلى صاحب العمل، وأي شعار غريب عليهما يضرّ فرصتك.</div></div>'+
     '<div class="row" style="margin-top:14px"><button class="btn" onclick="printLegal()">'+ic('download',16)+'اطبع الإشعارات القانونية</button>'+
     '<button class="btn soft" onclick="dlLegalDocx()">نزّل كملف Word</button></div></div>';

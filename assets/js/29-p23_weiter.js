@@ -135,7 +135,7 @@ let WBG = 'all';
 function wbList(){ return WBG==='all' ? WEITERBILDUNGEN : WEITERBILDUNGEN.filter(w=>w.g===WBG); }
 
 SCREENS.weiterbildung = function(){
-  let h = pageHead('Weiterbildung — التأهيل والترقّي المهني','مسارات الترقّي المهني في ألمانيا: Fachwirt وBetriebswirt وMeister وTechniker وAdA وغيرها. لكل مسار: ما هو، لمن، الشروط، الشهادة، فرص التطور، والتمويل.','Aufstiegsfortbildung & Weiterbildung');
+  let h = pageHead('Weiterbildung — التأهيل والترقّي المهني','مسارات الترقّي المهني في ألمانيا: Fachwirt و Betriebswirt و Meister و Techniker و AdA وغيرها. لكل مسار: ما هو، لمن، الشروط، الشهادة، فرص التطور، والتمويل.','Aufstiegsfortbildung & Weiterbildung');
   h += '<div class="wrap stack-lg" style="padding-bottom:30px">';
 
   h += '<div class="note info">'+ic('info',18)+'<div><b>لماذا هذا القسم مهم؟</b> في ألمانيا لا ينتهي المسار بالشهادة المهنية. سلّم الترقّي المهني (Aufstiegsfortbildung) يوصل إلى مستويات تعادل البكالوريوس والماجستير في الإطار الألماني للمؤهلات (DQR) — <b>ويفتح باب الجامعة حتى لمن لا يملك Abitur في كثير من الولايات</b>.</div></div>';
@@ -168,7 +168,7 @@ SCREENS.weiterbildung = function(){
   h += '<div class="card pad-lg"><h3>التمويل — من يدفع؟</h3>'+
     '<p class="small muted" style="margin-top:8px; line-height:2">لا نستطيع أن نخبرك إن كنت ستحصل على تمويل — القرار فردي ويعتمد على حالتك. لكن هذه هي القنوات الرسمية:</p>'+
     '<div class="grid c2" style="margin-top:14px">'+
-    [['Aufstiegs-BAföG (AFBG)','دعم اتحادي لمسارات الترقّي المهني مثل Meister وFachwirt وTechniker. يديره الوزارة الاتحادية، والتقديم عبر البوابة الرسمية.',Q_AFBG,'افتح Aufstiegs-BAföG'],
+    [['Aufstiegs-BAföG (AFBG)','دعم اتحادي لمسارات الترقّي المهني مثل Meister و Fachwirt و Techniker. يديره الوزارة الاتحادية، والتقديم عبر البوابة الرسمية.',Q_AFBG,'افتح Aufstiegs-BAföG'],
      ['Bildungsgutschein','قسيمة من وكالة العمل تغطي تكاليف تأهيل محدد. تُمنح حسب الحالة الفردية وبعد استشارة — لا تسجّل قبل الموافقة.',Q_BA_GUT,'اعرف شروط Bildungsgutschein'],
      ['Förderung der beruflichen Weiterbildung','الإطار العام لدعم التأهيل من وكالة العمل، للعاطلين وللموظفين بالتنسيق مع الشركة.',Q_BA_FOERD,'افتح صفحة الدعم'],
      ['دعم صاحب العمل','كثير من الشركات تدفع تكلفة التأهيل مقابل التزامك بالبقاء مدة محددة. اسأل قسم شؤون الموظفين قبل أن تدفع من جيبك.','','']]

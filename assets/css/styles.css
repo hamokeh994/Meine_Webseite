@@ -1448,3 +1448,112 @@ table td .de,table th .de{ unicode-bidi:isolate }
 /* residence filters */
 .permdesc{margin:6px 0 2px; padding:8px 12px; background:var(--green-soft); border-radius:var(--r2,12px); font-size:.9rem; color:var(--ink)}
 .permquick{margin-top:4px}
+
+/* =====================================================================
+   DESIGN v2 — one coherent layer (typography · spacing · layout · components)
+   Rules: 8px spacing grid · one reading column (1040px) · question screens centred in a 720px column ·
+   one accent (blue) + one highlight (amber) · radius 12/16 · thin borders, soft shadow only on hover ·
+   no per-item random colours · no negative letter-spacing.
+   ===================================================================== */
+:root{
+  --s5:24px; --s6:32px; --s7:48px;
+  --r2:12px; --r3:16px;
+  --t-h1:clamp(1.75rem,3.4vw,2.35rem);
+  --t-h2:clamp(1.25rem,2.4vw,1.5rem);
+  --t-h3:1.08rem;
+  --sh1:0 1px 2px rgba(16,24,40,.05);
+  --sh2:0 8px 24px rgba(16,24,40,.09);
+}
+body{line-height:1.8}
+.wrap{max-width:1040px; padding-inline:24px}
+@media(max-width:640px){ .wrap{padding-inline:16px} }
+.section{padding:var(--s7) 0 var(--s4)}
+@media(max-width:640px){ .section{padding:var(--s6) 0 var(--s3)} }
+h1{font-weight:900; line-height:1.3}
+h2{line-height:1.35}
+.section .wrap > .muted{max-width:44em; margin-top:var(--s3)}
+.stack-lg{gap:var(--s6)}
+.stack{gap:var(--s4)}
+
+/* cards: one calm treatment */
+.card,.entity{border-radius:var(--r3)}
+.card{padding:var(--s5)}
+.card.pad{padding:var(--s4)}
+.entity,.card{transition:border-color .15s, box-shadow .15s}
+.taskgrid{display:grid; gap:var(--s4); grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.tasktile{min-height:0; padding:var(--s5); border:1px solid var(--border); border-top:1px solid var(--border); border-radius:var(--r3); gap:var(--s2); box-shadow:var(--sh1)}
+.tasktile:nth-child(3n+2),.tasktile:nth-child(3n){border-top-color:var(--border)}
+.tasktile:hover{transform:none; box-shadow:var(--sh2); border-color:var(--green-mid)}
+.tasktile .tic{width:48px; height:48px; border-radius:12px; background:var(--green-soft); color:var(--green-mid)}
+.tasktile b{font-size:1.08rem; font-weight:800}
+
+/* question screens: one centred column, everything centred */
+.flowwrap{max-width:720px; padding-top:var(--s6); padding-bottom:var(--s7)}
+.flowq{text-align:center; margin:var(--s5) 0 var(--s6)}
+.flowq h1{font-size:var(--t-h1); margin:0 0 var(--s2)}
+.flowq p{margin-inline:auto}
+.flowloc{display:block; margin-top:var(--s3) !important; padding:0; background:none; border:0; border-radius:0; width:auto; font-size:.92rem; color:var(--text-secondary)}
+.flowloc svg{vertical-align:-2px}
+.flowbtns{gap:var(--s4)}
+.flowbtns.four{grid-template-columns:1fr 1fr}
+@media(max-width:520px){ .flowbtns.four,.flowbtns.two,.flowbtns.three{grid-template-columns:1fr} }
+.flowbig{padding:var(--s6) var(--s5); border:1px solid var(--border); border-radius:var(--r3); gap:var(--s2); box-shadow:var(--sh1)}
+.flowbig:hover{transform:none; border-color:var(--green-mid); box-shadow:var(--sh2)}
+.flowbig b{font-size:1.2rem; font-weight:800}
+.flowbig .fic,.flowbtns > .flowbig:nth-child(n) .fic{width:56px; height:56px; border-radius:14px; background:var(--green-soft); color:var(--green-mid)}
+.flowfoot{display:flex; justify-content:center; margin-top:var(--s6)}
+.flowback{border-radius:var(--r-pill)}
+
+/* progress: three quiet dots, no boxes */
+.flowprog.dots{max-width:360px; margin:0 auto var(--s4); gap:0}
+.flowprog.dots .fp{appearance:none; -webkit-appearance:none; background:none !important; border:0 !important; box-shadow:none !important; padding:0; border-radius:0; min-width:72px; gap:var(--s2)}
+.flowprog.dots .fp i{width:12px; height:12px; border-width:2px; border-radius:50%}
+.flowprog.dots .fp.on i{box-shadow:0 0 0 4px var(--green-soft)}
+.flowprog.dots .fp em{font-size:.78rem; line-height:1.3; color:var(--text-muted)}
+.flowprog.dots .fp.on em{color:var(--ink); font-weight:800}
+.flowprog.dots .fp:focus-visible{outline:2px solid var(--green-mid); outline-offset:4px; border-radius:6px}
+.flowprog.dots .fpl{height:2px; margin:0 0 20px; min-width:20px}
+/* top row on inner pages: back + dots start-aligned, same edge as the heading */
+.flowtop{display:flex; align-items:center; justify-content:flex-start; flex-wrap:wrap; gap:var(--s5); margin:0 0 var(--s5)}
+.flowtop .flowprog{margin:0; max-width:340px}
+
+/* chips + tabs: same height and radius everywhere */
+.chip{min-height:40px; padding:0 var(--s4); border-radius:var(--r-pill)}
+.ausnav{gap:var(--s2)}
+@media(max-width:700px){ .ausnav{flex-wrap:nowrap; overflow-x:auto; padding-bottom:var(--s2); scrollbar-width:none} .ausnav::-webkit-scrollbar{display:none} .ausnav .chip{flex:none} }
+
+/* buttons: one scale */
+.btn{border-radius:var(--r2)}
+.btn.sm{min-height:36px}
+.note{border-radius:var(--r2)}
+/* section/other boxes */
+.othsq{gap:var(--s3)}
+.othbox{border-radius:var(--r3); padding:var(--s4); border-width:1px}
+.othbox.on{border-width:1px; box-shadow:0 0 0 2px var(--green-mid)}
+.pfd{border-radius:var(--r2)}
+.flowtop{margin:var(--s5) 0 var(--s6)}
+.flowtop .flowprog.dots{max-width:none; width:auto; flex:none}
+.flowtop .flowprog.dots .fp{min-width:0; padding-inline:var(--s2)}
+.flowtop .flowprog.dots .fpl{flex:none; width:28px; min-width:28px}
+@media(max-width:520px){
+  .flowbig{display:grid; grid-template-columns:auto 1fr; grid-template-areas:"ic t" "ic s"; column-gap:var(--s4); row-gap:2px; align-items:center; text-align:start; padding:var(--s4)}
+  .flowbig .fic{grid-area:ic; width:48px; height:48px}
+  .flowbig b{grid-area:t; font-size:1.08rem; align-self:end}
+  .flowbig .small{grid-area:s; align-self:start}
+  .flowq{margin:var(--s4) 0 var(--s5)}
+}
+/* mobile: compact top bar (icons only, brand mark only) */
+@media(max-width:560px){
+  .topbar #backBtn span,.topbar #homeBtn span{display:none}
+  .topbar #backBtn,.topbar #homeBtn{padding-inline:var(--s3)}
+}
+@supports selector(:has(*)){ @media(max-width:560px){ .topbar:has(#backBtn:not([style*="none"])) .brand > span:last-child{display:none} } }
+/* "something else" squares become compact rows on phones */
+@media(max-width:700px){
+  .othsq{grid-template-columns:1fr}
+  .othbox{display:grid; grid-template-columns:auto 1fr; grid-template-areas:"ic t" "ic d" "ic s"; column-gap:var(--s3); row-gap:0; align-items:center; padding:var(--s3) var(--s4)}
+  .othbox .othic{grid-area:ic}
+  .othbox b{grid-area:t}
+  .othbox .de{grid-area:d}
+  .othbox .small{grid-area:s}
+}

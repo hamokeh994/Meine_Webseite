@@ -10,7 +10,7 @@ function flowProgress(step){
 }
 function flowBackBtn(fn){ return '<button class="btn ghost sm flowback" onclick="'+fn+'">→ رجوع</button>'; }
 
-FLOW_GOALS.study.ar = 'دراسة جامعية'; FLOW_GOALS.study.sub = 'ابحث عن جامعة وتخصص، وتحقق من شهادتك';
+FLOW_GOALS.aus.icon = 'bolt'; FLOW_GOALS.study.ar = 'دراسة جامعية'; FLOW_GOALS.study.sub = 'ابحث عن جامعة وتخصص، وتحقق من شهادتك';
 FLOW_GOALS.work.sub = 'ابحث عن وظيفة وجهّز ملفك للتقديم';
 FLOW_GOALS.aus.sub  = 'تعلّم مهنة براتب: ابحث عن مكان تدريب وجهّز ملفك';
 FLOW_GOALS.other = { ar:'شيء آخر', icon:'compass', sub:'دراسة مزدوجة، تأهيل تمهيدي، Weiterbildung، تغيير المهنة', de:'Weitere Wege', opts:[] };
@@ -21,14 +21,15 @@ SCREENS.home = function(){
   if(!loc){
     h += '<div class="flowq"><h1>وين عايش حاليًا؟</h1><p class="muted">نحدّد لك الخيارات الصحيحة حسب مكانك.</p></div>'+
       '<div class="flowbtns two">'+
-        '<button class="flowbig" onclick="flowSetLoc(\'in\')"><span class="fic">'+ic('home',34)+'</span><b>جوّا ألمانيا</b><span class="small muted">أعيش في ألمانيا الآن</span></button>'+
-        '<button class="flowbig" onclick="flowSetLoc(\'out\')"><span class="fic">'+ic('globe',34)+'</span><b>برّا ألمانيا</b><span class="small muted">أعيش خارج ألمانيا</span></button>'+
+        '<button class="flowbig" onclick="flowSetLoc(\'in\')"><span class="fic">'+ic('home',28)+'</span><b>جوّا ألمانيا</b><span class="small muted">أعيش في ألمانيا الآن</span></button>'+
+        '<button class="flowbig" onclick="flowSetLoc(\'out\')"><span class="fic">'+ic('globe',28)+'</span><b>برّا ألمانيا</b><span class="small muted">أعيش خارج ألمانيا</span></button>'+
       '</div>';
   } else {
-    h += '<div class="flowtop">'+flowBackBtn('flowChangeLoc()')+'<span class="flowloc">'+ic(loc==='in'?'home':'globe',16)+' أنت <b>'+(loc==='in'?'جوّا':'برّا')+' ألمانيا</b></span></div>'+
-      '<div class="flowq"><h1>بشو حابب أساعدك؟</h1><p class="muted">اختر هدفك وبنفتح لك الخيارات المناسبة.</p></div>'+
+    h += '<div class="flowq"><h1>بشو حابب أساعدك؟</h1><p class="muted">اختر هدفك وبنفتح لك الخيارات المناسبة.</p>'+
+      '<p class="flowloc">'+ic(loc==='in'?'home':'globe',15)+' أنت <b>'+(loc==='in'?'جوّا':'برّا')+' ألمانيا</b> · <button class="linkbtn" onclick="flowChangeLoc()">غيّر</button></p></div>'+
       '<div class="flowbtns four">'+['work','aus','study','other'].map(k=>{ const g=FLOW_GOALS[k];
-        return '<button class="flowbig" onclick="flowGoal(\''+k+'\')"><span class="fic">'+ic(g.icon,34)+'</span><b>'+esc(g.ar)+'</b><span class="small muted">'+esc(g.sub)+'</span></button>'; }).join('')+'</div>';
+        return '<button class="flowbig" onclick="flowGoal(\''+k+'\')"><span class="fic">'+ic(g.icon,28)+'</span><b>'+esc(g.ar)+'</b><span class="small muted">'+esc(g.sub)+'</span></button>'; }).join('')+'</div>'+
+      '<div class="flowfoot">'+flowBackBtn('flowChangeLoc()')+'</div>';
   }
   return h + '</div>';
 };
@@ -40,7 +41,7 @@ SCREENS.flow = function(g){
   const i = h.indexOf('<div class="wrap stack-lg"');
   if(i<0) return h;
   const head = h.slice(0,i), body = h.slice(i);
-  return head + '<div class="wrap" style="padding-bottom:0">'+flowProgress(3)+'<div class="flowtop">'+flowBackBtn("go('home')")+'</div></div>' + body;
+  return head + '<div class="wrap"><div class="flowtop">'+flowBackBtn("go('home')")+flowProgress(3)+'</div></div>' + body;
 };
 
 /* ---------- «شيء آخر»: squares to move between + two tabs ---------- */

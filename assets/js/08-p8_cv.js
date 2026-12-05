@@ -159,7 +159,7 @@ function cvAnalyzeUI(){
     if(a.good.length) h += '<div style="margin-top:16px"><div class="pill green">نقاط قوية</div><ul class="ticks" style="margin-top:10px">'+a.good.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
     if(a.warn.length) h += '<div style="margin-top:16px"><div class="pill amber">تحسينات</div><ul class="ticks warn" style="margin-top:10px">'+a.warn.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
     if(a.bad.length)  h += '<div style="margin-top:16px"><div class="pill red">مشاكل مهمة</div><ul class="ticks bad" style="margin-top:10px">'+a.bad.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
-    h += '<div class="card tint flat" style="margin-top:18px"><b>أصلح السيرة دفعة واحدة</b><p class="small muted" style="margin:4px 0 10px">نقرأ سيرتك ونعيد كتابتها بقالب ألماني نظيف (Arial، عناوين قياسية، تواريخ موحّدة MM/JJJJ) — فتحصل على Word وPDF جاهزين. لا نضيف أي معلومة من عندنا.</p>'+
+    h += '<div class="card tint flat" style="margin-top:18px"><b>أصلح السيرة دفعة واحدة</b><p class="small muted" style="margin:4px 0 10px">نقرأ سيرتك ونعيد كتابتها بقالب ألماني نظيف (Arial، عناوين قياسية، تواريخ موحّدة MM/JJJJ) — فتحصل على Word و PDF جاهزين. لا نضيف أي معلومة من عندنا.</p>'+
       '<button class="btn lg block" onclick="cvImport()">'+ic('check',16)+' حسّن سيرتي وأنشئ نسخة احترافية</button></div>'+
       '<div class="row" style="margin-top:14px"><button class="btn ghost" onclick="go(\'tailor\')">خصّصها لإعلان وظيفة (سيرة + رسالة)</button>'+
       '<button class="btn ghost" onclick="CVTAB=\'build\';rerender()">ابنِ سيرة من الصفر</button></div></div>';

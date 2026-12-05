@@ -15,7 +15,7 @@ const HV2_AV = {
 const HV2_CARDS = [
   { k:'job', bg:'accent', t:'أبحث عن شغل', sub:'وظائف فعلية، مواقع التوظيف، Praktikum', items:[
     ['jobs','search','بحث عن وظيفة','وظائف حقيقية من وكالة العمل الألمانية'],
-    ['plattformen','globe','مواقع التوظيف','LinkedIn وXING وStepStone: ماذا تجد في كل واحد'],
+    ['plattformen','globe','مواقع التوظيف','LinkedIn و XING و StepStone: ماذا تجد في كل واحد'],
     ['praktikum','bolt','Praktikum (تدريب قصير)','مصادر لمن يريد تجربة قصيرة قبل القرار'],
     ['volunteer','heart','التطوع','زر مباشر لصفحة التقديم عند كل منظمة، داخل ألمانيا وخارجها ومعسكرات قصيرة']] },
   { k:'aus', bg:'warning', t:'أبحث عن تدريب مهني (Ausbildung)', sub:'راتب من أول يوم + شهادة مهنية', items:[
@@ -24,14 +24,14 @@ const HV2_CARDS = [
     ['dualstudium','cap','دراسة مزدوجة','جامعة وشركة معًا بعقد وراتب'],
     ['eq','shield','تأهيل تمهيدي (EQ)','تدريب عملي طويل يوصلك إلى مكان تدريب'],
     ['umschulung','bolt','Umschulung','شهادة مهنية جديدة بتمويل بعد استشارة'],
-    ['weiterbildung','award','Weiterbildung','Meister وFachwirt وTechniker بعد الشهادة'],
+    ['weiterbildung','award','Weiterbildung','Meister و Fachwirt و Techniker بعد الشهادة'],
     ['quereinstieg','compass','Quereinstieg','الانتقال إلى مجال جديد بخبرتك']] },
   { k:'stu', bg:'success', t:'أبحث عن دراسة جامعية (Studium)', sub:'تخصصات، جامعات، منح', items:[
-    ['studium','search','ابحث عن جامعة','جامعات وHochschulen حسب الولاية، تخصصات بالعربية، ANABIN وZAB'],
+    ['studium','search','ابحث عن جامعة','جامعات و Hochschulen حسب الولاية، تخصصات بالعربية، ANABIN و ZAB'],
     ['grants','award','المنح الدراسية','منح حقيقية وكيف تجهّز ملفك'],
     ['abroad','globe','طريقك إلى ألمانيا','الأوراق واللغة والتأشيرة واعتراف الشهادة']] },
   { k:'cv', bg:'success', t:'أجهّز ملفّ التقديم', sub:'سيرة، رسالة، متابعة الطلبات', items:[
-    ['cv','doc','السيرة الذاتية (CV)','ابنِها أو حسّن سيرتك، Word وPDF'],
+    ['cv','doc','السيرة الذاتية (CV)','ابنِها أو حسّن سيرتك، Word و PDF'],
     ['bewerbung','mail','رسالة التقديم (Anschreiben)','رسالة جاهزة حسب إعلان الشغل'],
     ['tailor','bolt','سيرة ورسالة من إعلان','الصق الإعلان وتطلع لك نسخة مخصّصة'],
     ['tracker','list','سجلّ تقديماتي','قائمة بكل مكان قدّمت عليه: التاريخ والحالة (بانتظار، مقابلة، رفض، قبول)']] },
