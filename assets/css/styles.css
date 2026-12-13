@@ -1752,3 +1752,19 @@ ul.ticks li::before{position:absolute; inset-inline-start:0; top:.72em; margin-t
 .vpsel select{width:100%; appearance:none; -webkit-appearance:none; font-family:var(--font-ar); font-size:1rem; color:inherit; padding:13px 16px; padding-inline-end:44px; background:var(--surface); border:1px solid var(--border-strong); border-radius:var(--r2); cursor:pointer; line-height:1.5}
 .vpsel select:focus{outline:none; border-color:var(--green-mid); box-shadow:0 0 0 3px var(--green-soft)}
 .vpsel::after{content:""; position:absolute; inset-inline-end:16px; top:50%; width:9px; height:9px; border-right:2px solid var(--green-mid); border-bottom:2px solid var(--green-mid); transform:translateY(-70%) rotate(45deg); pointer-events:none}
+/* p59 university path */
+.uopts{display:flex; flex-wrap:wrap; gap:14px 28px; align-items:flex-end}
+.uopts > div{display:flex; flex-direction:column; gap:6px}
+.usegs{display:inline-flex; background:var(--surface-3); border:1px solid var(--border); border-radius:999px; padding:3px}
+.useg{border:0; background:transparent; font-family:var(--font-ar); font-size:.93rem; color:inherit; padding:8px 18px; border-radius:999px; cursor:pointer}
+.useg.on{background:var(--green-mid); color:#fff; font-weight:700}
+.unidetail p{line-height:2}
+.usub{font-size:1rem; margin:18px 0 6px}
+.unumbox{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0 6px}
+.unumbox > div{background:var(--green-soft); border-radius:var(--r2); padding:14px; display:flex; flex-direction:column; gap:2px}
+.unumbox b{font-size:1.4rem; color:var(--green-mid)}
+.ufund{display:grid; gap:10px; margin-top:10px}
+@media(min-width:760px){ .ufund{grid-template-columns:1fr 1fr} }
+.ufund > div{border:1px solid var(--border); border-radius:var(--r2); padding:14px; background:var(--surface)}
+.ufund p{margin:4px 0 10px; font-size:.92rem; line-height:1.8}
+.usteps{margin:8px 0 0; padding-inline-start:22px; line-height:2}
