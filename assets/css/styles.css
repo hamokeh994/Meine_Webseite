@@ -1557,3 +1557,159 @@ h2{line-height:1.35}
   .othbox .de{grid-area:d}
   .othbox .small{grid-area:s}
 }
+
+/* ================= CV templates (p55) ================= */
+.cv-photo-thumb{width:84px; height:104px; object-fit:cover; border-radius:10px; border:1px solid var(--border)}
+.cv-photo-empty{width:84px; height:104px; border-radius:10px; border:2px dashed var(--border-strong); display:grid; place-items:center; color:var(--text-muted)}
+#cvPreview{max-width:100%}
+.cvfit{position:relative; overflow:hidden; margin:6px auto 0; box-shadow:var(--sh2); background:#fff; border-radius:4px}
+.cvpages{text-align:center}
+.cvfit > .cvsheet{position:absolute; top:0; left:0; transform-origin:top left}
+.cvsheet{width:794px; min-height:1123px; padding:56px; background:#fff; color:#1b1b1b; direction:ltr; text-align:left; font-family:Arial,Helvetica,sans-serif; font-size:13.5px; line-height:1.55; box-sizing:border-box}
+.cvsheet h1,.cvsheet h3,.cvsheet h4{font-family:inherit; margin:0; color:inherit; text-wrap:balance; line-height:1.25; letter-spacing:0}
+.cvsheet p{margin:0}
+.cvsheet ul{margin:4px 0 0; padding-left:18px}
+.cvsheet li{margin:1px 0}
+.cvsheet section{margin-top:20px}
+.cvsheet .it{margin-bottom:11px}
+.cvsheet .it,.cvsheet .tr,.cvsheet li{break-inside:avoid; page-break-inside:avoid}
+.cvsheet h3{break-after:avoid}
+
+/* 1 · ATS Professional: black & white, centred head, ruled sections */
+.cv-atspro{color:#000}
+.cv-atspro header{text-align:center; border-bottom:2px solid #000; padding-bottom:10px}
+.cv-atspro h1{font-size:27px; font-weight:700}
+.cv-atspro .role{font-size:15px; margin-top:2px}
+.cv-atspro .ct{font-size:12px; margin-top:6px}
+.cv-atspro h3{font-size:13px; text-transform:uppercase; border-bottom:1px solid #000; padding-bottom:3px; margin-bottom:8px}
+.cv-atspro .ith{font-weight:700}
+.cv-atspro .itm{font-style:italic}
+
+/* 2 · Modern Professional: navy, photo left, timeline, pills */
+.cv-modpro{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; color:#222c3c}
+.cv-modpro header{display:flex; gap:22px; align-items:center; padding-bottom:18px; border-bottom:4px solid #1b3a6b}
+.cv-modpro .mp-photo{width:112px; height:112px; border-radius:50%; overflow:hidden; flex:none; border:3px solid #dbe4f3}
+.cv-modpro .mp-photo img,.cv-sidebar .sb-photo img,.cv-tabular .tb-photo img,.cv-exec .ex-photo img,.cv-euro .eu-photo img{width:100%; height:100%; object-fit:cover; display:block}
+.cv-modpro h1{font-size:30px; color:#1b3a6b; font-weight:700}
+.cv-modpro .role{font-size:16px; color:#4c5d7a}
+.cv-modpro .ct{display:flex; flex-wrap:wrap; gap:4px 16px; margin-top:8px; font-size:12px; color:#4c5d7a}
+.cv-modpro h3{font-size:14px; color:#1b3a6b; text-transform:uppercase; margin-bottom:10px; padding-left:10px; border-left:4px solid #1b3a6b}
+.cv-modpro .tl{border-left:2px solid #d7dfec; padding-left:18px; margin-left:4px}
+.cv-modpro .tl .it{position:relative}
+.cv-modpro .tl .it::before{content:""; position:absolute; left:-24px; top:5px; width:10px; height:10px; border-radius:50%; background:#1b3a6b}
+.cv-modpro .ith{display:flex; justify-content:space-between; gap:12px}
+.cv-modpro .ith span{color:#4c5d7a; white-space:nowrap; font-size:12.5px}
+.cv-modpro .itm{color:#4c5d7a}
+.cv-modpro .pills{display:flex; flex-wrap:wrap; gap:7px}
+.cv-modpro .pills span{border:1px solid #c9d5ea; background:#eef3fb; border-radius:4px; padding:3px 11px; font-size:12.5px}
+.cv-modpro .two{display:grid; grid-template-columns:1fr 1fr; gap:4px 20px}
+
+/* 3 · Tabellarisch: traditional German layout */
+.cv-tabular{font-family:'Times New Roman',Times,serif; font-size:14.5px; color:#111}
+.cv-tabular header{display:flex; justify-content:space-between; align-items:flex-start; gap:24px}
+.cv-tabular h1{font-size:28px; font-weight:700}
+.cv-tabular .role{font-size:18px; margin-top:4px}
+.cv-tabular .sub{color:#444}
+.cv-tabular .tb-photo{width:128px; height:164px; overflow:hidden; border:1px solid #777; flex:none}
+.cv-tabular h3{font-size:15px; font-weight:700; border-bottom:1px solid #444; padding-bottom:2px; margin-bottom:8px; text-transform:none}
+.cv-tabular .tr{display:grid; grid-template-columns:168px 1fr; gap:14px; margin-bottom:7px}
+.cv-tabular .tl{color:#333}
+.cv-tabular section{margin-top:13px}
+.cv-tabular .tr{margin-bottom:4px}
+.cv-tabular ul{margin-top:1px}
+.cv-tabular footer{display:flex; justify-content:space-between; align-items:flex-end; margin-top:22px; gap:30px; break-inside:avoid}
+.cv-tabular .sign{border-top:1px solid #222; min-width:220px; text-align:center; padding-top:4px; color:#444; font-size:12.5px}
+
+/* 4 · Executive: dark band, serif, competencies grid */
+.cv-exec{padding:0 0 48px; font-family:Georgia,'Times New Roman',serif; color:#20242c}
+.cv-exec header{display:flex; justify-content:space-between; gap:24px; align-items:center; background:#14213a; color:#fff; padding:40px 56px; border-bottom:5px solid #b99850}
+.cv-exec h1{font-size:34px; font-weight:400; color:#fff}
+.cv-exec .role{color:#e3c986; font-size:15px; text-transform:uppercase; margin-top:4px}
+.cv-exec .ct{display:flex; flex-wrap:wrap; gap:3px 18px; margin-top:12px; font-size:12px; color:#cbd3e1; font-family:Arial,sans-serif}
+.cv-exec .ex-photo{width:108px; height:134px; overflow:hidden; border:2px solid #b99850; flex:none}
+.cv-exec section{margin:22px 56px 0}
+.cv-exec h3{font-size:12.5px; text-transform:uppercase; color:#8c6f2e; border-bottom:1px solid #d9c9a1; padding-bottom:5px; margin-bottom:12px}
+.cv-exec .lead{font-size:15px; line-height:1.75}
+.cv-exec .comp{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+.cv-exec .comp div{border-left:3px solid #b99850; background:#f7f4ec; padding:6px 10px; font-family:Arial,sans-serif; font-size:12.5px}
+.cv-exec .ith{display:flex; justify-content:space-between; align-items:baseline; gap:12px}
+.cv-exec h4{font-size:16px; font-weight:700}
+.cv-exec .ith span{font-family:Arial,sans-serif; font-size:12px; color:#666; white-space:nowrap}
+.cv-exec .itm{font-family:Arial,sans-serif; text-transform:uppercase; font-size:11.5px; color:#8c6f2e}
+
+/* 5 · Modern Sidebar */
+.cv-sidebar{padding:0; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; position:relative; overflow:hidden}
+.cv-sidebar .sb-bg{position:absolute; top:0; bottom:0; left:0; width:240px; background:#0f4c52}
+.cv-sidebar .sb-wrap{position:relative; width:100%; border-collapse:collapse; table-layout:fixed}
+.cv-sidebar thead td{height:40px; padding:0} .cv-sidebar tfoot td{height:36px; padding:0}
+.cv-sidebar .sb-side{width:240px; vertical-align:top; padding:0 22px; color:#eef7f7}
+.cv-sidebar .sb-main{vertical-align:top; padding:0 34px 0 28px; color:#1e2b2d}
+.cv-sidebar .sb-photo{width:136px; height:136px; border-radius:50%; overflow:hidden; margin:0 auto 6px; border:4px solid #7fc4bd}
+.cv-sidebar .sb-side section{margin-top:18px}
+.cv-sidebar .sb-side h3{font-size:12px; text-transform:uppercase; color:#9fe0d8; border-bottom:1px solid #2f7b80; padding-bottom:4px; margin-bottom:8px}
+.cv-sidebar col.c-side{width:240px}
+.cv-sidebar .sb-kv{margin-bottom:7px; font-size:12px; overflow-wrap:anywhere}
+.cv-sidebar .sb-kv small{display:block; color:#9fc9c6; font-size:10.5px}
+.cv-sidebar .sb-side ul{padding-left:16px; font-size:12.5px}
+.cv-sidebar h1{font-size:31px; color:#0f4c52; font-weight:700}
+.cv-sidebar .role{font-size:15px; color:#3c6b6f; margin-top:3px}
+.cv-sidebar .sb-main h3{font-size:13.5px; text-transform:uppercase; color:#0f4c52; border-bottom:2px solid #7fc4bd; padding-bottom:4px; margin-bottom:10px}
+.cv-sidebar .range{font-size:11.5px; color:#2f7b80; font-weight:700}
+.cv-sidebar .itm{color:#4d6466}
+
+/* 6 · Minimal Elegant: serif, hairlines, label column */
+.cv-elegant{padding:76px 72px; font-family:Georgia,'Times New Roman',serif; color:#2a2a2a; line-height:1.7}
+.cv-elegant header{text-align:center; margin-bottom:26px}
+.cv-elegant h1{font-size:31px; font-weight:400; text-transform:uppercase; letter-spacing:.14em}
+.cv-elegant .role{font-style:italic; color:#6d6658; margin-top:6px; font-size:15px}
+.cv-elegant .ct{margin-top:12px; font-size:11.5px; color:#77716a; font-family:Arial,sans-serif}
+.cv-elegant section.el{display:grid; grid-template-columns:128px 1fr; gap:20px; border-top:1px solid #d8d3c8; padding-top:18px; margin-top:18px}
+.cv-elegant h3{font-size:12px; font-weight:400; text-transform:uppercase; letter-spacing:.14em; color:#8a7f68; padding-top:2px}
+.cv-elegant .ith{display:flex; justify-content:space-between; gap:12px} .cv-elegant .ith span{font-weight:700} .cv-elegant .ith em{color:#8a8376; font-size:12px; white-space:nowrap}
+.cv-elegant .itm{color:#6d6658; font-style:italic}
+
+/* 7 · Europa-Stil: label column + blue rule */
+.cv-euro{font-family:Verdana,Geneva,sans-serif; font-size:12.5px; color:#1f2a3a; padding:48px}
+.cv-euro header{display:flex; justify-content:space-between; gap:20px; align-items:flex-start; border-bottom:3px solid #1f5fae; padding-bottom:12px}
+.cv-euro header .eu{flex:1; margin:0}
+.cv-euro h1{font-size:25px; color:#1f5fae; font-weight:700}
+.cv-euro .role{margin-top:3px; font-size:13.5px}
+.cv-euro .eu-photo{width:92px; height:118px; overflow:hidden; flex:none; border:1px solid #9db8da}
+.cv-euro .eu{display:grid; grid-template-columns:150px 1fr; margin-top:18px}
+.cv-euro .eul{text-align:right; padding-right:14px; color:#1f5fae; font-weight:700; font-size:11px; border-right:2px solid #9db8da; line-height:1.6}
+.cv-euro header .eul{border-right:0}
+.cv-euro .euc{padding-left:16px; min-width:0}
+.cv-euro .range{color:#1f5fae; font-size:11px; font-weight:700}
+.cv-euro .k{color:#5b6b82}
+
+/* template thumbnails */
+.cvth-group{font-weight:800; font-size:.9rem; margin:16px 0 8px}
+.cvth-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(132px,1fr)); gap:12px}
+.cvth{display:flex; flex-direction:column; align-items:center; gap:8px; background:var(--surface); border:1px solid var(--border); border-radius:var(--r2); padding:10px; cursor:pointer; font-family:var(--font-ar); color:inherit}
+.cvth:hover{border-color:var(--green-mid)}
+.cvth.on{border-color:var(--green-mid); box-shadow:0 0 0 2px var(--green-mid)}
+.cvth b{font-size:.78rem; direction:ltr; text-align:center; line-height:1.4}
+.cvth-view{position:relative; display:block; width:111px; height:157px; overflow:hidden; border:1px solid #d5d9e2; background:#fff; border-radius:3px; pointer-events:none}
+.cvth-page{position:absolute; top:0; left:0; width:794px; transform:scale(.14); transform-origin:top left}
+.cvth-page.classic > .cvpaper{width:794px; min-height:1123px; padding:56px; border:0; border-radius:0; font-size:15px}
+.cvth-page.classic > .cvpaper.modern{border-top:8px solid #12355B}
+
+@media print{
+  /* personal documents never carry the site footer/page marks */
+  @page plaincv{ size:A4; margin:14mm 14mm 14mm; @bottom-left{content:none} @bottom-center{content:none} }
+  @page cvfull{ size:A4; margin:0; @bottom-left{content:none} @bottom-center{content:none} }
+  #printArea.plaindoc{ page:plaincv }
+  #printArea.plaindoc.cvdoc-sidebar{ page:cvfull }
+  #printArea.cvdoc .cvsheet{ width:auto; min-height:0; padding:0; transform:none !important; font-size:10.2pt; print-color-adjust:exact; -webkit-print-color-adjust:exact }
+  #printArea.cvdoc .cvsheet *{ print-color-adjust:exact; -webkit-print-color-adjust:exact; overflow-wrap:break-word }
+  #printArea.cvdoc .cvsheet .mp-photo,#printArea.cvdoc .cvsheet .sb-photo,#printArea.cvdoc .cvsheet .tb-photo,#printArea.cvdoc .cvsheet .ex-photo,#printArea.cvdoc .cvsheet .eu-photo{ overflow:hidden !important; break-inside:avoid }
+  #printArea.cvdoc-exec .cvsheet header{ padding:9mm 9mm }
+  #printArea.cvdoc-exec .cvsheet section{ margin-inline:0 }
+  #printArea.cvdoc-sidebar .cvsheet{ min-height:297mm; overflow:visible !important }
+  #printArea.cvdoc-sidebar .sb-bg{ position:fixed; top:0; bottom:0; left:0; width:63mm; height:auto }
+  #printArea.cvdoc-sidebar col.c-side{ width:63mm }
+  #printArea.cvdoc-sidebar .sb-side{ width:63mm; padding:0 6mm }
+  #printArea.cvdoc-sidebar .sb-main{ padding:0 10mm 0 8mm }
+  #printArea.cvdoc-sidebar thead td{ height:12mm } #printArea.cvdoc-sidebar tfoot td{ height:12mm }
+  #printArea.cvdoc-sidebar table.sb-wrap{ width:210mm !important; table-layout:fixed }
+}

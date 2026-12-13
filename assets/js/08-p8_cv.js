@@ -507,10 +507,7 @@ function cvText(){
   return L.join('\n');
 }
 function copyCv(){ copyText(cvText(),'تم نسخ نص السيرة'); }
-function renderCvPreview(){
-  const el=document.getElementById('cvPreview'); if(!el) return;
-  const b=B();
-  const tpl=cvTpl();
+function cvClassicHtml(b, tpl){     /* the original five templates (markup unchanged) */
   let h='<div class="cvpaper '+tpl+'">';
   h += '<h2>'+esc(b.name||'Vor- und Nachname')+'</h2>';
   if(b.title) h += '<div class="meta">'+esc(b.title)+'</div>';
@@ -530,5 +527,9 @@ function renderCvPreview(){
   if(b.langs){ h+='<h3>Sprachen</h3><ul>'+b.langs.split(/\n/).filter(Boolean).map(s=>'<li>'+esc(s.trim())+'</li>').join('')+'</ul>'; }
   if(b.lic){ h+='<h3>Weitere Angaben</h3><ul><li>'+esc(b.lic)+'</li></ul>'; }
   h += '</div>';
-  el.innerHTML=h;
+  return h;
+}
+function renderCvPreview(){
+  const el=document.getElementById('cvPreview'); if(!el) return;
+  el.innerHTML = cvClassicHtml(B(), cvTpl());
 }
