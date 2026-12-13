@@ -1747,3 +1747,8 @@ ul.ticks li::before{position:absolute; inset-inline-start:0; top:.72em; margin-t
 .vpopt.on{border-color:var(--green-mid); background:var(--green-soft); box-shadow:0 0 0 1px var(--green-mid)}
 .vpopt.on i{border-color:var(--green-mid); background:radial-gradient(circle, var(--green-mid) 45%, transparent 50%)}
 .vpcard{margin-top:16px; padding:18px; border:1px solid var(--border); border-radius:var(--r3); background:var(--surface-3)}
+.vpsel-l{display:block; margin-top:14px; margin-bottom:6px; font-weight:700; font-size:.95rem}
+.vpsel{position:relative; max-width:560px}
+.vpsel select{width:100%; appearance:none; -webkit-appearance:none; font-family:var(--font-ar); font-size:1rem; color:inherit; padding:13px 16px; padding-inline-end:44px; background:var(--surface); border:1px solid var(--border-strong); border-radius:var(--r2); cursor:pointer; line-height:1.5}
+.vpsel select:focus{outline:none; border-color:var(--green-mid); box-shadow:0 0 0 3px var(--green-soft)}
+.vpsel::after{content:""; position:absolute; inset-inline-end:16px; top:50%; width:9px; height:9px; border-right:2px solid var(--green-mid); border-bottom:2px solid var(--green-mid); transform:translateY(-70%) rotate(45deg); pointer-events:none}

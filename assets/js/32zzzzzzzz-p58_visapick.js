@@ -10,6 +10,7 @@ const VISA_PICK = [
 ];
 var ABRVISA = null;
 function abrVisaPick(k){ ABRVISA = (ABRVISA===k ? null : k); rerender(); }
+function abrVisaSet(k){ ABRVISA = k || null; rerender(); }
 function visaCardHtml(v){
   return '<div class="vpcard"><div class="bftop"><span class="tag unik de" dir="ltr">'+esc((v.de.match(/§[^)]*/)||[''])[0])+'</span></div>'+
     '<h3 style="margin-top:8px">'+esc(v.ar)+'</h3><p class="de bfde">'+esc(v.de)+'</p>'+
@@ -24,12 +25,12 @@ function visaCardHtml(v){
     '<div class="row" style="margin-top:12px; flex-wrap:wrap">'+abrBtn(v.law,'نص المادة الرسمي',true)+abrBtn(v.page,'شرح رسمي — Auswärtiges Amt')+abrBtn(L_AA.missions,'السفارات الألمانية')+abrBtn(L_AA.portal,'طلب التأشيرة — Auslandsportal')+'</div></div>';
 }
 (function(){
-  ABR_STEPS[6][1] = 'اختر التأشيرة حسب وضعك وما حصلت عليه. اضغط على حالتك لتظهر التأشيرة المناسبة وشروطها ومستنداتها.';
+  ABR_STEPS[6][1] = 'اختر التأشيرة حسب وضعك وما حصلت عليه. اختر حالتك من القائمة لتظهر التأشيرة المناسبة وشروطها ومستنداتها.';
   ABR_STEPS[6][2] = null;
-  ABR_EXTRA[6] = ()=>'<div class="vpick" role="radiogroup" aria-label="ماذا حصلت عليه؟">'+VISA_PICK.map(p=>{
-      const on = ABRVISA===p[0];
-      return '<button class="vpopt'+(on?' on':'')+'" role="radio" aria-checked="'+on+'" onclick="abrVisaPick(\''+p[0]+'\')"><span class="vpic">'+ic(p[2],18)+'</span><span>'+esc(p[1])+'</span><i></i></button>';
-    }).join('')+'</div>'+
+  ABR_EXTRA[6] = ()=>'<label class="vpsel-l" for="vpSel">ماذا حصلت عليه؟</label><div class="vpsel"><select id="vpSel" onchange="abrVisaSet(this.value)">'+
+    '<option value=""'+(ABRVISA?'':' selected')+'>— اختر وضعك —</option>'+
+    VISA_PICK.map(p=>'<option value="'+p[0]+'"'+(ABRVISA===p[0]?' selected':'')+'>'+esc(p[1])+'</option>').join('')+
+    '</select></div>'+
     (ABRVISA ? visaCardHtml(VISAS.find(v=>v.id===ABRVISA)) : '<p class="small muted" style="margin-top:10px">اختيار نوع التأشيرة يعتمد على وضعك. القرار النهائي للسفارة الألمانية.</p>');
   const _a = SCREENS.abroad;
   SCREENS.abroad = function(){
