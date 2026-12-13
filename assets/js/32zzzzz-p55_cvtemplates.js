@@ -67,7 +67,9 @@ function cvData(b){
     name:b.name||'', title:b.title||'', summary:b.summary||'', addr:b.addr||'', phone:b.phone||'', email:b.email||'', birth:cvBirth(b.birth), nat:b.nat||'', city:b.city||'', lic:b.lic||'',
     exp:(b.exp||[]).filter(e=>e.role||e.comp).map(e=>({ role:e.role||'', comp:e.comp||'', city:e.city||'', range:cvRange(e.from,e.to), bullets:lines(e.b) })),
     edu:(b.edu||[]).filter(e=>e.deg||e.school).map(e=>({ deg:e.deg||'', school:e.school||'', city:e.city||'', range:cvRange(e.from,e.to) })),
-    skills:String(b.skills||'').split(/[,،\n]/).map(x=>x.trim()).filter(Boolean), langs:lines(b.langs)
+    skills:String(b.skills||'').split(/[,،\n]/).map(x=>x.trim()).filter(Boolean), langs:lines(b.langs),
+    it:String(b.it||'').split(/[,،\n]/).map(x=>x.trim()).filter(Boolean),
+    wb:(b.wb||[]).filter(w=>w.t||w.org).map(w=>({ t:w.t||'', org:w.org||'', range:cvRange(w.from,w.to) }))
   };
 }
 const E = s => esc(s);
@@ -88,6 +90,8 @@ const CV_LAYOUTS = {
       sec('Kenntnisse und Fähigkeiten', d.skills.length?'<p>'+join(d.skills,' • ')+'</p>':'')+
       sec('Berufserfahrung', d.exp.map(e=>item(E(e.role), join([e.range,e.comp,e.city],' | '), e.bullets)).join(''))+
       sec('Ausbildung und Studium', d.edu.map(e=>item(E(e.deg), join([e.range,e.school,e.city],' | '))).join(''))+
+      sec('Weiterbildung und Zertifikate', d.wb.map(w=>item(E(w.t), join([w.range,w.org],' | '))).join(''))+
+      sec('IT-Kenntnisse', d.it.length?'<p>'+join(d.it,' • ')+'</p>':'')+
       sec('Sprachkenntnisse', d.langs.length?ul(d.langs):'')+
       sec('Führerschein', d.lic?'<p>'+E(d.lic)+'</p>':'');
   },
@@ -97,7 +101,9 @@ const CV_LAYOUTS = {
       sec('Profil', d.summary?'<p>'+E(d.summary)+'</p>':'')+
       sec('Berufserfahrung', d.exp.length?'<div class="tl">'+d.exp.map(e=>'<div class="it"><div class="ith"><b>'+E(e.role)+'</b><span>'+E(e.range)+'</span></div><div class="itm">'+join([e.comp,e.city],' · ')+'</div>'+ul(e.bullets)+'</div>').join('')+'</div>':'')+
       sec('Ausbildung und Studium', d.edu.map(e=>'<div class="it"><div class="ith"><b>'+E(e.deg)+'</b><span>'+E(e.range)+'</span></div><div class="itm">'+join([e.school,e.city],' · ')+'</div></div>').join(''))+
+      sec('Weiterbildung und Zertifikate', d.wb.map(w=>'<div class="it"><div class="ith"><b>'+E(w.t)+'</b><span>'+E(w.range)+'</span></div><div class="itm">'+E(w.org)+'</div></div>').join(''))+
       sec('Kenntnisse', d.skills.length?'<div class="pills">'+d.skills.map(x=>'<span>'+E(x)+'</span>').join('')+'</div>':'')+
+      sec('IT-Kenntnisse', d.it.length?'<div class="pills">'+d.it.map(x=>'<span>'+E(x)+'</span>').join('')+'</div>':'')+
       sec('Sprachen', d.langs.length?'<div class="two">'+d.langs.map(x=>'<div>'+E(x)+'</div>').join('')+'</div>':'')+
       sec('Führerschein', d.lic?'<p>'+E(d.lic)+'</p>':'');
   },
@@ -109,7 +115,9 @@ const CV_LAYOUTS = {
       sec('Profil', d.summary?row('', E(d.summary)):'')+
       sec('Berufserfahrung', d.exp.map(e=>row(E(e.range), '<b>'+E(e.role)+'</b><div>'+join([e.comp,e.city],', ')+'</div>'+ul(e.bullets))).join(''))+
       sec('Ausbildung und Studium', d.edu.map(e=>row(E(e.range), '<b>'+E(e.deg)+'</b><div>'+join([e.school,e.city],', ')+'</div>')).join(''))+
+      sec('Weiterbildung und Zertifikate', d.wb.map(w=>row(E(w.range), '<b>'+E(w.t)+'</b>'+(w.org?'<div>'+E(w.org)+'</div>':''))).join(''))+
       sec('Kenntnisse und Fähigkeiten', d.skills.length?row('', join(d.skills,', ')):'')+
+      sec('IT-Kenntnisse', d.it.length?row('', join(d.it,', ')):'')+
       sec('Sprachkenntnisse', d.langs.length?d.langs.map(x=>row('', E(x))).join(''):'')+
       sec('Führerschein', d.lic?row('', E(d.lic)):'')+
       '<footer><div>'+(d.city?E(d.city)+', ':'')+E(today)+'</div><div class="sign">Unterschrift</div></footer>';
@@ -121,18 +129,22 @@ const CV_LAYOUTS = {
       sec('Kernkompetenzen', d.skills.length?'<div class="comp">'+d.skills.map(x=>'<div>'+E(x)+'</div>').join('')+'</div>':'')+
       sec('Berufliche Laufbahn', d.exp.map(e=>'<div class="it"><div class="ith"><h4>'+E(e.role)+'</h4><span>'+E(e.range)+'</span></div><div class="itm">'+join([e.comp,e.city],' — ')+'</div>'+ul(e.bullets)+'</div>').join(''))+
       sec('Ausbildung und Studium', d.edu.map(e=>'<div class="it"><div class="ith"><h4>'+E(e.deg)+'</h4><span>'+E(e.range)+'</span></div><div class="itm">'+join([e.school,e.city],' — ')+'</div></div>').join(''))+
+      sec('Weiterbildung und Zertifikate', d.wb.map(w=>'<div class="it"><div class="ith"><h4>'+E(w.t)+'</h4><span>'+E(w.range)+'</span></div>'+(w.org?'<div class="itm">'+E(w.org)+'</div>':'')+'</div>').join(''))+
+      sec('IT-Kenntnisse', d.it.length?'<div class="comp">'+d.it.map(x=>'<div>'+E(x)+'</div>').join('')+'</div>':'')+
       sec('Sprachen und weitere Angaben', (d.langs.length||d.lic)?'<p>'+join(d.langs.concat([d.lic]),'  ·  ')+'</p>':'');
   },
   sidebar(d){
     const side = photoImg(d,'sb-photo')+
       sec('Kontakt', persData(d).map(r=>'<div class="sb-kv"><small>'+E(r[0])+'</small><div>'+E(r[1])+'</div></div>').join(''))+
       sec('Kenntnisse', d.skills.length?ul(d.skills):'')+
+      sec('IT-Kenntnisse', d.it.length?ul(d.it):'')+
       sec('Sprachen', d.langs.length?ul(d.langs):'')+
       sec('Führerschein', d.lic?'<p>'+E(d.lic)+'</p>':'');
     const main = '<h1>'+E(d.name)+'</h1>'+(d.title?'<div class="role">'+E(d.title)+'</div>':'')+
       sec('Profil', d.summary?'<p>'+E(d.summary)+'</p>':'')+
       sec('Berufserfahrung', d.exp.map(e=>'<div class="it"><div class="range">'+E(e.range)+'</div><b>'+E(e.role)+'</b><div class="itm">'+join([e.comp,e.city],', ')+'</div>'+ul(e.bullets)+'</div>').join(''))+
-      sec('Ausbildung und Studium', d.edu.map(e=>'<div class="it"><div class="range">'+E(e.range)+'</div><b>'+E(e.deg)+'</b><div class="itm">'+join([e.school,e.city],', ')+'</div></div>').join(''));
+      sec('Ausbildung und Studium', d.edu.map(e=>'<div class="it"><div class="range">'+E(e.range)+'</div><b>'+E(e.deg)+'</b><div class="itm">'+join([e.school,e.city],', ')+'</div></div>').join(''))+
+      sec('Weiterbildung und Zertifikate', d.wb.map(w=>'<div class="it"><div class="range">'+E(w.range)+'</div><b>'+E(w.t)+'</b><div class="itm">'+E(w.org)+'</div></div>').join(''));
     /* table with repeating head/foot spacers gives every printed page a margin */
     return '<div class="sb-bg"></div><table class="sb-wrap"><colgroup><col class="c-side"><col></colgroup><thead><tr><td colspan="2"></td></tr></thead><tbody><tr><td class="sb-side">'+side+'</td><td class="sb-main">'+main+'</td></tr></tbody><tfoot><tr><td colspan="2"></td></tr></tfoot></table>';
   },
@@ -142,7 +154,9 @@ const CV_LAYOUTS = {
       block('Profil', d.summary?'<p>'+E(d.summary)+'</p>':'')+
       block('Erfahrung', d.exp.map(e=>'<div class="it"><div class="ith"><span>'+E(e.role)+'</span><em>'+E(e.range)+'</em></div><div class="itm">'+join([e.comp,e.city],', ')+'</div>'+ul(e.bullets)+'</div>').join(''))+
       block('Bildung', d.edu.map(e=>'<div class="it"><div class="ith"><span>'+E(e.deg)+'</span><em>'+E(e.range)+'</em></div><div class="itm">'+join([e.school,e.city],', ')+'</div></div>').join(''))+
+      block('Weiterbildung', d.wb.map(w=>'<div class="it"><div class="ith"><span>'+E(w.t)+'</span><em>'+E(w.range)+'</em></div><div class="itm">'+E(w.org)+'</div></div>').join(''))+
       block('Kenntnisse', d.skills.length?'<p>'+join(d.skills,'  ·  ')+'</p>':'')+
+      block('IT', d.it.length?'<p>'+join(d.it,'  ·  ')+'</p>':'')+
       block('Sprachen', d.langs.length?'<p>'+join(d.langs,'  ·  ')+'</p>':'')+
       block('Weiteres', d.lic?'<p>'+E(d.lic)+'</p>':'');
   },
@@ -153,8 +167,10 @@ const CV_LAYOUTS = {
       row('PROFIL', d.summary?'<p>'+E(d.summary)+'</p>':'')+
       row('BERUFSERFAHRUNG', d.exp.map(e=>'<div class="it"><div class="range">'+E(e.range)+'</div><b>'+E(e.role)+'</b><div>'+join([e.comp,e.city],', ')+'</div>'+ul(e.bullets)+'</div>').join(''))+
       row('AUSBILDUNG UND STUDIUM', d.edu.map(e=>'<div class="it"><div class="range">'+E(e.range)+'</div><b>'+E(e.deg)+'</b><div>'+join([e.school,e.city],', ')+'</div></div>').join(''))+
+      row('WEITERBILDUNG UND ZERTIFIKATE', d.wb.map(w=>'<div class="it"><div class="range">'+E(w.range)+'</div><b>'+E(w.t)+'</b><div>'+E(w.org)+'</div></div>').join(''))+
       row('SPRACHKENNTNISSE', d.langs.length?ul(d.langs):'')+
       row('KENNTNISSE', d.skills.length?ul(d.skills):'')+
+      row('IT-KENNTNISSE', d.it.length?ul(d.it):'')+
       row('FÜHRERSCHEIN', d.lic?'<p>'+E(d.lic)+'</p>':'');
   }
 };
@@ -199,7 +215,7 @@ printCv = function(){
 const CV_SAMPLE = { name:'Lina Beispiel', title:'Fachkraft für Lagerlogistik', summary:'Zuverlässige Fachkraft mit Erfahrung in Wareneingang und Kommissionierung.',
   addr:'Musterstr. 1, 20095 Hamburg', phone:'+49 000 000000', email:'lina@beispiel.de', birth:'01.01.1995', nat:'', city:'Hamburg', lic:'Führerschein Klasse B',
   exp:[{role:'Lagermitarbeiterin',comp:'Beispiel GmbH',city:'Hamburg',from:'03/2021',to:'heute',b:'Kommissionierung von Waren\nBedienung von Gabelstaplern\nPrüfung des Wareneingangs'},{role:'Aushilfe',comp:'Muster AG',city:'Bremen',from:'01/2019',to:'02/2021',b:'Verpackung von Waren'}],
-  edu:[{deg:'Ausbildung Lagerlogistik',school:'Berufsschule Beispiel',city:'Hamburg',from:'2016',to:'2019'}], skills:'SAP, Staplerschein, Teamarbeit, MS Office', langs:'Deutsch – B2\nArabisch – Muttersprache' };
+  edu:[{deg:'Ausbildung Lagerlogistik',school:'Berufsschule Beispiel',city:'Hamburg',from:'2016',to:'2019'}], skills:'Staplerschein, Teamarbeit, Zuverlässigkeit', it:'SAP EWM, MS Excel, Scanner-Systeme', wb:[{t:'Staplerschein (Flurförderzeuge)',org:'Beispiel Akademie',from:'2020',to:''}], langs:'Deutsch – B2\nArabisch – Muttersprache' };
 const CV_AVATAR = 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="240"><rect width="200" height="240" fill="#cfd8e6"/><circle cx="100" cy="92" r="44" fill="#8a99b3"/><path d="M24 240c0-58 34-92 76-92s76 34 76 92z" fill="#8a99b3"/></svg>');
 function cvThumb(t){
   if(!CV_IS_NEW(t)) return cvClassicHtml(CV_SAMPLE, t);
