@@ -1713,3 +1713,25 @@ h2{line-height:1.35}
   #printArea.cvdoc-sidebar thead td{ height:12mm } #printArea.cvdoc-sidebar tfoot td{ height:12mm }
   #printArea.cvdoc-sidebar table.sb-wrap{ width:210mm !important; table-layout:fixed }
 }
+
+/* ===== p57: inside-Germany topics + 8-point line ===== */
+.intopics{display:flex; flex-direction:column; gap:var(--s3)}
+.intopic{background:var(--surface); border:1px solid var(--border); border-radius:var(--r3); box-shadow:var(--sh1); overflow:hidden}
+.intopic.on{border-color:var(--green-mid)}
+.inhead{display:flex; align-items:center; gap:var(--s3); width:100%; padding:var(--s4) var(--s5); background:none; border:0; cursor:pointer; text-align:start; font-family:var(--font-ar); color:inherit}
+.inhead b{font-size:1.05rem; font-weight:800; flex:1}
+.inic{width:42px; height:42px; border-radius:12px; display:grid; place-items:center; background:var(--green-soft); color:var(--green-mid); flex:none}
+.inchev{font-size:1.4rem; color:var(--green-mid); font-weight:700; width:24px; text-align:center}
+.inbody{padding:0 var(--s5) var(--s5); border-top:1px solid var(--border); padding-top:var(--s4); line-height:1.9}
+.inbody h4{font-size:1rem; margin-bottom:6px}
+.abrline{grid-template-columns:repeat(8,1fr)}
+.abrline .arrlbl{font-size:.74rem}
+@media(max-width:900px){
+  .abrline{grid-template-columns:1fr; gap:6px}
+  .abrline::before{inset-inline:auto; inset-inline-start:25px; top:20px; bottom:20px; width:4px; height:auto}
+  .abrline .arrnode{flex-direction:row; align-items:center; justify-content:flex-start; gap:12px; padding:4px 0}
+  .abrline .arrlbl{text-align:start; font-size:.92rem}
+}
+/* lists with inline markup (bold, German terms) must flow as text, not as flex columns */
+ul.ticks li{display:block; position:relative; padding-inline-start:16px}
+ul.ticks li::before{position:absolute; inset-inline-start:0; top:.72em; margin-top:0}
