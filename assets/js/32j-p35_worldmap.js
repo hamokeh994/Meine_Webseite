@@ -55,8 +55,10 @@ try{ WM.best = +localStorage.getItem('kn_wm_best')||0; }catch(e){}
 
 /* ---------- أسماء ---------- */
 let wmDN = {};
-try{ wmDN.ar = new Intl.DisplayNames(['ar'],{type:'region'}); wmDN.de = new Intl.DisplayNames(['de'],{type:'region'}); }catch(e){}
+try{ wmDN.ar = new Intl.DisplayNames(['ar'],{type:'region'}); wmDN.de = new Intl.DisplayNames(['de'],{type:'region'}); wmDN.en = new Intl.DisplayNames(['en'],{type:'region'}); }catch(e){}
 function wmName(c, l){
+  /* the "main" name follows the language chosen in the top bar */
+  if(l==='ar' && typeof LANG!=='undefined' && LANG!=='ar') l = LANG;
   if(l==='ar' && c==='PS') return 'فلسطين';
   try{ return (wmDN[l] && wmDN[l].of(c)) || c; }catch(e){ return c; }
 }

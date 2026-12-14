@@ -87,7 +87,7 @@ function uniOpen(i){
     '<div class="bftop" style="margin-top:6px"><span class="tag unik '+k[2]+'">'+esc(k[0])+'</span><span class="tag ghost">'+esc(UNI_ST[u.st])+'</span></div>'+
     (priv?'<div class="note warn" style="margin-top:10px">'+ic('alert',16)+'<div><b>'+esc(UNI_PRIV_WARN)+'</b></div></div>':'')+
     '<table class="dtable" style="margin-top:12px"><tbody>'+
-      row('المدينة / الولاية', esc(u.city)+' — <span class="de">'+esc(UNI_ST_DE[u.st])+'</span> ('+esc(UNI_ST[u.st])+')')+
+      row('المدينة / الولاية', '<span>'+esc(u.city)+'</span> — <span class="de">'+esc(UNI_ST_DE[u.st])+'</span> (<span>'+esc(UNI_ST[u.st])+'</span>)')+
       row('نوع المؤسسة', esc(k[0])+' — <span class="de">'+esc(k[1])+'</span>')+
       row('التخصصات المتاحة', 'القائمة الكاملة والمحدّثة في صفحة الجامعة: '+(u.prog? uniBtn(u.prog,'صفحة التخصصات',true) : NA)+'<div class="tiny muted" style="margin-top:6px">يمكنك أيضًا البحث في <a href="'+UNI_LINKS.hsk+'" target="_blank" rel="noopener noreferrer">Hochschulkompass</a> (قاعدة المؤتمر الاتحادي للجامعات).</div>')+
       row('شروط القبول', 'عادةً: شهادة ثانوية تؤهل للدراسة الجامعية (<span class="de">HZB</span>) معترف بها — تحقق منها في ANABIN؛ وإثبات اللغة (غالبًا <span class="de">DSH</span> أو <span class="de">TestDaF</span> للبرامج الألمانية)؛ وأحيانًا <span class="de">Studienkolleg</span>. '+(u.adm? uniBtn(u.adm,'صفحة شروط القبول') : '<div class="tiny muted">لا رابط مؤكد لصفحة الشروط الخاصة بهذه الجامعة.</div>'))+
