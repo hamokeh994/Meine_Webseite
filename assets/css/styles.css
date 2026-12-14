@@ -1768,3 +1768,15 @@ ul.ticks li::before{position:absolute; inset-inline-start:0; top:.72em; margin-t
 .ufund > div{border:1px solid var(--border); border-radius:var(--r2); padding:14px; background:var(--surface)}
 .ufund p{margin:4px 0 10px; font-size:.92rem; line-height:1.8}
 .usteps{margin:8px 0 0; padding-inline-start:22px; line-height:2}
+/* p60 language switch + left-to-right layout for Deutsch / English */
+.langsw{display:inline-flex; border:1px solid var(--border); border-radius:999px; padding:2px; background:var(--surface); gap:2px}
+.langsw button{border:0; background:transparent; color:var(--text-primary); font:700 .8rem/1 var(--font-ar); padding:7px 10px; border-radius:999px; cursor:pointer; min-width:34px}
+.langsw button[lang="ar"]{font-family:var(--font-ar); font-size:.9rem}
+.langsw button.on{background:var(--primary-mid, #1f5fae); color:#fff}
+.langsw button:focus-visible{outline:2px solid var(--primary-mid); outline-offset:2px}
+@media(max-width:560px){ .langsw button{padding:7px 8px; min-width:30px} .topbar .brand span span{display:none} }
+body.ltr{direction:ltr; text-align:left}
+body.ltr .tile, body.ltr .qc{text-align:left}
+body.ltr #backBtn svg{transform:scaleX(-1)}
+body.ltr .step:not(:last-child)::before{right:auto; left:16px}
+.i18nnote{margin-bottom:6px}
