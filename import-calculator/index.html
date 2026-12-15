@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2e6417">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="حاسبة الاستيراد">
+<title>حاسبة تكاليف الاستيراد إلى ألمانيا</title>
+<style>
+:root{--green:#2e6417;--green-soft:#eaf2e3;--yellow:#ffde59;--orange:#ff914d;--ink:#000;--muted:#5d6358;--bg:#f8f7ef;--card:#fff;--line:#e4e2d3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Segoe UI',Tahoma,'Geeza Pro','Noto Naskh Arabic',system-ui,sans-serif;font-weight:500;line-height:1.6}
+.num{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Courier New',monospace;font-weight:700;direction:ltr;unicode-bidi:isolate}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--green);color:#fff;padding:28px 20px 56px;text-align:center}
+header h1{margin:0;font-weight:900;font-size:clamp(22px,5vw,32px)}
+header p{margin:6px 0 0;opacity:.9;font-size:15px}
+.flag{display:inline-block;margin-inline-start:6px}
+main{max-width:620px;margin:-34px auto 40px;padding:0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:14px;box-shadow:0 2px 10px rgba(46,100,23,.06)}
+.card h2{margin:0 0 14px;font-size:17px;font-weight:900;color:var(--green)}
+.seg{display:flex;background:var(--green-soft);border-radius:12px;padding:4px;margin-bottom:14px}
+.seg button{flex:1;border:0;background:transparent;font:inherit;font-weight:700;padding:9px;border-radius:9px;cursor:pointer;color:var(--green)}
+.seg button.on{background:var(--green);color:#fff}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;font-size:15px;margin-bottom:5px}
+.field small{display:block;color:var(--muted);font-size:12.5px;font-weight:500;margin-top:3px}
+.inp{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;transition:border-color .15s}
+.inp:focus-within{border-color:var(--green)}
+.inp input{flex:1;min-width:0;border:0;outline:0;padding:11px 14px;font-size:17px;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-weight:700;direction:ltr;text-align:left;background:transparent}
+.inp span{padding:0 14px;background:var(--green-soft);align-self:stretch;display:flex;align-items:center;font-weight:700;color:var(--green);font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:460px){.row2{grid-template-columns:1fr}}
+.ex{border:0;background:var(--yellow);font:inherit;font-weight:700;padding:8px 14px;border-radius:10px;cursor:pointer;font-size:14px}
+.opt{color:var(--muted);font-weight:500;font-size:13px}
+.hero{background:var(--green);color:#fff;border:0}
+.hero h2{color:var(--yellow)}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:460px){.big{grid-template-columns:1fr}}
+.big div{background:rgba(255,255,255,.1);border-radius:14px;padding:14px}
+.big small{display:block;opacity:.85;font-size:13px}
+.big .num{font-size:clamp(20px,6vw,26px);display:block;margin-top:2px}
+.big .tot .num{color:var(--yellow)}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}
+.steps li:last-child{border:0}
+.n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--yellow);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:14px}
+.steps .t{flex:1;font-weight:700;font-size:15px}
+.steps .t small{display:block;color:var(--muted);font-weight:500;font-size:12.5px;direction:ltr;text-align:right}
+.steps .v{font-size:16px}
+.steps .hl .n{background:var(--orange)}
+.cp{width:100%;margin-top:6px;border:2px solid var(--green);background:#fff;color:var(--green);font:inherit;font-weight:900;padding:11px;border-radius:12px;cursor:pointer}
+.cp:hover{background:var(--green-soft)}
+.note{font-size:13.5px;color:var(--muted);margin:0}
+.note b{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>حاسبة تكاليف الاستيراد <span class="flag">🇩🇪</span></h1>
+  <p>احسب الجمارك وضريبة الاستيراد والتكلفة الكاملة بخطوات بسيطة</p>
+</header>
+
+<main>
+<section class="card">
+  <h2>المعلومات</h2>
+  <div class="seg" role="group" aria-label="عملة البضاعة">
+    <button type="button" id="cUSD" class="on">البضاعة بالدولار $</button>
+    <button type="button" id="cEUR">البضاعة باليورو €</button>
+  </div>
+
+  <div class="field">
+    <label for="goods" id="goodsLbl">قيمة البضاعة بالدولار</label>
+    <div class="inp"><input id="goods" inputmode="decimal" placeholder="0.00" autocomplete="off"><span id="goodsCur">$</span></div>
+  </div>
+
+  <div class="field" id="rateBox">
+    <label for="fx">سعر الصرف</label>
+    <div class="inp"><input id="fx" inputmode="decimal" value="1.17" autocomplete="off"><span>$ = 1 €</span></div>
+    <small>كم دولار يساوي يورو واحد (مثال: 1.17)</small>
+  </div>
+
+  <div class="field">
+    <label for="inland">تكاليف النقل الداخلي <span class="opt">(Inlandbeförderungskosten)</span></label>
+    <div class="inp"><input id="inland" inputmode="decimal" placeholder="0.00" autocomplete="off"><span>€</span></div>
+  </div>
+
+  <div class="field">
+    <label for="extra">تكاليف أخرى ضمن أساس الحساب <span class="opt">(اختياري)</span></label>
+    <div class="inp"><input id="extra" inputmode="decimal" placeholder="0.00" autocomplete="off"><span>€</span></div>
+    <small>مثل الشحن الدولي والتأمين، إذا كانت تدخل في القيمة الجمركية</small>
+  </div>
+
+  <div class="row2">
+    <div class="field">
+      <label for="duty">نسبة الجمارك</label>
+      <div class="inp"><input id="duty" inputmode="decimal" value="4.5" autocomplete="off"><span>%</span></div>
+    </div>
+    <div class="field">
+      <label for="vat">ضريبة الاستيراد</label>
+      <div class="inp"><input id="vat" inputmode="decimal" value="19" autocomplete="off"><span>%</span></div>
+    </div>
+  </div>
+  <button type="button" class="ex" id="exBtn">جرّب المثال (5,518.96 €)</button>
+</section>
+
+<section class="card hero" aria-live="polite">
+  <h2>النتيجة</h2>
+  <div class="big">
+    <div><small>إجمالي الرسوم</small><span class="num" id="rFees">0.00 €</span></div>
+    <div class="tot"><small>التكلفة الكاملة للبضاعة</small><span class="num" id="rTotal">0.00 €</span></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>خطوات الحساب</h2>
+  <ol class="steps">
+    <li><span class="n">1</span><span class="t">قيمة البضاعة باليورو<small id="f1"></small></span><span class="v num" id="s1">0.00 €</span></li>
+    <li><span class="n">2</span><span class="t">القيمة الجمركية<small>goods + transport + extra</small></span><span class="v num" id="s2">0.00 €</span></li>
+    <li><span class="n">3</span><span class="t">الجمارك (Zoll)<small id="f3"></small></span><span class="v num" id="s3">0.00 €</span></li>
+    <li><span class="n">4</span><span class="t">ضريبة الاستيراد (EUSt)<small id="f4"></small></span><span class="v num" id="s4">0.00 €</span></li>
+    <li class="hl"><span class="n">5</span><span class="t">إجمالي الرسوم<small>Zoll + EUSt</small></span><span class="v num" id="s5">0.00 €</span></li>
+  </ol>
+  <button type="button" class="cp" id="cpBtn">نسخ النتيجة</button>
+</section>
+
+<section class="card">
+  <p class="note"><b>ملاحظة:</b> نسبة الجمارك تختلف حسب نوع البضاعة (رمز HS Code)، فتأكد منها قبل الحساب. ضريبة الاستيراد العادية 19%، وبعض المنتجات 7%. إذا كنت مستورداً بصفة تجارية فغالباً تسترد ضريبة الاستيراد كـ Vorsteuer، والنتيجة هنا تقديرية.</p>
+</section>
+</main>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var cur='USD';
+  function parse(v){
+    v=String(v||'').replace(/\s/g,'');
+    if(v.indexOf(',')>-1&&v.indexOf('.')>-1)v=v.replace(/,/g,'');
+    else v=v.replace(',','.');
+    var n=parseFloat(v);return isFinite(n)&&n>0?n:0;
+  }
+  function eur(n){return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'}
+  function pct(n){return String(+n.toFixed(2))+'%'}
+  var out={};
+  function calc(){
+    var g=parse($('goods').value),fx=parse($('fx').value),
+        inl=parse($('inland').value),ex=parse($('extra').value),
+        d=parse($('duty').value),v=parse($('vat').value);
+    var goodsEUR=cur==='EUR'?g:(fx?g/fx:0);
+    var cv=goodsEUR+inl+ex;
+    var zoll=cv*d/100;
+    var eust=(cv+zoll)*v/100;
+    var fees=zoll+eust;
+    var total=goodsEUR+inl+ex+fees;
+    $('f1').textContent=cur==='EUR'?'':(g?g.toLocaleString('en-US')+' $ ÷ '+fx:'');
+    $('f3').textContent=cv?eur(cv)+' × '+pct(d):'';
+    $('f4').textContent=cv?'('+eur(cv+zoll)+') × '+pct(v):'';
+    $('s1').textContent=eur(goodsEUR);
+    $('s2').textContent=eur(cv);
+    $('s3').textContent=eur(zoll);
+    $('s4').textContent=eur(eust);
+    $('s5').textContent=eur(fees);
+    $('rFees').textContent=eur(fees);
+    $('rTotal').textContent=eur(total);
+    out={goodsEUR:goodsEUR,cv:cv,zoll:zoll,eust:eust,fees:fees,total:total};
+  }
+  function setCur(c){
+    cur=c;
+    $('cUSD').classList.toggle('on',c==='USD');
+    $('cEUR').classList.toggle('on',c==='EUR');
+    $('rateBox').style.display=c==='USD'?'':'none';
+    $('goodsLbl').textContent=c==='USD'?'قيمة البضاعة بالدولار':'قيمة البضاعة باليورو';
+    $('goodsCur').textContent=c==='USD'?'$':'€';
+    calc();
+  }
+  $('cUSD').onclick=function(){setCur('USD')};
+  $('cEUR').onclick=function(){setCur('EUR')};
+  ['goods','fx','inland','extra','duty','vat'].forEach(function(id){$(id).addEventListener('input',calc)});
+  $('exBtn').onclick=function(){
+    setCur('EUR');
+    $('goods').value='5518.96';$('inland').value='';$('extra').value='';
+    $('duty').value='4.5';$('vat').value='19';calc();
+  };
+  $('cpBtn').onclick=function(){
+    var t=['حساب الاستيراد إلى ألمانيا',
+      'قيمة البضاعة: '+eur(out.goodsEUR),
+      'القيمة الجمركية: '+eur(out.cv),
+      'الجمارك: '+eur(out.zoll),
+      'ضريبة الاستيراد: '+eur(out.eust),
+      'إجمالي الرسوم: '+eur(out.fees),
+      'التكلفة الكاملة: '+eur(out.total)].join('\n');
+    var b=$('cpBtn');
+    function done(m){b.textContent=m;setTimeout(function(){b.textContent='نسخ النتيجة'},1800)}
+    try{navigator.clipboard.writeText(t).then(function(){done('تم النسخ ✓')},function(){done('تعذّر النسخ')})}
+    catch(e){done('تعذّر النسخ')}
+  };
+  calc();
+})();
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
+</body>
+</html>
