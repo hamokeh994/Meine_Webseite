@@ -1780,3 +1780,26 @@ body.ltr .tile, body.ltr .qc{text-align:left}
 body.ltr #backBtn svg{transform:scaleX(-1)}
 body.ltr .step:not(:last-child)::before{right:auto; left:16px}
 .i18nnote{margin-bottom:6px}
+/* p62 university application file */
+.ufopts{display:flex; flex-wrap:wrap; gap:16px 28px; align-items:flex-end}
+.ufopts > div{display:flex; flex-direction:column; gap:6px; align-items:flex-start}
+.ufopts .field{flex:1; min-width:220px; align-items:stretch}
+.ufrow{display:grid; grid-template-columns:auto 1fr; gap:12px; padding:14px; border:1px solid var(--border); border-radius:var(--r2); margin-bottom:8px; background:var(--surface)}
+.ufrow input{width:22px; height:22px; margin:3px 0 0; accent-color:var(--green); cursor:pointer}
+.ufrow label{cursor:pointer}
+.ufrow p,.ufmay p{line-height:1.85; margin:4px 0}
+.ufrow.done{background:var(--green-soft); border-color:var(--green-mid)}
+.ufmay{display:flex; gap:14px; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid var(--border)}
+.ufmay:last-child{border-bottom:0}
+.ufmay > div{min-width:0}
+.ufmay .btn{flex:none}
+.ufst{display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 12px}
+.ufst .chip{height:auto; min-height:36px; white-space:normal; text-align:left; border-radius:var(--r2); padding:7px 12px; line-height:1.45}
+.ufpaper{background:#fff; color:#101828; border:1px solid var(--border-strong); border-radius:var(--r2); padding:28px; text-align:left; font-size:.95rem; line-height:1.7; overflow-wrap:anywhere}
+.ufpaper p{margin:0 0 12px}
+.ufck{list-style:none; padding:0; margin:14px 0 0; display:grid; gap:8px; font-size:.9rem}
+.ufck li{display:flex; gap:8px; align-items:flex-start; line-height:1.7}
+.ufck .ic{flex:none; margin-top:5px}
+.ufck .ok{color:var(--success)} .ufck .no{color:var(--warning)}
+@media(max-width:560px){ .ufpaper{padding:18px} .ufmay{align-items:flex-start} }
+.ausnav{gap:8px}

@@ -92,9 +92,9 @@ const UNI_STEPS = [
     uSub('المواعيد')+
     '<p>لكل برنامج موعد خاص. كثير من الجامعات تغلق التقديم للفصل الشتوي في 15 يوليو وللصيفي في 15 يناير، وبعضها أبكر بكثير للطلاب الدوليين. ابدأ قبل سنة تقريبًا.</p>'+
     uSub('ملف التقديم')+
-    uLi([(o.lvl==='ba'?'الشهادة الثانوية وكشف العلامات':'شهادة البكالوريوس وكشف العلامات')+' — نسخ مصدّقة مع ترجمة محلّفة.','شهادة اللغة.','سيرة ذاتية بالألمانية أو الإنجليزية.','رسالة تحفيزية ('+uDe('Motivationsschreiben')+') إذا طلبها البرنامج.','صورة جواز السفر.'])+
+    uLi([(o.lvl==='ba'?ufT('الشهادة الثانوية وكشف العلامات','Schulzeugnis mit Noten','School certificate with grades'):ufT('شهادة البكالوريوس وكشف العلامات','Bachelor-Zeugnis mit Noten','Bachelor certificate with grades'))+ufT('، مع ترجمة محلّفة. صور PDF تكفي في uni-assist، وبعض الجامعات تطلب نسخًا مصدّقة.',', mit beglaubigter Übersetzung. Bei uni-assist reichen PDF-Scans, manche Hochschulen wollen beglaubigte Kopien.',', with a certified translation. uni-assist accepts PDF scans, some universities want certified copies.'),'شهادة اللغة.','سيرة ذاتية بالألمانية أو الإنجليزية.','رسالة تحفيزية ('+uDe('Motivationsschreiben')+') إذا طلبها البرنامج.','صورة جواز السفر.'])+
     (o.syr ? uNote('warn','<b>الأوراق السورية:</b> الوثائق السورية تحتاج تصديقًا (العدلية والخارجية حسب نوع الوثيقة). تصديق السفارة الألمانية للوثائق السورية يتم حاليًا في <b>بيروت</b> عن طريق '+uDe('VFS Global')+'، ويمكن تسليمها يوم موعد التأشيرة بدون موعد إضافي. الوثائق السورية الجديدة تصدر بصلاحية 3 أشهر، فانتبه للتوقيت.') : '')+
-    '<div class="row" style="margin-top:10px; flex-wrap:wrap">'+abrBtn(UL.ua,'uni-assist',true)+'<button class="btn soft sm" onclick="go(\'cv\')">'+ic('doc',14)+' جهّز السيرة والرسالة</button>'+(o.syr?abrBtn(UL.vfsLeg,'تصديق الوثائق — VFS'):'')+'</div>'; } },
+    '<div class="row" style="margin-top:10px; flex-wrap:wrap">'+abrBtn(UL.ua,'uni-assist',true)+'<button class="btn soft sm" onclick="go(\'uniFile\')">'+ic('doc',14)+' '+ufT('جهّز ملف الجامعة','Uni-Bewerbung vorbereiten','Prepare your application')+'</button>'+(o.syr?abrBtn(UL.vfsLeg,'تصديق الوثائق — VFS'):'')+'</div>'; } },
 
  { t:'التأشيرة', body(o){
     let h = '<p>حسب ما حصلت عليه من الجامعة:</p>'+
@@ -134,7 +134,7 @@ const UNI_STEPS = [
 const UNI_WATCH = [
   'لا تدفع لوسيط يَعِد «بقبول مضمون» أو «تأشيرة مضمونة». القبول من الجامعة والتأشيرة من السفارة فقط.',
   'تأكد أن الجامعة الخاصة معترف بها من الدولة قبل أن تدفع أي رسوم.',
-  'الترجمة يجب أن تكون من مترجم محلّف، والنسخ مصدّقة — وإلا يُرفض الملف.',
+  'الترجمة يجب أن تكون من مترجم محلّف. الترجمة العادية بدون ختم المترجم المحلّف لا تُقبل.',
   'لا تفوّت المواعيد: موعد الجامعة، وموعد السفارة، وصلاحية الوثائق.',
   'اختر مزوّد الحساب المغلق بعناية واقرأ الرسوم. السفارة لا توصي بمزوّد معيّن.',
   'لا تُدخل معلومات غير صحيحة في الطلب — هذا قد يمنعك من التأشيرة لاحقًا.'
