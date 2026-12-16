@@ -1802,4 +1802,4 @@ body.ltr .step:not(:last-child)::before{right:auto; left:16px}
 .ufck .ic{flex:none; margin-top:5px}
 .ufck .ok{color:var(--success)} .ufck .no{color:var(--warning)}
 @media(max-width:560px){ .ufpaper{padding:18px} .ufmay{align-items:flex-start} }
-.ausnav{gap:8px}
+.chiprow.ausnav{display:flex; flex-wrap:wrap; gap:8px}
