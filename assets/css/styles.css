@@ -1803,3 +1803,6 @@ body.ltr .step:not(:last-child)::before{right:auto; left:16px}
 .ufck .ok{color:var(--success)} .ufck .no{color:var(--warning)}
 @media(max-width:560px){ .ufpaper{padding:18px} .ufmay{align-items:flex-start} }
 .chiprow.ausnav{display:flex; flex-wrap:wrap; gap:8px}
+/* p63 residence for students */
+.ussrc{margin-top:12px; display:flex; flex-wrap:wrap; gap:4px 14px; align-items:center}
+#us_baf .dtable td span[dir="ltr"]{display:inline-block}
