@@ -24,7 +24,7 @@ const UL = {
 };
 var UNISEL = -1;
 function uniPick(i){ UNISEL = (UNISEL===i ? -1 : i); rerender(); }
-function uniSet(k,v){ S.uniPath = Object.assign({}, S.uniPath||{}, {[k]:v}); save(); rerender(); }
+function uniPathSet(k,v){ S.uniPath = Object.assign({}, S.uniPath||{}, {[k]:v}); save(); rerender(); }
 function uniOpt(){ const o = S.uniPath||{}; return { syr: o.syr===true, lvl: o.lvl==='ma' ? 'ma' : 'ba' }; }
 
 const uLi = a => '<ul class="ticks">'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
@@ -145,7 +145,7 @@ SCREENS.abroadUni = function(){
   let h = pageHead('طريقك للدراسة في ألمانيا','8 خطوات بالترتيب للدراسة الجامعية. اضغط على أي خطوة لتظهر معلوماتها.','Weg zum Studium in Deutschland');
   h += '<div class="wrap"><div class="flowtop">'+flowBackBtn('goalBack()')+'</div></div>';
   h += '<div class="wrap stack-lg" style="padding-bottom:30px">';
-  const seg = (k,v,lbl,on) => '<button class="useg'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="uniSet(\''+k+'\','+JSON.stringify(v).replace(/"/g,'&quot;')+')">'+lbl+'</button>';
+  const seg = (k,v,lbl,on) => '<button class="useg'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="uniPathSet(\''+k+'\','+JSON.stringify(v).replace(/"/g,'&quot;')+')">'+lbl+'</button>';
   h += '<div class="uopts">'+
     '<div><span class="small muted">وين عايش؟</span><div class="usegs">'+seg('syr',true,'في سوريا',o.syr)+seg('syr',false,'في بلد آخر',!o.syr)+'</div></div>'+
     '<div><span class="small muted">شو بدك تدرس؟</span><div class="usegs">'+seg('lvl','ba','بكالوريوس',o.lvl==='ba')+seg('lvl','ma','ماستر',o.lvl==='ma')+'</div></div>'+
