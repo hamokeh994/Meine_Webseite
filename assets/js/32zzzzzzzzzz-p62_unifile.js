@@ -292,7 +292,8 @@ function ufTrack(){
       '<div class="row" style="margin-top:8px; flex-wrap:wrap"><span class="pill">'+(a.lvl==='ma'?ufT('ماستر','Master','Master'):ufT('بكالوريوس','Bachelor','Bachelor'))+'</span><span class="pill">'+ufSemN(a.sem)+'</span><span class="pill">'+ufT(v[1],v[2],v[3])+'</span>'+(a.dl?'<span class="pill">'+ufT('آخر موعد','Frist','Deadline')+': <span class="num" dir="ltr">'+esc(a.dl.split('-').reverse().join('.'))+'</span></span>':'')+'</div>'+
       (d?'<div class="note '+d[0]+'" style="margin-top:10px">'+ic(d[0]==='good'?'check':'alert',16)+'<div>'+d[1]+'</div></div>':'')+(a.note?'<p class="small muted" dir="auto" style="margin-top:8px">'+esc(a.note)+'</p>':'')+
       '<div class="row" style="margin-top:12px; flex-wrap:wrap"><select class="inp" style="max-width:220px" aria-label="'+esc(ufT('الحالة','Status','Status'))+'" onchange="ufApps()['+i+'].st=this.value;save();rerender()">'+UF_ST.map(x=>'<option value="'+x[0]+'"'+(x[0]===a.st?' selected':'')+'>'+ufT(x[1],x[2],x[3])+'</option>').join('')+'</select>'+
-      (href?abrBtn(href,ufT('صفحة البرنامج','Studiengang','Programme page')):'')+'<button class="btn ghost sm" onclick="ufForm('+i+')">'+ufT('تعديل','Bearbeiten','Edit')+'</button><button class="btn ghost sm" onclick="ufDel('+i+')">'+ufT('حذف','Löschen','Delete')+'</button></div></div>'; }).join('');
+      (href?abrBtn(href,ufT('صفحة البرنامج','Studiengang','Programme page')):'')+(ufCalOk(a)?'<button class="btn soft sm" onclick="ufCal('+i+')">'+ic('cal',14)+' '+ufT('احفظ الموعد بالتقويم','Frist in den Kalender','Save to calendar')+'</button>':'')+'<button class="btn ghost sm" onclick="ufForm('+i+')">'+ufT('تعديل','Bearbeiten','Edit')+'</button><button class="btn ghost sm" onclick="ufDel('+i+')">'+ufT('حذف','Löschen','Delete')+'</button></div></div>'; }).join('');
+  if(A.filter(ufCalOk).length>1) h += '<button class="btn ghost block" onclick="ufCalSave(-1)">'+ic('cal',16)+' '+ufT('احفظ كل المواعيد في التقويم (iPhone / Outlook)','Alle Fristen in den Kalender (iPhone / Outlook)','Save all deadlines to calendar (iPhone / Outlook)')+'</button>';
   const F = ufFees();
   h += '<div class="card tint flat"><h3>'+ufT('رسوم uni-assist','Gebühren bei uni-assist','uni-assist fees')+'</h3><p class="small" style="margin:6px 0; line-height:1.9">'+ufT('75 € لأول برنامج في الفصل، و30 € لكل برنامج إضافي في نفس الفصل.','75 € für den ersten Studiengang im Semester, 30 € für jeden weiteren im gleichen Semester.','€75 for the first course in a semester, €30 for each extra course in the same semester.')+'</p>'+
     F.map(f=>'<p><b>'+ufSemN(f[0])+':</b> '+ufT('عدد البرامج','Studiengänge','Courses')+' <span class="num">'+f[1]+'</span> = <b class="num" dir="ltr">'+f[2]+' €</b></p>').join('')+ufSrc(UFL.pay)+'</div>';
@@ -320,10 +321,49 @@ function ufSaveApp(i){
   if(!v('uni')){ toast(ufT('اكتب اسم الجامعة','Trag die Hochschule ein','Enter the university')); return; }
   let link = v('link'); if(link && !/^https?:\/\//i.test(link)) link = 'https://'+link;
   const o = { uni:v('uni'), prog:v('prog'), lvl:v('lvl'), sem:v('sem'), via:v('via'), dl:v('dl'), st:v('st'), link, note:v('note') };
+  if(i>=0 && ufApps()[i].id) o.id = ufApps()[i].id;   // keeps the calendar entry the same after editing
   if(i>=0) ufApps()[i] = o; else ufApps().push(o);
   save(); closeSheet(); rerender(); toast(ufT('تم الحفظ','Gespeichert','Saved'));
 }
 function ufDel(i){ if(!confirm(ufT('حذف هذه الجامعة من القائمة؟','Diese Hochschule aus der Liste löschen?','Delete this university from the list?'))) return; ufApps().splice(i,1); save(); rerender(); }
+
+/* ---------- deadline -> calendar (.ics file for iPhone / Outlook / Samsung, or Google Calendar link) ---------- */
+ICONS.cal = ICONS.cal || '<rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3.5v4M16 3.5v4"/>';
+function ufCalOk(a){ return !!a.dl && ufDays(a.dl)>=0 && a.st!=='no' && a.st!=='yes'; }
+function ufCalData(a){
+  const v = UF_VIA.find(x=>x[0]===a.via)||UF_VIA[1], day = a.dl.replace(/-/g,''), n = a.dl.split('-').map(Number), e = new Date(Date.UTC(n[0],n[1]-1,n[2]+1));
+  const D = [a.prog, ufSemN(a.sem), ufT('التقديم عن طريق: ','Bewerbung über: ','Apply through: ')+ufT(v[1],v[2],v[3])];
+  if(a.via==='ua') D.push(ufT('uni-assist تنصح بالإرسال قبل 8 أسابيع من الموعد.','uni-assist empfiehlt, 8 Wochen vor der Frist abzuschicken.','uni-assist recommends sending 8 weeks before the deadline.'));
+  if(a.link) D.push(a.link);
+  D.push(ufT('تأكد من الموعد في صفحة البرنامج.','Prüfe die Frist auf der Seite des Studiengangs.','Check the deadline on the programme page.'));
+  return { t: ufT('آخر موعد للتقديم: ','Bewerbungsfrist: ','Application deadline: ')+a.uni, d: D.filter(Boolean).join('\n'), s: day, e: e.toISOString().slice(0,10).replace(/-/g,'') };
+}
+/* iCalendar lines may have at most 75 bytes: longer lines are folded (Arabic letters count as 2 bytes) */
+function ufFold(l){ const enc = new TextEncoder(); let out = '', n = 0; for(const c of l){ const b = enc.encode(c).length; if(n+b>73){ out += '\r\n '; n = 1; } out += c; n += b; } return out; }
+function ufIcs(list){
+  const x = t=>String(t).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n'), stamp = new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+  const al = (tr,t)=>['BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:'+tr,'DESCRIPTION:'+x(t),'END:VALARM'];
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Karriere Navigator//Uni//DE','CALSCALE:GREGORIAN','METHOD:PUBLISH'].concat(...list.map(a=>{ const c = ufCalData(a);
+    return ['BEGIN:VEVENT','UID:kn-uni-'+a.id+'@karriere-navigator','DTSTAMP:'+stamp,'SEQUENCE:'+Math.floor(Date.now()/1000),'DTSTART;VALUE=DATE:'+c.s,'DTEND;VALUE=DATE:'+c.e,'SUMMARY:'+x(c.t),'DESCRIPTION:'+x(c.d),'TRANSP:TRANSPARENT'].concat(
+      al('-P13DT15H',ufT('باقي أسبوعان — ','Noch 2 Wochen — ','2 weeks left — ')+c.t), al('-P1DT15H',ufT('باقي يومان — ','Noch 2 Tage — ','2 days left — ')+c.t), ['END:VEVENT']); }),['END:VCALENDAR']).map(ufFold).join('\r\n')+'\r\n';
+}
+function ufGcal(a){ const c = ufCalData(a); return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(c.t)+'&dates='+c.s+'/'+c.e+'&details='+encodeURIComponent(c.d); }
+async function ufCalSave(i){
+  const A = ufApps(), L = i<0 ? A.filter(ufCalOk) : [A[i]]; if(!L.length) return;
+  L.forEach(a=>{ if(!a.id) a.id = Date.now().toString(36)+Math.random().toString(36).slice(2,7); }); save();
+  const t = ufIcs(L); closeSheet();
+  if(await saveFile((i<0?'Uni_Fristen':'Frist_'+safeName(L[0].uni,'Uni'))+'.ics', new Blob([t],{type:'text/calendar;charset=utf-8'}), t)) toast(ufT('افتح الملف ليُضاف الموعد إلى تقويمك','Öffne die Datei, dann steht die Frist im Kalender','Open the file to add the deadline to your calendar'));
+}
+function ufCal(i){
+  const a = ufApps()[i]; if(!a || !a.dl) return;
+  openSheet('<h3 style="margin-bottom:6px">'+ufT('احفظ الموعد في التقويم','Frist im Kalender speichern','Save the deadline to your calendar')+'</h3><p class="small muted" style="margin-bottom:14px"><span dir="auto">'+esc(a.uni)+'</span> · <span class="num" dir="ltr">'+esc(a.dl.split('-').reverse().join('.'))+'</span></p><div class="stack">'+
+    '<button class="btn block" onclick="ufCalSave('+i+')">'+ic('cal',16)+' '+ufT('تقويم iPhone أو Outlook أو غيره','iPhone, Outlook und andere Kalender','iPhone, Outlook and other calendars')+'</button>'+
+    '<p class="small muted">'+ufT('ينزل ملف صغير. افتحه واضغط «إضافة». فيه تذكير قبل أسبوعين وقبل يومين.','Es wird eine kleine Datei geladen. Öffne sie und tippe auf „Hinzufügen“. Erinnerung 2 Wochen und 2 Tage vorher.','A small file is downloaded. Open it and tap “Add”. Reminders 2 weeks and 2 days before.')+'</p>'+
+    '<a class="btn soft block" href="'+esc(ufGcal(a))+'" target="_blank" rel="noopener noreferrer" onclick="setTimeout(closeSheet,300)">'+ic('ext',15)+' Google '+ufT('تقويم (Android)','Kalender (Android)','Calendar (Android)')+'</a>'+
+    '<p class="small muted">'+ufT('يفتح تقويم Google والموعد جاهز. اضغط «حفظ»، واختر وقت التذكير بنفسك هناك.','Öffnet den Google Kalender mit fertigem Eintrag. Tippe auf „Speichern“ und stell die Erinnerung dort selbst ein.','Opens Google Calendar with the entry ready. Tap “Save” and set the reminder there yourself.')+'</p>'+
+    '<p class="small muted">'+ufT('إذا غيّرت الموعد هنا لاحقًا، احفظه في التقويم مرة ثانية.','Änderst du die Frist hier später, speichere sie noch einmal im Kalender.','If you change the deadline here later, save it to your calendar again.')+'</p>'+
+    '<button class="btn ghost block" onclick="closeSheet()">'+ufT('إلغاء','Abbrechen','Cancel')+'</button></div>');
+}
 
 /* ---------- page ---------- */
 SCREENS.uniFile = function(){
