@@ -1831,3 +1831,9 @@ body.ltr .step:not(:last-child)::before{right:auto; left:16px}
 .rptxt>svg{color:var(--orange); flex:none; margin-top:3px}
 .rptxt b{display:block}
 .af-links .dot-s{width:3px; height:3px; border-radius:50%; background:var(--border-strong)}
+/* footer always at the bottom of the screen, also on short pages */
+.colmain{display:flex; flex-direction:column; min-height:100vh; min-height:100dvh}
+.main{flex:1 0 auto; display:flex; flex-direction:column; padding-bottom:0 !important}
+.main>.fadein{flex:1 0 auto; display:flex; flex-direction:column}
+.main>.fadein>.scr{flex:1 0 auto}
+.main>.fadein>.appfoot{flex:none}

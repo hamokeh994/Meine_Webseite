@@ -144,7 +144,7 @@ let CURRENT = 'home', CURRENT_ARG = null, NAVSTACK = [];
 const SCREENS = {};
 function paint(){
   const app = $('#app');
-  app.innerHTML = '<div class="fadein">'+SCREENS[CURRENT](CURRENT_ARG)+
+  app.innerHTML = '<div class="fadein"><div class="scr">'+SCREENS[CURRENT](CURRENT_ARG)+'</div>'+
     (typeof appFooter==='function' ? appFooter() : '')+'</div>';
   if(SCREENS[CURRENT].after) SCREENS[CURRENT].after(CURRENT_ARG);
   const p = $('#profileLabel');
