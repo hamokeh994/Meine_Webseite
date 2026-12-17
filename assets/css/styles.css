@@ -631,11 +631,15 @@ ol.steps li{font-size:.87rem; line-height:1.95; color:var(--text-2); margin-bott
 .pfcard .bfde{font-size:.82rem; color:var(--text-3); margin-top:2px}
 .note.tip{background:color-mix(in srgb, var(--secondary) 8%, var(--surface)); border-color:color-mix(in srgb, var(--secondary) 26%, var(--border))}
 
-.appfoot{margin-top:34px; padding:22px 0 calc(var(--nav-h) + 26px); border-top:1px solid var(--border); background:var(--surface-3)}
-.appfoot .af-brand{font-family:var(--font-display); font-size:1rem; color:var(--primary); font-weight:700}
-.appfoot p{font-size:.73rem; line-height:1.85; color:var(--text-3); margin-top:7px; max-width:60em}
+.appfoot{margin-top:28px; padding:14px 0 calc(var(--nav-h) + 14px); border-top:1px solid var(--border); background:var(--surface-3)}
+.appfoot .af-top{display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px}
+.appfoot .af-brand{font-family:var(--font-display); font-size:.9rem; color:var(--primary); font-weight:700}
+.appfoot .af-c{font-size:.72rem; color:var(--text-muted)}
+.appfoot p{font-size:.7rem; line-height:1.7; color:var(--text-muted); margin-top:4px; max-width:70em}
 .appfoot .af-d.de{font-family:var(--font-lat); direction:ltr; text-align:left; unicode-bidi:isolate}
-.af-links{margin-top:12px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:.8rem}
+.af-links{margin-top:8px; display:flex; align-items:center; gap:4px 10px; flex-wrap:wrap; font-size:.75rem}
+.af-links .linkbtn{padding:4px 0}
+@media(max-width:600px){ .appfoot{padding-top:12px} .appfoot p{font-size:.68rem} .af-links{gap:2px 8px; font-size:.72rem} }
 
 /* ---------- 23. الجمل المفيدة · بطاقات الأقسام الكبيرة ---------- */
 .satz{display:flex; gap:10px; align-items:flex-start; background:var(--surface-3); border:1px solid var(--border);
@@ -728,7 +732,7 @@ ol.steps li{font-size:.87rem; line-height:1.95; color:var(--text-2); margin-bott
   .pdf li{margin-bottom:1.5mm}
   .pdf .meta{font-size:9pt; color:#444}
   .pdf table{width:100%; min-width:0; border-collapse:collapse; font-size:10pt}
-  .pdf th,.pdf td{border:.6pt solid #C9C3AC; padding:2mm 3mm; text-align:right}
+  .pdf th,.pdf td{border:.6pt solid #C9C3AC; padding:2mm 3mm; text-align:start}
   .pdf th{background:#FFE08A; color:#000; font-weight:900}
   .pdf .box{border:.8pt solid #DCE3EE; border-inline-start:2.6pt solid #0B2A5B; background:#FFFFFF;
     padding:3mm 4mm; margin:3mm 0; break-inside:avoid; border-radius:1.5mm}
@@ -1826,3 +1830,4 @@ body.ltr .step:not(:last-child)::before{right:auto; left:16px}
 .rptxt{display:flex; gap:10px; align-items:flex-start; flex:1; min-width:220px}
 .rptxt>svg{color:var(--orange); flex:none; margin-top:3px}
 .rptxt b{display:block}
+.af-links .dot-s{width:3px; height:3px; border-radius:50%; background:var(--border-strong)}

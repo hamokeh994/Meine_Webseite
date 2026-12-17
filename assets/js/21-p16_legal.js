@@ -78,7 +78,7 @@ function legalPage(sources){
 /* غلاف موحّد لكل مستند قابل للطباعة */
 function docShell(o){
   const src = o.sources||[];
-  let h = '<div class="pdf branded" dir="rtl">';
+  let h = '<div class="pdf branded" dir="'+(typeof LANG!=='undefined' && LANG!=='ar' ? 'ltr' : 'rtl')+'">';   // German/English files read left to right
   h += wmLayer();
   h += docFooter(src);
   if(o.cover!==false){
@@ -199,14 +199,15 @@ async function dlLegalDocx(){
 
 /* شريط سفلي داخل التطبيق نفسه */
 function appFooter(){
+  /* compact: name + ©, one short disclaimer in the page language, links. The full texts stay on the «legal» page. */
+  const T = (ar,de,en) => typeof ufT==='function' ? ufT(ar,de,en) : ar;
   return '<footer class="appfoot noprint">'+
     '<div class="wrap">'+
-      '<div class="af-brand">'+esc(BRAND.name)+'</div>'+
-      '<p class="af-c">'+esc(COPY_AR)+'</p>'+
-      '<p class="af-d">'+esc(DISC_SHORT_AR)+'</p>'+
-      '<p class="af-d de">'+esc(DISC_SHORT_DE)+'</p>'+
+      '<div class="af-top"><span class="af-brand">'+esc(BRAND.name)+'</span>'+
+        '<span class="af-c">© '+BRAND.year+' · '+T('جميع الحقوق محفوظة','Alle Rechte vorbehalten','All rights reserved')+'</span></div>'+
+      '<p class="af-d">'+T(esc(DISC_SHORT_AR), esc(DISC_SHORT_DE), 'General information, not legal, financial or professional advice. No guarantee: please check with the responsible official bodies.')+'</p>'+
       '<div class="af-links">'+
-        '<button class="linkbtn" onclick="go(\'legal\')">حقوق النشر وإخلاء المسؤولية</button>'+
+        '<button class="linkbtn" onclick="go(\'legal\')">'+T('حقوق النشر وإخلاء المسؤولية','Urheberrecht und Haftung','Copyright and disclaimer')+'</button>'+
         '<span class="dot-s"></span>'+
         '<button class="linkbtn" onclick="go(\'impressum\')">Impressum</button>'+
         '<span class="dot-s"></span>'+
@@ -215,7 +216,7 @@ function appFooter(){
         (typeof KN_PAY!=='undefined' && KN_PAY ?
           '<button class="linkbtn" onclick="go(\'bedingungen\')">Nutzungsbedingungen</button><span class="dot-s"></span>'+
           '<button class="linkbtn" onclick="go(\'kuendigen\')">Verträge hier kündigen</button><span class="dot-s"></span>' : '')+
-        '<button class="linkbtn" onclick="go(\'sources\')">المصادر الرسمية</button>'+
+        '<button class="linkbtn" onclick="go(\'sources\')">'+T('المصادر الرسمية','Offizielle Quellen','Official sources')+'</button>'+
       '</div>'+
     '</div>'+
   '</footer>';
