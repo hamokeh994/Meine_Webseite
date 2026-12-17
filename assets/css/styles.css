@@ -1806,3 +1806,23 @@ body.ltr .step:not(:last-child)::before{right:auto; left:16px}
 /* p63 residence for students */
 .ussrc{margin-top:12px; display:flex; flex-wrap:wrap; gap:4px 14px; align-items:center}
 #us_baf .dtable td span[dir="ltr"]{display:inline-block}
+
+/* p64 · housing: four steps + where to search */
+.whsteps{list-style:none; margin:14px 0 0; padding:0; display:flex; flex-direction:column; gap:14px}
+.whsteps li{display:flex; gap:12px; align-items:flex-start}
+.whsteps .phno{width:32px; height:32px; font-size:.95rem}
+.whsteps b{display:block; margin-bottom:2px}
+.whgrp{display:flex; flex-direction:column; gap:10px}
+.whhead{display:flex; gap:10px; align-items:center; padding-bottom:6px; border-bottom:2px solid var(--green-line)}
+.whhead h3{font-size:1.05rem}
+.whno{display:grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--green-soft); color:var(--green-dark); font-family:var(--font-lat); font-weight:800; flex:none}
+.whgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px}
+.whp{background:var(--surface); border:1px solid var(--border); border-radius:var(--r2); box-shadow:var(--sh1); padding:14px 16px; display:flex; flex-direction:column; gap:6px}
+.whp b{font-size:1rem}
+.whp p{font-size:var(--t-small); color:var(--text-secondary); line-height:1.75; flex:1}
+.whp .linkbtn{align-self:flex-start}
+/* p65 · report a mistake */
+.rpbar{display:flex; align-items:center; justify-content:space-between; gap:12px 18px; flex-wrap:wrap; margin-top:26px; padding:14px 18px; border:1px dashed var(--border-strong); border-radius:var(--r2); background:var(--surface)}
+.rptxt{display:flex; gap:10px; align-items:flex-start; flex:1; min-width:220px}
+.rptxt>svg{color:var(--orange); flex:none; margin-top:3px}
+.rptxt b{display:block}
