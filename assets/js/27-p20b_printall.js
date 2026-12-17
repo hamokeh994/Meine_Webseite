@@ -175,11 +175,18 @@ function careerPrint(id){
 }
 
 /* ---------- المنح ---------- */
-const GR_LABELS = { level:'المستوى', origin:'الجهة الداعمة', stage:'المرحلة', money:'الدعم', fit:'لمن تناسب', needs:'الشروط والوثائق' };
+const GR_LABELS = { level:'المستوى', origin:'آخر شهادة معك من', stage:'المرحلة', money:'الدعم', fit:'لمن تناسب', needs:'الشروط والوثائق' };
+/* حوّل رموز المستوى/الشهادة/المرحلة إلى كلمات مفهومة */
+function grVal(k,v){
+  const q = (typeof GQ!=='undefined') ? GQ.find(x=>x.id===k) : null;
+  const D = (typeof LANG!=='undefined' && LANG!=='ar') ? window['I18N_'+LANG.toUpperCase()] : null;
+  const nm = c => { const o = q && q.o.find(x=>x[0]===c); const t = o ? o[1] : c; return (D && D[t]) || t; };
+  return Array.isArray(v) ? v.map(nm).join(' · ') : (q ? nm(v) : v);
+}
 function grantsBody(){
   return GRANTS.map(g=>'<section><h2>'+esc(g.ar||'')+'</h2>'+(g.de?'<p class="de bfsub">'+esc(g.de)+'</p>':'')+
     '<div class="box">'+Object.keys(GR_LABELS).filter(k=>g[k])
-      .map(k=>'<div><u>'+esc(GR_LABELS[k])+':</u> '+esc(Array.isArray(g[k])? g[k].join(' · ') : g[k])+'</div>').join('')+
+      .map(k=>'<div><u>'+esc(GR_LABELS[k])+':</u> '+esc(grVal(k,g[k]))+'</div>').join('')+
     (g.link?'<div class="meta de">'+esc(g.link)+'</div>':'')+'</div></section>').join('');
 }
 function grantsPrintAll(){
@@ -192,7 +199,7 @@ async function grantsDocxAll(){
     P.push(wp({ t:g.ar||'', b:true, sz:12.5, rule:true, before:150, after:30 }));
     if(g.de) P.push(wp({ t:g.de, sz:10, color:'0B2A5B', after:40 }));
     Object.keys(GR_LABELS).filter(k=>g[k]).forEach(k=>
-      P.push(wp({ t:GR_LABELS[k]+': '+(Array.isArray(g[k])? g[k].join(' · ') : g[k]), sz:10.5, after:25 })));
+      P.push(wp({ t:GR_LABELS[k]+': '+grVal(k,g[k]), sz:10.5, after:25 })));
     if(g.link) P.push(wp({ t:g.link, sz:9.5, color:'0B2A5B', after:30 }));
   });
   await saveDocx('Stipendien_Uebersicht.docx','منح الدراسة في ألمانيا','Stipendien — Übersicht', P,

@@ -31,7 +31,16 @@ const DISC_AR = 'تنبيه: هذا التطبيق مخصص للمعلومات �
   'المعلومات المهمة لدى الجهات الرسمية المختصة. ولا يتحمل ' + BRAND.name + ' أي مسؤولية عن قرارات أو نتائج تُتَّخذ ' +
   'استنادًا إلى محتوى هذا التطبيق وحده.';
 
+const COPY_EN = '© ' + BRAND.year + ' ' + BRAND.name + '. All content of this application is protected by copyright. ' +
+  'Copying, passing on, publishing, commercial use or building a similar product based on this content is not allowed without prior written consent.';
+
+const DISC_EN = 'Note: This application is for general information and orientation only and is not legal, financial, tax, career or other ' +
+  'professional advice. Although prepared with care, we cannot guarantee that all content is complete, correct or up to date. ' +
+  'Users are responsible for checking important information with the responsible official bodies. ' + BRAND.name +
+  ' accepts no liability for decisions or consequences based only on the content of this application.';
+
 const DISC_SHORT_DE = 'Allgemeine Information, keine Rechts-, Finanz- oder Fachberatung. Angaben ohne Gewähr — bitte bei den zuständigen offiziellen Stellen prüfen.';
+const DISC_SHORT_EN = 'General information, not legal, financial or professional advice. No guarantee: please check with the responsible official bodies.';
 const DISC_SHORT_AR = 'معلومات عامة وليست استشارة قانونية أو مالية أو مهنية. المعلومات بلا ضمان — تحقّق منها لدى الجهات الرسمية المختصة.';
 
 function deDatum(d){
@@ -47,19 +56,33 @@ function wmLayer(){
   return '<div class="wm" aria-hidden="true">'+cells+'</div>';
 }
 
+function lgL(){ return (typeof LANG!=='undefined' ? LANG : 'ar'); }
 function docFooter(sources){
+  const L = lgL();
   return '<div class="docfoot" aria-hidden="false">'+
     '<div class="df-brand">'+esc(BRAND.name)+' · '+esc(BRAND.product)+'</div>'+
     '<div class="df-c">'+esc(COPY_DE)+'</div>'+
-    '<div class="df-d">'+esc(DISC_SHORT_DE)+' — '+esc(DISC_SHORT_AR)+'</div>'+
-    (sources&&sources.length? '<div class="df-s"><b>Quellen:</b> '+
+    '<div class="df-d">'+(L==='ar' ? esc(DISC_SHORT_DE)+' — '+esc(DISC_SHORT_AR) : esc(L==='en'?DISC_SHORT_EN:DISC_SHORT_DE))+'</div>'+
+    (sources&&sources.length? '<div class="df-s"><b>'+(L==='en'?'Sources:':'Quellen:')+'</b> '+
       sources.slice(0,3).map(s=>esc(String(s).split(':')[0].split('—')[0].trim())).join(' · ')+
-      (sources.length>3? ' · +'+(sources.length-3)+' — vollständige Liste am Dateiende' : '')+'</div>' : '')+
+      (sources.length>3? ' · +'+(sources.length-3)+(L==='en'?' — full list at the end of the file':' — vollständige Liste am Dateiende') : '')+'</div>' : '')+
   '</div>';
 }
 
 /* آخر صفحة قانونية كاملة داخل كل ملف */
 function legalPage(sources){
+  const L = lgL();
+  if(L!=='ar'){
+    const E = L==='en';
+    const dt = '<p class="meta">'+(E?'Created on: ':'Erstellt am: ')+esc(deDatum())+'</p>';
+    return '<section class="pagebreak legalpage">'+
+      '<h2>'+(E?'Legal notices':'Rechtliche Hinweise')+'</h2>'+
+      '<div class="box"><h3>'+(E?'Copyright':'Urheberrecht')+'</h3><p>'+esc(E?COPY_EN:COPY_DE)+'</p></div>'+
+      '<div class="box"><h3>'+(E?'Disclaimer':'Haftungsausschluss')+'</h3><p>'+esc(E?DISC_EN:DISC_DE)+'</p></div>'+
+      (sources&&sources.length?
+        '<div class="box"><h3>'+(E?'Sources':'Quellen')+'</h3><ul>'+sources.map(s=>'<li class="de">'+esc(s)+'</li>').join('')+'</ul>'+dt+'</div>' : dt)+
+    '</section>';
+  }
   return '<section class="pagebreak legalpage">'+
     '<h2>Rechtliche Hinweise · إشعارات قانونية</h2>'+
     '<div class="box"><h3>Urheberrecht · حقوق النشر</h3>'+
@@ -90,8 +113,8 @@ function docShell(o){
         (o.rows||[]).map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>').join('')+
         '<tr><td>تاريخ الإنشاء</td><td>'+esc(deDatum())+'</td></tr>'+
       '</table>'+
-      '<p class="meta" style="margin-top:10mm">'+esc(DISC_SHORT_AR)+'</p>'+
-      '<p class="meta de">'+esc(DISC_SHORT_DE)+'</p>'+
+      (lgL()==='ar' ? '<p class="meta" style="margin-top:10mm">'+esc(DISC_SHORT_AR)+'</p>'+
+      '<p class="meta de">'+esc(DISC_SHORT_DE)+'</p>' : '<p class="meta" style="margin-top:10mm">'+esc(lgL()==='en'?DISC_SHORT_EN:DISC_SHORT_DE)+'</p>')+
     '</section>';
   } else {
     h += '<section class="docheadline"><div class="meta">'+esc(BRAND.name)+' · '+esc(BRAND.product)+' · '+esc(deDatum())+'</div>'+
@@ -109,19 +132,26 @@ function printDoc(o){ printBlock(docShell(o)); }
 
 /* فقرات حقوق النشر داخل ملفات Word */
 function legalParas(sources){
-  const P = [];
+  const P = [], L = (typeof LANG!=='undefined' ? LANG : 'ar');
   P.push(wp({ t:'', sz:9, after:200 }));
-  P.push(wp({ t:'Rechtliche Hinweise · إشعارات قانونية', b:true, sz:11, rule:true, before:180, after:80 }));
-  P.push(wp({ t:BRAND.name+' · '+BRAND.product, b:true, sz:9.5, color:'0B2A5B', after:60 }));
-  P.push(wp({ t:COPY_DE, sz:8.5, color:'444444', after:50 }));
-  P.push(wp({ t:COPY_AR, sz:8.5, color:'444444', after:80 }));
-  P.push(wp({ t:DISC_DE, sz:8.5, color:'444444', after:50 }));
-  P.push(wp({ t:DISC_AR, sz:8.5, color:'444444', after:80 }));
+  if(L==='ar'){
+    P.push(wp({ t:'Rechtliche Hinweise · إشعارات قانونية', b:true, sz:11, rule:true, before:180, after:80 }));
+    P.push(wp({ t:BRAND.name+' · '+BRAND.product, b:true, sz:9.5, color:'0B2A5B', after:60 }));
+    P.push(wp({ t:COPY_DE, sz:8.5, color:'444444', after:50 }));
+    P.push(wp({ t:COPY_AR, sz:8.5, color:'444444', after:80 }));
+    P.push(wp({ t:DISC_DE, sz:8.5, color:'444444', after:50 }));
+    P.push(wp({ t:DISC_AR, sz:8.5, color:'444444', after:80 }));
+  } else {
+    P.push(wp({ t:L==='en'?'Legal notices':'Rechtliche Hinweise', b:true, sz:11, rule:true, before:180, after:80 }));
+    P.push(wp({ t:BRAND.name+' · '+BRAND.product, b:true, sz:9.5, color:'0B2A5B', after:60 }));
+    P.push(wp({ t:L==='en'?COPY_EN:COPY_DE, sz:8.5, color:'444444', after:50 }));
+    P.push(wp({ t:L==='en'?DISC_EN:DISC_DE, sz:8.5, color:'444444', after:80 }));
+  }
   if(sources && sources.length){
-    P.push(wp({ t:'Quellen · المصادر:', b:true, sz:9, after:40 }));
+    P.push(wp({ t:L==='ar'?'Quellen · المصادر:':(L==='en'?'Sources:':'Quellen:'), b:true, sz:9, after:40 }));
     sources.forEach(s=> P.push(wp({ t:'•  '+s, sz:8.5, color:'444444', ind:true, after:20 })));
   }
-  P.push(wp({ t:'Erstellt am · تاريخ الإنشاء: '+deDatum(), sz:8.5, color:'444444', before:60 }));
+  P.push(wp({ t:(L==='ar'?'Erstellt am · تاريخ الإنشاء: ':(L==='en'?'Created on: ':'Erstellt am: '))+deDatum(), sz:8.5, color:'444444', before:60 }));
   return P;
 }
 
@@ -138,7 +168,8 @@ function docHeadParas(title, sub){
 /* حفظ ملف Word مع الهوية وحقوق النشر تلقائيًا */
 async function saveDocx(filename, title, sub, bodyParas, sources, fallbackText){
   const paras = docHeadParas(title, sub).concat(bodyParas, legalParas(sources));
-  const txt = (fallbackText!=null? fallbackText : title) + '\n\n' + COPY_DE + '\n' + COPY_AR + '\n\n' + DISC_DE + '\n' + DISC_AR;
+  const L = (typeof LANG!=='undefined' ? LANG : 'ar');
+  const txt = (fallbackText!=null? fallbackText : title) + '\n\n' + (L==='ar' ? COPY_DE + '\n' + COPY_AR + '\n\n' + DISC_DE + '\n' + DISC_AR : (L==='en' ? COPY_EN + '\n\n' + DISC_EN : COPY_DE + '\n\n' + DISC_DE));
   await saveFile(filename, docxBlob(paras), txt);
 }
 
