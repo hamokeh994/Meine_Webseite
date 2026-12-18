@@ -120,6 +120,49 @@ h1{margin:2px 0 4px;font-weight:900;font-size:clamp(1.5rem,5vw,2.05rem);line-hei
 .cp{margin-top:14px}
 .about{font-size:.88rem;color:var(--text-secondary);line-height:1.9;margin:0}
 .about b{color:var(--ink)}
+
+/* شرح الحساب + الطباعة */
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.head h2{margin:0}
+.btn.sm{width:auto;min-height:38px;padding:7px 13px;font-size:.85rem;flex:none}
+.how{display:none;background:var(--surface-3);border:1px solid var(--green-line);border-radius:var(--r2);padding:14px 16px;margin:10px 0 4px}
+.how.open{display:block}
+.how h3{margin:0 0 8px;font-size:1rem;font-weight:900;color:var(--green)}
+.how ol{margin:0;padding-inline-start:22px;font-size:.92rem;line-height:1.9}
+.how li{margin-bottom:10px}
+.how .eq{direction:ltr;text-align:left;unicode-bidi:isolate;display:block;margin-top:2px;padding:6px 10px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r1);font-size:.85rem;line-height:1.7}
+.how .hint{font-size:.85rem;color:var(--text-muted);margin:0}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.actions .cp{margin-top:0}
+.btn.pr{background:var(--green);color:#fff}
+.btn.pr:hover{background:var(--green-dark)}
+#sheet{display:none}
+@media print{
+  @page{size:A4;margin:14mm}
+  html,body{background:#fff!important}
+  body>*:not(#sheet){display:none!important}
+  #sheet{display:block!important;color:#101828;font-size:11pt;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sh-head{display:flex;justify-content:space-between;align-items:center;background:#0B2A5B;color:#fff;padding:12px 16px;border-radius:10px;border-bottom:4px solid #F2A900}
+  .sh-head b{font-size:16pt;font-weight:900}
+  .sh-head small{display:block;font-size:9pt;opacity:.85}
+  .sh-date{font-size:10pt;text-align:left}
+  .sh-sec{margin-top:14px;break-inside:avoid}
+  .sh-sec h4{margin:0 0 6px;font-size:12pt;font-weight:900;color:#0B2A5B;border-bottom:2px solid #FFE08A;padding-bottom:3px}
+  .sh-table{width:100%;border-collapse:collapse;font-size:10.5pt}
+  .sh-table td{padding:6px 8px;border-bottom:1px solid #DCE3EE;vertical-align:top}
+  .sh-table td:last-child{text-align:left;white-space:nowrap;font-family:var(--font-lat);font-weight:700;direction:ltr}
+  .sh-table small{display:block;color:#647089;font-size:8.5pt;direction:ltr;text-align:right;font-family:var(--font-lat)}
+  .sh-table .ar{font-family:var(--font-ar);direction:rtl;unicode-bidi:isolate;white-space:normal}
+  .sh-table tr.t td{background:#FFF4D1;font-weight:900}
+  .sh-big{display:flex;gap:10px;margin-top:14px}
+  .sh-big div{flex:1;border:1.5px solid #0B2A5B;border-radius:10px;padding:10px 14px}
+  .sh-big div.tot{background:#0B2A5B;color:#fff}
+  .sh-big small{display:block;font-size:9.5pt;opacity:.85}
+  .sh-big .num{font-size:18pt;font-weight:900;display:block}
+  .sh-big .tot .num{color:#FFE08A}
+  .sh-note{margin-top:14px;font-size:9pt;color:#3E4C66;border:1px solid #F0D98E;background:#FFF4D1;border-radius:8px;padding:8px 12px;break-inside:avoid}
+  .sh-foot{margin-top:12px;font-size:8.5pt;color:#647089;border-top:1px solid #DCE3EE;padding-top:8px}
+}
 </style>
 </head>
 <body>
@@ -203,7 +246,11 @@ h1{margin:2px 0 4px;font-weight:900;font-size:clamp(1.5rem,5vw,2.05rem);line-hei
 </section>
 
 <section class="card">
-  <h2>خطوات الحساب</h2>
+  <div class="head">
+    <h2>خطوات الحساب</h2>
+    <button type="button" class="btn ghost sm" id="howBtn" aria-expanded="false" aria-controls="how">كيف حُسبت؟</button>
+  </div>
+  <div class="how" id="how" role="region" aria-label="شرح الحساب"></div>
   <ol class="steps">
     <li><span class="n">1</span><span class="t">قيمة البضاعة باليورو<small id="f1"></small></span><span class="v num" id="s1">0.00 €</span></li>
     <li><span class="n">2</span><span class="t">القيمة الجمركية<small>goods + transport + extra</small></span><span class="v num" id="s2">0.00 €</span></li>
@@ -213,13 +260,18 @@ h1{margin:2px 0 4px;font-weight:900;font-size:clamp(1.5rem,5vw,2.05rem);line-hei
   </ol>
   <p class="src">مصدر النسب: قاعدة <a href="https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=de" target="_blank" rel="noopener">TARIC</a> الرسمية للمفوضية الأوروبية (Third country duty)، وقد جُمعت قائمة البضائع منها بتاريخ <bdi dir="ltr">17-12-2026</bdi>. النسب تتغير، فتحقق منها في TARIC قبل الشراء. التصنيف النهائي للبضاعة تحدده الجمارك.</p>
   <div class="note warn lv" id="lvNote" role="note"><b>طرد صغير (150 € أو أقل):</b> يُضاف رسم ثابت 3 € لكل صنف في الطرد (حتى <bdi dir="ltr">07-2028</bdi>)، وقد يُضاف رسم معالجة. وقد لا تنطبق نسبة الجمارك أعلاه. تأكد من شركة الشحن قبل الدفع.</div>
-  <button type="button" class="btn ghost cp" id="cpBtn">نسخ النتيجة</button>
+  <div class="actions">
+    <button type="button" class="btn ghost cp" id="cpBtn">نسخ النتيجة</button>
+    <button type="button" class="btn pr cp" id="prBtn">طباعة النتيجة</button>
+  </div>
 </section>
 
 <section class="card">
   <p class="about"><b>ملاحظة:</b> نسبة الجمارك تختلف حسب نوع البضاعة (رمز HS Code)، فتأكد منها قبل الحساب. ضريبة الاستيراد العادية 19%، وبعض المنتجات 7%. إذا كنت مستورداً بصفة تجارية فغالباً تسترد ضريبة الاستيراد كـ Vorsteuer، والنتيجة هنا تقديرية.</p>
 </section>
 </main>
+
+<div id="sheet" aria-hidden="true"></div>
 
 <script>
 (function(){
@@ -255,7 +307,8 @@ h1{margin:2px 0 4px;font-weight:900;font-size:clamp(1.5rem,5vw,2.05rem);line-hei
     $('rFees').textContent=eur(fees);
     $('rTotal').textContent=eur(total);
     $('lvNote').style.display=(goodsEUR>0&&goodsEUR<=150)?'block':'none';
-    out={goodsEUR:goodsEUR,cv:cv,zoll:zoll,eust:eust,fees:fees,total:total};
+    out={goodsEUR:goodsEUR,cv:cv,zoll:zoll,eust:eust,fees:fees,total:total,cur:cur,g:g,fx:fx,inl:inl,ex:ex,d:d,v:v};
+    renderHow();
   }
   function setCur(c){
     cur=c;
@@ -302,6 +355,64 @@ h1{margin:2px 0 4px;font-weight:900;font-size:clamp(1.5rem,5vw,2.05rem);line-hei
   $('duty').addEventListener('input',function(){
     if(sel.value!==''&&parse($('duty').value)!==GOODS[+sel.value].r){sel.value='';$('pickMsg').innerHTML=''}
   });
+
+  /* ===== شرح الحساب ===== */
+  function n2(x){return '<span class="num">'+eur(x)+'</span>'}
+  function renderHow(){
+    var h=$('how');if(!h||!h.classList.contains('open'))return;
+    var o=out;
+    if(!o.goodsEUR){h.innerHTML='<p class="hint">اكتب قيمة البضاعة أعلاه لتظهر لك الخطوات بأرقامك أنت.</p>';return}
+    var L=[];
+    if(o.cur==='USD')L.push('<b>نحوّل الدولار إلى يورو.</b> نقسم قيمة البضاعة على سعر الصرف.<span class="eq"><span class="num">'+o.g.toLocaleString('en-US')+' $ ÷ '+o.fx+'</span> = '+n2(o.goodsEUR)+'</span>');
+    else L.push('<b>قيمة البضاعة</b> مكتوبة باليورو أصلاً، فنأخذها كما هي: '+n2(o.goodsEUR)+'.');
+    L.push('<b>نحسب القيمة الجمركية.</b> هي الأساس الذي تُحسب عليه الرسوم: سعر البضاعة + النقل الداخلي + أي تكاليف أخرى تدخل فيها.<span class="eq">'+n2(o.goodsEUR)+' + '+n2(o.inl)+' + '+n2(o.ex)+' = '+n2(o.cv)+'</span>');
+    L.push('<b>نحسب الجمارك (Zoll).</b> نضرب القيمة الجمركية في نسبة الجمارك، وهي <span class="num">'+pct(o.d)+'</span>.<span class="eq">'+n2(o.cv)+' × <span class="num">'+pct(o.d)+'</span> = '+n2(o.zoll)+'</span>');
+    L.push('<b>نحسب ضريبة الاستيراد (EUSt).</b> تُحسب على القيمة الجمركية <u>مع</u> الجمارك معاً، أي نجمعهما أولاً ثم نضرب في <span class="num">'+pct(o.v)+'</span>.<span class="eq">('+n2(o.cv)+' + '+n2(o.zoll)+') × <span class="num">'+pct(o.v)+'</span> = '+n2(o.eust)+'</span>');
+    L.push('<b>إجمالي الرسوم</b> = الجمارك + ضريبة الاستيراد.<span class="eq">'+n2(o.zoll)+' + '+n2(o.eust)+' = '+n2(o.fees)+'</span>');
+    L.push('<b>التكلفة الكاملة</b> = ما دفعته للبضاعة والنقل والتكاليف الأخرى + الرسوم.<span class="eq">'+n2(o.cv)+' + '+n2(o.fees)+' = '+n2(o.total)+'</span>');
+    h.innerHTML='<h3>الحساب خطوة بخطوة</h3><ol><li>'+L.join('</li><li>')+'</li></ol>';
+  }
+  $('howBtn').onclick=function(){
+    var h=$('how'),open=!h.classList.contains('open');
+    h.classList.toggle('open',open);
+    $('howBtn').setAttribute('aria-expanded',open);
+    $('howBtn').textContent=open?'إخفاء الشرح':'كيف حُسبت؟';
+    renderHow();
+  };
+
+  /* ===== طباعة النتيجة ===== */
+  function buildSheet(){
+    var o=out,d=new Date();
+    var ds=('0'+d.getDate()).slice(-2)+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+d.getFullYear();
+    var g=sel.value!==''?GOODS[+sel.value]:null;
+    function row(t,sm,v){return '<tr><td>'+t+(sm?'<small>'+sm+'</small>':'')+'</td><td>'+v+'</td></tr>'}
+    var inRows=[];
+    inRows.push(row('قيمة البضاعة','',o.cur==='USD'?o.g.toLocaleString('en-US')+' $':eur(o.g)));
+    if(o.cur==='USD')inRows.push(row('سعر الصرف','',o.fx+' $ = 1 €'));
+    inRows.push(row('تكاليف النقل الداخلي','',eur(o.inl)));
+    inRows.push(row('تكاليف أخرى ضمن أساس الحساب','',eur(o.ex)));
+    if(g)inRows.push(row('نوع البضاعة','HS '+fmtHS(g.hs)+' · '+g.de,'<span class="ar">'+g.n+'</span>'));
+    inRows.push(row('نسبة الجمارك','',pct(o.d)));
+    inRows.push(row('ضريبة الاستيراد','',pct(o.v)));
+    var st=[
+      row('قيمة البضاعة باليورو',o.cur==='USD'?o.g.toLocaleString('en-US')+' $ ÷ '+o.fx:'',eur(o.goodsEUR)),
+      row('القيمة الجمركية','goods + transport + extra',eur(o.cv)),
+      row('الجمارك (Zoll)',eur(o.cv)+' × '+pct(o.d),eur(o.zoll)),
+      row('ضريبة الاستيراد (EUSt)','('+eur(o.cv+o.zoll)+') × '+pct(o.v),eur(o.eust)),
+      '<tr class="t"><td>إجمالي الرسوم<small>Zoll + EUSt</small></td><td>'+eur(o.fees)+'</td></tr>'];
+    var lv=(o.goodsEUR>0&&o.goodsEUR<=150)?'<div class="sh-note"><b>طرد صغير (150 € أو أقل):</b> يُضاف رسم ثابت 3 € لكل صنف في الطرد (حتى 07-2028)، وقد يُضاف رسم معالجة. وقد لا تنطبق نسبة الجمارك أعلاه.</div>':'';
+    $('sheet').innerHTML=
+      '<div class="sh-head"><div><b>حاسبة تكاليف الاستيراد إلى ألمانيا</b><small>Zoll &amp; EUSt · Einfuhr nach Deutschland</small></div><div class="sh-date num">'+ds+'</div></div>'+
+      '<div class="sh-big"><div><small>إجمالي الرسوم</small><span class="num">'+eur(o.fees)+'</span></div><div class="tot"><small>التكلفة الكاملة للبضاعة</small><span class="num">'+eur(o.total)+'</span></div></div>'+
+      '<div class="sh-sec"><h4>المعطيات</h4><table class="sh-table">'+inRows.join('')+'</table></div>'+
+      '<div class="sh-sec"><h4>خطوات الحساب</h4><table class="sh-table">'+st.join('')+'</table></div>'+lv+
+      '<div class="sh-note">النتيجة تقديرية. نسب الجمارك مأخوذة من قاعدة TARIC الرسمية للمفوضية الأوروبية (Third country duty) وتتغير، فتحقق منها قبل الشراء. التصنيف النهائي للبضاعة تحدده الجمارك. إذا كنت مستورداً بصفة تجارية فغالباً تسترد ضريبة الاستيراد كـ Vorsteuer.</div>'+
+      '<div class="sh-foot">ec.europa.eu/taxation_customs/dds2/taric</div>';
+  }
+  $('prBtn').onclick=function(){
+    if(!out.goodsEUR){var b=$('prBtn');b.textContent='اكتب قيمة البضاعة أولاً';setTimeout(function(){b.textContent='طباعة النتيجة'},1800);return}
+    buildSheet();window.print();
+  };
   calc();
 })();
 </script>
