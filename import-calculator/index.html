@@ -66,6 +66,8 @@ main{max-width:620px;margin:-34px auto 40px;padding:0 14px}
 .guide ol{margin:10px 0 4px;padding-inline-start:20px;font-size:14px}
 .guide li{margin-bottom:6px}
 .guide p{font-size:13px;color:var(--muted);margin:6px 0 0}
+.lv{display:none;background:#fff4e5;border:1px solid var(--orange);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:13.5px;color:#5a3a00}
+.lv b{color:var(--ink)}
 .src{font-size:12.5px;color:var(--muted);margin:10px 0 0}
 .src a{color:var(--green);font-weight:700}
 .note{font-size:13.5px;color:var(--muted);margin:0}
@@ -156,6 +158,7 @@ main{max-width:620px;margin:-34px auto 40px;padding:0 14px}
     <li class="hl"><span class="n">5</span><span class="t">إجمالي الرسوم<small>Zoll + EUSt</small></span><span class="v num" id="s5">0.00 €</span></li>
   </ol>
   <p class="src">مصدر النسب: قاعدة <a href="https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=de" target="_blank" rel="noopener">TARIC</a> الرسمية للمفوضية الأوروبية (Third country duty)، وقد جُمعت قائمة البضائع منها بتاريخ 17-12-2026. النسب تتغير، فتحقق منها في TARIC قبل الشراء. التصنيف النهائي للبضاعة تحدده الجمارك.</p>
+  <div class="lv" id="lvNote" role="note"><b>طرد صغير (150 € أو أقل):</b> يُضاف رسم ثابت 3 € لكل صنف في الطرد (حتى 07-2028)، وقد يُضاف رسم معالجة. وقد لا تنطبق نسبة الجمارك أعلاه. تأكد من شركة الشحن قبل الدفع.</div>
   <button type="button" class="cp" id="cpBtn">نسخ النتيجة</button>
 </section>
 
@@ -197,6 +200,7 @@ main{max-width:620px;margin:-34px auto 40px;padding:0 14px}
     $('s5').textContent=eur(fees);
     $('rFees').textContent=eur(fees);
     $('rTotal').textContent=eur(total);
+    $('lvNote').style.display=(goodsEUR>0&&goodsEUR<=150)?'block':'none';
     out={goodsEUR:goodsEUR,cv:cv,zoll:zoll,eust:eust,fees:fees,total:total};
   }
   function setCur(c){
