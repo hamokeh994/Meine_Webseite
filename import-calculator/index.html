@@ -12,76 +12,131 @@
 <meta name="apple-mobile-web-app-title" content="حاسبة الاستيراد">
 <title>حاسبة تكاليف الاستيراد إلى ألمانيا</title>
 <style>
-:root{--green:#2e6417;--green-soft:#eaf2e3;--yellow:#ffde59;--orange:#ff914d;--ink:#000;--muted:#5d6358;--bg:#f8f7ef;--card:#fff;--line:#e4e2d3}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:200 1000;font-display:swap;src:url(fonts/cairo-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:200 1000;font-display:swap;src:url(fonts/cairo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(fonts/jetbrainsmono-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* ===== نفس نظام تصميم موقع الدليل (Karriere Navigator): أزرق مؤسسي + عنبري ===== */
+:root{
+  --green:#0B2A5B;--green-dark:#071C40;--green-mid:#1F5FBF;--green-soft:#E3ECFA;--green-line:#C5D5EE;
+  --yellow:#FFE08A;--yellow-dark:#E8B93C;--yellow-soft:#FFF4D1;
+  --orange:#F2A900;--orange-dark:#D99700;
+  --ink:#101828;--paper:#fff;--line:#DCE3EE;--border-strong:#C3CDDD;--bg:#F4F6FA;--surface-3:#F7F9FC;
+  --text-secondary:#3E4C66;--text-muted:#647089;
+  --warning:#8A5A00;--warning-soft:#FFF4D1;--warning-border:#F0D98E;
+  --r1:9px;--r2:14px;--r3:22px;
+  --sh1:0 1px 2px rgba(11,42,91,.06),0 1px 3px rgba(0,0,0,.04);
+  --sh2:0 4px 14px rgba(11,42,91,.10),0 1px 3px rgba(0,0,0,.05);
+  --focus:0 0 0 3px rgba(31,95,191,.35);
+  --font-ar:'Cairo','Segoe UI',system-ui,sans-serif;
+  --font-lat:'JetBrains Mono','Cairo',ui-monospace,monospace;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Segoe UI',Tahoma,'Geeza Pro','Noto Naskh Arabic',system-ui,sans-serif;font-weight:500;line-height:1.6}
-.num{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Courier New',monospace;font-weight:700;direction:ltr;unicode-bidi:isolate}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-ar);font-size:1rem;line-height:1.85;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2.5px solid var(--green-mid);outline-offset:2px;border-radius:4px}
+.num{font-family:var(--font-lat);font-weight:700;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.de{font-family:var(--font-lat);font-weight:700;direction:ltr;unicode-bidi:isolate;display:inline-block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-header{background:var(--green);color:#fff;padding:28px 20px 56px;text-align:center}
-header h1{margin:0;font-weight:900;font-size:clamp(22px,5vw,32px)}
-header p{margin:6px 0 0;opacity:.9;font-size:15px}
-.flag{display:inline-block;margin-inline-start:6px}
-main{max-width:620px;margin:-34px auto 40px;padding:0 14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:14px;box-shadow:0 2px 10px rgba(46,100,23,.06)}
-.card h2{margin:0 0 14px;font-size:17px;font-weight:900;color:var(--green)}
-.seg{display:flex;background:var(--green-soft);border-radius:12px;padding:4px;margin-bottom:14px}
-.seg button{flex:1;border:0;background:transparent;font:inherit;font-weight:700;padding:9px;border-radius:9px;cursor:pointer;color:var(--green)}
-.seg button.on{background:var(--green);color:#fff}
-.field{margin-bottom:14px}
-.field label{display:block;font-weight:700;font-size:15px;margin-bottom:5px}
-.field small{display:block;color:var(--muted);font-size:12.5px;font-weight:500;margin-top:3px}
-.inp{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;transition:border-color .15s}
-.inp:focus-within{border-color:var(--green)}
-.inp input{flex:1;min-width:0;border:0;outline:0;padding:11px 14px;font-size:17px;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-weight:700;direction:ltr;text-align:left;background:transparent}
-.inp span{padding:0 14px;background:var(--green-soft);align-self:stretch;display:flex;align-items:center;font-weight:700;color:var(--green);font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:460px){.row2{grid-template-columns:1fr}}
-.ex{border:0;background:var(--yellow);font:inherit;font-weight:700;padding:8px 14px;border-radius:10px;cursor:pointer;font-size:14px}
-.opt{color:var(--muted);font-weight:500;font-size:13px}
-.hero{background:var(--green);color:#fff;border:0}
+
+/* الشريط العلوي */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px 16px}
+.brand{display:flex;align-items:center;gap:8px}
+.brand .mark{width:34px;height:34px;border-radius:10px;background:var(--green);border:2px solid var(--yellow);display:grid;place-items:center;flex:none}
+.brand b{display:block;font-weight:900;font-size:.95rem;line-height:1.3;color:var(--ink)}
+.brand small{display:block;font-family:var(--font-lat);font-weight:700;font-size:.64rem;color:var(--green);line-height:1.25;letter-spacing:.02em}
+
+/* المحتوى */
+main{max-width:620px;margin:0 auto;padding:22px 16px 48px}
+.intro{margin-bottom:18px}
+.eyebrow{font-family:var(--font-lat);font-size:.7rem;letter-spacing:.12em;color:var(--green);font-weight:700;text-transform:uppercase}
+h1{margin:2px 0 4px;font-weight:900;font-size:clamp(1.5rem,5vw,2.05rem);line-height:1.4;color:var(--ink)}
+.lede{margin:0;color:var(--text-secondary);font-size:1.02rem;line-height:1.9}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r2);padding:22px 16px;margin-bottom:16px;box-shadow:var(--sh1)}
+.card h2{margin:0 0 16px;font-size:clamp(1.18rem,3.5vw,1.45rem);font-weight:900;color:var(--green);line-height:1.4}
+
+/* النماذج */
+.seg{display:flex;background:var(--green-soft);border:1px solid var(--green-line);border-radius:var(--r2);padding:4px;margin-bottom:18px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;font-weight:700;font-size:.9rem;line-height:1.4;padding:11px 6px;border-radius:var(--r1);cursor:pointer;color:var(--green);transition:background .15s,color .15s}
+.seg button.on{background:var(--green);color:#fff;box-shadow:var(--sh1)}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.field label{font-size:.87rem;font-weight:600;color:var(--text-secondary);line-height:1.6}
+.field small,.help{font-size:.79rem;color:var(--text-muted);line-height:1.7}
+.opt{color:var(--text-muted);font-weight:500;font-size:.8rem}
+.inp{display:flex;align-items:stretch;background:var(--paper);border:1px solid var(--border-strong);border-radius:var(--r1);overflow:hidden;min-height:48px;transition:border-color .15s,box-shadow .15s}
+.inp:focus-within{border-color:var(--green-mid);box-shadow:var(--focus)}
+.inp input{flex:1;min-width:0;border:0;outline:0;padding:12px 14px;font-family:var(--font-lat);font-size:1.05rem;font-weight:700;direction:ltr;text-align:left;background:transparent}
+.inp input::placeholder{color:var(--text-muted);font-weight:500}
+.inp span{padding:0 14px;background:var(--green-soft);display:flex;align-items:center;justify-content:center;min-width:48px;font-family:var(--font-lat);font-weight:700;font-size:.9rem;color:var(--green);border-inline-start:1px solid var(--green-line)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:460px){.row2{grid-template-columns:1fr;gap:0}}
+.pick select{width:100%;min-height:48px;background:var(--paper);border:1px solid var(--border-strong);border-radius:var(--r1);padding:12px 14px;font-size:.95rem;font-weight:600;appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%230B2A5B' stroke-width='2.4' stroke-linecap='round'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:left 14px center;padding-left:38px}
+.pick select:focus{border-color:var(--green-mid);box-shadow:var(--focus);outline:none}
+.pickmsg{font-size:.82rem;margin-top:2px;color:var(--green);font-weight:600;min-height:20px;line-height:1.7}
+
+/* الأزرار — كما في الدليل */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border-radius:var(--r1);border:1px solid transparent;padding:12px 18px;min-height:46px;font-weight:700;font-size:.95rem;line-height:1.4;cursor:pointer;text-decoration:none;transition:transform .12s,background .15s;background:var(--orange);color:var(--ink)}
+.btn:hover{background:var(--orange-dark)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:var(--paper);color:var(--green);border-color:var(--border-strong)}
+.btn.ghost:hover{background:var(--green-soft)}
+.btn.soft{background:var(--green-soft);color:var(--green-dark);border-color:var(--green-line)}
+.btn.soft:hover{background:var(--green-line)}
+.taric{margin:4px 0 12px}
+.guide{border:1px solid var(--green-line);border-radius:var(--r2);padding:12px 16px;background:var(--surface-3)}
+.guide summary{cursor:pointer;font-weight:700;color:var(--green);font-size:.95rem}
+.guide ol{margin:10px 0 4px;padding-inline-start:20px;font-size:.9rem}
+.guide li{margin-bottom:6px}
+.guide p{font-size:.82rem;color:var(--text-secondary);margin:6px 0 0;line-height:1.8}
+
+/* النتيجة */
+.hero{background:var(--green);color:#fff;border-color:var(--green-dark);box-shadow:var(--sh2)}
 .hero h2{color:var(--yellow)}
 .big{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:460px){.big{grid-template-columns:1fr}}
-.big div{background:rgba(255,255,255,.1);border-radius:14px;padding:14px}
-.big small{display:block;opacity:.85;font-size:13px}
-.big .num{font-size:clamp(20px,6vw,26px);display:block;margin-top:2px}
+.big div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:var(--r2);padding:14px 16px}
+.big small{display:block;opacity:.85;font-size:.85rem}
+.big .num{font-size:clamp(1.35rem,6vw,1.7rem);display:block;margin-top:2px}
 .big .tot .num{color:var(--yellow)}
+
+/* الخطوات */
 .steps{list-style:none;margin:0;padding:0}
-.steps li{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}
+.steps li{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
 .steps li:last-child{border:0}
-.n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--yellow);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:14px}
-.steps .t{flex:1;font-weight:700;font-size:15px}
-.steps .t small{display:block;color:var(--muted);font-weight:500;font-size:12.5px;direction:ltr;text-align:right}
-.steps .v{font-size:16px}
-.steps .hl .n{background:var(--orange)}
-.cp{width:100%;margin-top:6px;border:2px solid var(--green);background:#fff;color:var(--green);font:inherit;font-weight:900;padding:11px;border-radius:12px;cursor:pointer}
-.cp:hover{background:var(--green-soft)}
-.pick select{width:100%;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:11px 12px;font:inherit;font-size:15px;font-weight:700;color:var(--ink)}
-.pick select:focus{outline:0;border-color:var(--green)}
-.pickmsg{font-size:13px;margin-top:6px;color:var(--green);font-weight:700;min-height:20px}
-.pickmsg .de{color:var(--muted);font-weight:500;direction:ltr;unicode-bidi:isolate;display:inline-block}
-.taric{display:block;text-align:center;text-decoration:none;background:var(--yellow);color:var(--ink);font-weight:900;padding:11px;border-radius:12px;margin:2px 0 10px}
-.guide{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:14px;background:var(--green-soft)}
-.guide summary{cursor:pointer;font-weight:900;color:var(--green)}
-.guide ol{margin:10px 0 4px;padding-inline-start:20px;font-size:14px}
-.guide li{margin-bottom:6px}
-.guide p{font-size:13px;color:var(--muted);margin:6px 0 0}
-.lv{display:none;background:#fff4e5;border:1px solid var(--orange);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:13.5px;color:#5a3a00}
-.lv b{color:var(--ink)}
-.src{font-size:12.5px;color:var(--muted);margin:10px 0 0}
-.src a{color:var(--green);font-weight:700}
-.note{font-size:13.5px;color:var(--muted);margin:0}
-.note b{color:var(--ink)}
+.n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--yellow);border:1px solid var(--yellow-dark);color:var(--ink);font-family:var(--font-lat);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.steps .t{flex:1;font-weight:700;font-size:.95rem;line-height:1.6}
+.steps .t small{display:block;color:var(--text-muted);font-family:var(--font-lat);font-weight:500;font-size:.75rem;direction:ltr;text-align:right}
+.steps .v{font-size:.98rem}
+.steps .hl{background:var(--yellow-soft);margin:6px -16px 0;padding:13px 16px;border-radius:var(--r1);border:0}
+.steps .hl .n{background:var(--orange);border-color:var(--orange-dark)}
+
+/* التنبيهات */
+.note{border-radius:var(--r2);padding:14px 16px;font-size:.9rem;line-height:1.8;border:1px solid}
+.note.warn{background:var(--warning-soft);border-color:var(--warning-border);color:var(--warning)}
+.note.warn b{color:var(--warning)}
+.lv{display:none;margin:14px 0 0}
+.src{font-size:.79rem;color:var(--text-muted);line-height:1.7;margin:14px 0 0}
+.src a{color:var(--green);font-weight:600}
+.cp{margin-top:14px}
+.about{font-size:.88rem;color:var(--text-secondary);line-height:1.9;margin:0}
+.about b{color:var(--ink)}
 </style>
 </head>
 <body>
 
-<header>
-  <h1>حاسبة تكاليف الاستيراد <span class="flag">🇩🇪</span></h1>
-  <p>احسب الجمارك وضريبة الاستيراد والتكلفة الكاملة بخطوات بسيطة</p>
+<header class="topbar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg></span>
+    <span><b>حاسبة الاستيراد</b><small>Zoll &amp; EUSt · Deutschland</small></span>
+  </div>
 </header>
 
 <main>
+<div class="intro">
+  <div class="eyebrow">Import Calculator</div>
+  <h1>حاسبة تكاليف الاستيراد إلى ألمانيا</h1>
+  <p class="lede">احسب الجمارك وضريبة الاستيراد والتكلفة الكاملة بخطوات بسيطة.</p>
+</div>
 <section class="card">
   <h2>المعلومات</h2>
   <div class="seg" role="group" aria-label="عملة البضاعة">
@@ -127,7 +182,7 @@ main{max-width:620px;margin:-34px auto 40px;padding:0 14px}
       <div class="inp"><input id="vat" inputmode="decimal" value="19" autocomplete="off"><span>%</span></div>
     </div>
   </div>
-  <a class="taric" id="taricBtn" target="_blank" rel="noopener" href="https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=de">بضاعتك مو بالقائمة؟ اعرف نسبتها من TARIC الرسمي ↗</a>
+  <a class="btn taric" id="taricBtn" target="_blank" rel="noopener" href="https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=de">بضاعتك مو بالقائمة؟ اعرف نسبتها من TARIC الرسمي ↗</a>
   <details class="guide">
     <summary>كيف أجد النسبة في TARIC؟ (3 خطوات)</summary>
     <ol>
@@ -137,7 +192,6 @@ main{max-width:620px;margin:-34px auto 40px;padding:0 14px}
     </ol>
     <p>إذا ظهر أكثر من سطر، اختر البند الذي يطابق بضاعتك. وإذا كان الرسم غير نسبة مئوية (مثل يورو لكل 100 كغ) فالحاسبة لا تدعمه.</p>
   </details>
-  <button type="button" class="ex" id="exBtn">جرّب المثال (5,518.96 €)</button>
 </section>
 
 <section class="card hero" aria-live="polite">
@@ -157,13 +211,13 @@ main{max-width:620px;margin:-34px auto 40px;padding:0 14px}
     <li><span class="n">4</span><span class="t">ضريبة الاستيراد (EUSt)<small id="f4"></small></span><span class="v num" id="s4">0.00 €</span></li>
     <li class="hl"><span class="n">5</span><span class="t">إجمالي الرسوم<small>Zoll + EUSt</small></span><span class="v num" id="s5">0.00 €</span></li>
   </ol>
-  <p class="src">مصدر النسب: قاعدة <a href="https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=de" target="_blank" rel="noopener">TARIC</a> الرسمية للمفوضية الأوروبية (Third country duty)، وقد جُمعت قائمة البضائع منها بتاريخ 17-12-2026. النسب تتغير، فتحقق منها في TARIC قبل الشراء. التصنيف النهائي للبضاعة تحدده الجمارك.</p>
-  <div class="lv" id="lvNote" role="note"><b>طرد صغير (150 € أو أقل):</b> يُضاف رسم ثابت 3 € لكل صنف في الطرد (حتى 07-2028)، وقد يُضاف رسم معالجة. وقد لا تنطبق نسبة الجمارك أعلاه. تأكد من شركة الشحن قبل الدفع.</div>
-  <button type="button" class="cp" id="cpBtn">نسخ النتيجة</button>
+  <p class="src">مصدر النسب: قاعدة <a href="https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=de" target="_blank" rel="noopener">TARIC</a> الرسمية للمفوضية الأوروبية (Third country duty)، وقد جُمعت قائمة البضائع منها بتاريخ <bdi dir="ltr">17-12-2026</bdi>. النسب تتغير، فتحقق منها في TARIC قبل الشراء. التصنيف النهائي للبضاعة تحدده الجمارك.</p>
+  <div class="note warn lv" id="lvNote" role="note"><b>طرد صغير (150 € أو أقل):</b> يُضاف رسم ثابت 3 € لكل صنف في الطرد (حتى <bdi dir="ltr">07-2028</bdi>)، وقد يُضاف رسم معالجة. وقد لا تنطبق نسبة الجمارك أعلاه. تأكد من شركة الشحن قبل الدفع.</div>
+  <button type="button" class="btn ghost cp" id="cpBtn">نسخ النتيجة</button>
 </section>
 
 <section class="card">
-  <p class="note"><b>ملاحظة:</b> نسبة الجمارك تختلف حسب نوع البضاعة (رمز HS Code)، فتأكد منها قبل الحساب. ضريبة الاستيراد العادية 19%، وبعض المنتجات 7%. إذا كنت مستورداً بصفة تجارية فغالباً تسترد ضريبة الاستيراد كـ Vorsteuer، والنتيجة هنا تقديرية.</p>
+  <p class="about"><b>ملاحظة:</b> نسبة الجمارك تختلف حسب نوع البضاعة (رمز HS Code)، فتأكد منها قبل الحساب. ضريبة الاستيراد العادية 19%، وبعض المنتجات 7%. إذا كنت مستورداً بصفة تجارية فغالباً تسترد ضريبة الاستيراد كـ Vorsteuer، والنتيجة هنا تقديرية.</p>
 </section>
 </main>
 
@@ -215,11 +269,6 @@ main{max-width:620px;margin:-34px auto 40px;padding:0 14px}
   $('cUSD').onclick=function(){setCur('USD')};
   $('cEUR').onclick=function(){setCur('EUR')};
   ['goods','fx','inland','extra','duty','vat'].forEach(function(id){$(id).addEventListener('input',calc)});
-  $('exBtn').onclick=function(){
-    setCur('EUR');
-    $('goods').value='5518.96';$('inland').value='';$('extra').value='';
-    $('duty').value='4.5';$('vat').value='19';calc();
-  };
   $('cpBtn').onclick=function(){
     var t=['حساب الاستيراد إلى ألمانيا',
       'قيمة البضاعة: '+eur(out.goodsEUR),
@@ -234,7 +283,7 @@ main{max-width:620px;margin:-34px auto 40px;padding:0 14px}
     catch(e){done('تعذّر النسخ')}
   };
 
-  /* ===== قائمة البضائع: رموز ونسب Third country duty من TARIC بتاريخ 17-12-2026 ===== */
+  /* ===== قائمة البضائع: رموز ونسب Third country duty من TARIC بتاريخ <bdi dir="ltr">17-12-2026</bdi> ===== */
   var GOODS=[{"g":"ملابس","n":"تيشيرت قطن","de":"T-Shirt aus Baumwolle","hs":"6109100000","r":12.0},{"g":"ملابس","n":"هودي / كنزة قطن","de":"Pullover, Sweatshirt aus Baumwolle","hs":"6110209100","r":12.0},{"g":"ملابس","n":"بنطلون رجالي قطن","de":"Herrenhose aus Baumwolle","hs":"6203423100","r":12.0},{"g":"ملابس","n":"فستان نسائي (ألياف صناعية)","de":"Damenkleid aus synthetischen Fasern","hs":"6204430000","r":12.0},{"g":"ملابس","n":"قميص رجالي قطن","de":"Herrenhemd aus Baumwolle","hs":"6205200000","r":12.0},{"g":"ملابس","n":"ملابس داخلية رجالية قطن","de":"Herrenunterhose aus Baumwolle","hs":"6107110000","r":12.0},{"g":"ملابس","n":"ملابس داخلية نسائية قطن","de":"Damenslip aus Baumwolle","hs":"6108210000","r":12.0},{"g":"ملابس","n":"جوارب قطن","de":"Socken aus Baumwolle","hs":"6115950000","r":12.0},{"g":"ملابس","n":"ترنج رياضي قطن","de":"Trainingsanzug aus Baumwolle","hs":"6112110000","r":12.0},{"g":"ملابس","n":"أوشحة وكوفيات","de":"Schals, Tücher","hs":"6117100000","r":12.0},{"g":"منسوجات منزلية","n":"مناشف","de":"Handtücher aus Baumwolle","hs":"6302600000","r":12.0},{"g":"منسوجات منزلية","n":"أطقم سرير (شراشف)","de":"Bettwäsche aus Baumwolle","hs":"6302310000","r":12.0},{"g":"منسوجات منزلية","n":"سجاد يدوي صوف","de":"Teppiche, handgeknüpft, Wolle","hs":"5701109000","r":8.0},{"g":"أحذية","n":"حذاء رياضي","de":"Sportschuhe","hs":"6404110000","r":16.9},{"g":"أحذية","n":"حذاء جلد","de":"Schuhe mit Oberteil aus Leder","hs":"6403990000","r":8.0},{"g":"حقائب","n":"حقيبة يد جلد","de":"Handtasche aus Leder","hs":"4202210000","r":3.0},{"g":"حقائب","n":"حقيبة يد بلاستيك","de":"Handtasche aus Kunststoff","hs":"4202221000","r":9.7},{"g":"حقائب","n":"حقيبة ظهر / سفر","de":"Rucksack, Reisetasche","hs":"4202920000","r":9.7},{"g":"إلكترونيات","n":"هاتف ذكي","de":"Smartphone","hs":"8517130000","r":0.0},{"g":"إلكترونيات","n":"لابتوب / تابلت","de":"Laptop, Tablet","hs":"8471300000","r":0.0},{"g":"إلكترونيات","n":"سماعات رأس","de":"Kopfhörer","hs":"8518300000","r":0.0},{"g":"إلكترونيات","n":"سماعة / مكبر صوت","de":"Lautsprecher","hs":"8518210000","r":0.0},{"g":"إلكترونيات","n":"مجفف شعر","de":"Haartrockner","hs":"8516310000","r":2.7},{"g":"إلكترونيات","n":"إضاءة LED","de":"LED-Leuchten","hs":"9405420000","r":3.7},{"g":"إلكترونيات","n":"ألواح شمسية","de":"Solarmodule","hs":"8541430000","r":0.0},{"g":"إلكترونيات","n":"دراجة كهربائية","de":"Elektrofahrrad","hs":"8711601000","r":6.0},{"g":"تجميل","n":"عطور","de":"Parfüm, Eau de Toilette","hs":"3303009000","r":0.0},{"g":"تجميل","n":"مستحضرات عناية بالبشرة","de":"Hautpflegemittel","hs":"3304990000","r":0.0},{"g":"تجميل","n":"شامبو","de":"Shampoo","hs":"3305100000","r":0.0},{"g":"تجميل","n":"صابون","de":"Seife","hs":"3401110000","r":0.0},{"g":"غذاء","n":"تمر","de":"Datteln","hs":"0804100000","r":7.7},{"g":"غذاء","n":"فستق","de":"Pistazien","hs":"0802510000","r":1.6},{"g":"غذاء","n":"خلطات بهارات","de":"Gewürzmischungen","hs":"0910910000","r":0.0},{"g":"غذاء","n":"شاي أخضر","de":"Grüner Tee","hs":"0902100000","r":3.2},{"g":"متفرقات","n":"ألعاب أطفال","de":"Spielzeug","hs":"9503007000","r":4.7},{"g":"متفرقات","n":"أثاث خشبي","de":"Holzmöbel","hs":"9403600000","r":0.0},{"g":"متفرقات","n":"إطارات سيارات","de":"Autoreifen","hs":"4011100000","r":4.5},{"g":"متفرقات","n":"نظارات شمسية","de":"Sonnenbrillen","hs":"9004100000","r":2.9},{"g":"متفرقات","n":"إكسسوارات (حلي تقليدية)","de":"Modeschmuck","hs":"7117190000","r":4.0},{"g":"متفرقات","n":"ساعات يد","de":"Armbanduhren","hs":"9102110000","r":4.5}];
   function fmtHS(c){return c.slice(0,4)+' '+c.slice(4,6)+' '+c.slice(6,8)+(c.slice(8)!=='00'?' '+c.slice(8):'')}
   var sel=$('goodsType'),groups={};
