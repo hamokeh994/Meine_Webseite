@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#2e6417">
+<meta name="theme-color" content="#0B2A5B">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -72,6 +72,8 @@ h1{margin:2px 0 4px;font-weight:900;font-size:clamp(1.5rem,5vw,2.05rem);line-hei
 @media (max-width:460px){.row2{grid-template-columns:1fr;gap:0}}
 .pick select{width:100%;min-height:48px;background:var(--paper);border:1px solid var(--border-strong);border-radius:var(--r1);padding:12px 14px;font-size:.95rem;font-weight:600;appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%230B2A5B' stroke-width='2.4' stroke-linecap='round'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:left 14px center;padding-left:38px}
 .pick select:focus{border-color:var(--green-mid);box-shadow:var(--focus);outline:none}
+.warnmsg{font-size:.82rem;color:var(--warning);font-weight:700;line-height:1.7}
+.warnmsg:empty{display:none}
 .pickmsg{font-size:.82rem;margin-top:2px;color:var(--green);font-weight:600;min-height:20px;line-height:1.7}
 
 /* الأزرار — كما في الدليل */
@@ -140,55 +142,89 @@ h1{margin:2px 0 4px;font-weight:900;font-size:clamp(1.5rem,5vw,2.05rem);line-hei
 .btn.pr:hover{background:var(--green-dark)}
 #sheet{display:none}
 @media print{
-  @page{size:A4;margin:9mm}
+  @page{size:A4;margin:8mm 9mm}
   html,body{background:#fff!important}
   body>*:not(#sheet){display:none!important}
-  #sheet{display:block!important;color:#101828;font-size:10pt;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #sheet{display:block!important;position:relative;color:#101828;font-size:10pt;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   #sheet *{box-sizing:border-box}
-  .sh-head{display:flex;align-items:center;gap:12px;background:#0B2A5B;color:#fff;padding:12px 16px;border-radius:14px;border-bottom:5px solid #F2A900}
-  .sh-logo{flex:none;width:44px;height:44px;border-radius:12px;background:#fff;border:3px solid #FFE08A;display:grid;place-items:center}
+  /* العلامة المائية: نفس أسلوب صفحة الدليل */
+  .sh-wm{position:fixed;inset:0;z-index:0;display:flex;flex-wrap:wrap;align-content:space-around;justify-content:space-around;pointer-events:none;overflow:hidden}
+  .sh-wm span{font-family:var(--font-lat);font-weight:700;font-size:24pt;letter-spacing:.04em;color:#0B2A5B;opacity:.06;transform:rotate(-32deg);white-space:nowrap;flex:0 0 46%;text-align:center;line-height:2.6}
+  .sh-in{position:relative;z-index:1;min-height:278mm;display:flex;flex-direction:column}
+  .sh-foot{margin-top:auto!important}
+  .sh-notes{margin-bottom:10px}
+  /* الرأس */
+  .sh-head{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;color:#fff;padding:13px 18px 15px;border-radius:16px;
+    background:radial-gradient(circle at 3% 135%,rgba(242,169,0,.28) 0 46px,transparent 47px),radial-gradient(circle at 11% -60%,rgba(255,255,255,.07) 0 52px,transparent 53px),linear-gradient(135deg,#0B2A5B,#163F80)}
+  .sh-head::after{content:"";position:absolute;inset-inline:0;bottom:0;height:5px;background:linear-gradient(90deg,#F2A900,#FFE08A,#F2A900)}
+  .sh-logo{flex:none;width:46px;height:46px;border-radius:13px;background:#fff;border:3px solid #FFE08A;display:grid;place-items:center}
   .sh-title{flex:1}
-  .sh-title b{display:block;font-size:15pt;font-weight:900;line-height:1.3}
-  .sh-title small{display:block;font-size:8.5pt;opacity:.85;font-family:var(--font-lat)}
-  .sh-date{flex:none;text-align:center;background:rgba(255,255,255,.12);border-radius:10px;padding:5px 12px}
-  .sh-date small{display:block;font-size:7.5pt;opacity:.85}
-  .sh-date .num{font-size:10.5pt;font-weight:700;color:#FFE08A}
-  .sh-cards{display:grid;grid-template-columns:1fr 1.15fr .85fr;gap:10px;margin-top:10px}
-  .sh-cards>div{border-radius:14px;padding:10px 14px;border:1.5px solid #C5D5EE;background:#F7F9FC}
-  .sh-cards small{display:block;font-size:8.5pt;color:#3E4C66}
-  .sh-cards .num{display:block;font-size:17pt;font-weight:900;line-height:1.3;color:#0B2A5B}
-  .sh-cards em{display:block;font-style:normal;font-size:7.5pt;color:#647089}
-  .sh-cards .c2{background:#0B2A5B;border-color:#0B2A5B}
+  .sh-title b{display:block;font-size:15.5pt;font-weight:900;line-height:1.3}
+  .sh-title small{display:block;font-size:8.3pt;opacity:.85;font-family:var(--font-lat)}
+  .sh-brand{display:inline-block;margin-top:3px;font-family:var(--font-lat);font-size:7.5pt;font-weight:700;letter-spacing:.06em;color:#FFE08A;border:1px solid rgba(255,224,138,.5);border-radius:99px;padding:0 9px}
+  .sh-date{flex:none;text-align:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:5px 13px}
+  .sh-date small{display:block;font-size:7.3pt;opacity:.85}
+  .sh-date .num{font-size:10.5pt;color:#FFE08A}
+  /* البطاقات */
+  .sh-cards{display:grid;grid-template-columns:1fr 1.25fr .8fr;gap:9px;margin-top:10px}
+  .sh-cards>div{position:relative;border-radius:14px;padding:9px 13px 9px;border:1.5px solid #C5D5EE;background:#F7F9FC;overflow:hidden}
+  .sh-cards .ic{position:absolute;inset-inline-end:10px;top:9px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11pt;font-weight:900;background:#E3ECFA;color:#0B2A5B;font-family:var(--font-lat)}
+  .sh-cards small{display:block;font-size:8.3pt;color:#3E4C66;font-weight:700}
+  .sh-cards .num{display:block;font-size:17pt;font-weight:900;line-height:1.35;color:#0B2A5B}
+  .sh-cards em{display:block;font-style:normal;font-size:7.4pt;color:#647089}
+  .sh-cards .c2{background:linear-gradient(135deg,#0B2A5B,#163F80);border-color:#0B2A5B}
   .sh-cards .c2 small,.sh-cards .c2 em{color:#C5D5EE}
-  .sh-cards .c2 .num{color:#FFE08A}
+  .sh-cards .c2 .num{color:#FFE08A;font-size:19pt}
+  .sh-cards .c2 .ic{background:#F2A900;color:#0B2A5B}
   .sh-cards .c3{background:#FFF4D1;border-color:#F0D98E}
-  .sh-sec{margin-top:10px;break-inside:avoid}
-  .sh-sec h4{display:flex;align-items:center;gap:7px;margin:0 0 7px;font-size:11pt;font-weight:900;color:#0B2A5B}
+  .sh-cards .c3 .ic{background:#FFE08A;color:#8A5A00}
+  /* الأقسام */
+  .sh-sec{margin-top:12px;break-inside:avoid}
+  .sh-sec h4{display:flex;align-items:center;gap:7px;margin:0 0 6px;font-size:10.8pt;font-weight:900;color:#0B2A5B}
   .sh-sec h4::before{content:"";width:5px;height:15px;border-radius:3px;background:#F2A900}
-  .sh-bar{display:flex;height:16px;border-radius:9px;overflow:hidden;border:1px solid #DCE3EE}
+  .sh-sec h4 span{font-family:var(--font-lat);font-size:7.5pt;font-weight:500;color:#647089}
+  .sh-bar{display:flex;height:18px;border-radius:99px;overflow:hidden;background:#EEF2F8;box-shadow:inset 0 0 0 1px #DCE3EE}
   .sh-bar i{display:block;height:100%}
-  .sh-leg{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:7px;font-size:8.5pt}
-  .sh-leg>span{display:inline-flex;align-items:center;gap:5px}
-  .sh-leg i{width:10px;height:10px;border-radius:3px;display:inline-block}
-  .sh-leg .num{font-size:8.5pt}
-  .sh-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px}
-  .sh-tile{border:1px solid #DCE3EE;border-radius:10px;padding:3px 10px;background:#fff;text-align:right}
-  .sh-tile small{display:block;font-size:7.8pt;color:#647089;line-height:1.4}
-  .sh-tile b{display:block;font-size:10pt;font-weight:700;line-height:1.5}
-  .sh-tile b.num{font-size:10pt;text-align:right}
-  .sh-tile em{display:block;font-style:normal;font-size:7.5pt;color:#647089;direction:ltr;text-align:right;font-family:var(--font-lat)}
-  .sh-steps{display:flex;flex-direction:column;gap:4px}
-  .sh-step{display:flex;align-items:center;gap:10px;border:1px solid #DCE3EE;border-radius:10px;padding:3px 10px;background:#fff;break-inside:avoid}
-  .sh-step .n{flex:none;width:24px;height:24px;border-radius:50%;background:#FFE08A;border:1px solid #E8B93C;display:flex;align-items:center;justify-content:center;font-family:var(--font-lat);font-weight:700;font-size:9pt}
-  .sh-step .t{flex:1;font-weight:700;font-size:9.8pt;line-height:1.4}
-  .sh-step .t small{display:block;font-weight:500;font-size:7.8pt;color:#647089;direction:ltr;text-align:right;font-family:var(--font-lat)}
-  .sh-step .v{font-weight:700;font-size:10pt}
-  .sh-step.hl{background:#FFF4D1;border-color:#F0D98E}
-  .sh-step.hl .n{background:#F2A900;border-color:#D99700}
-  .sh-note{margin-top:7px;font-size:8.3pt;line-height:1.7;color:#3E4C66;border:1px solid #F0D98E;background:#FFF9E6;border-radius:10px;padding:6px 12px;break-inside:avoid}
+  .sh-bar i+i{border-inline-start:2px solid #fff}
+  .sh-leg{display:grid;grid-template-columns:repeat(2,1fr);gap:3px 14px;margin-top:6px;font-size:8.4pt}
+  .sh-leg>span{display:flex;align-items:center;gap:6px;border-bottom:1px dotted #DCE3EE;padding-bottom:1px}
+  .sh-leg>span>span:first-of-type{flex:1}
+  .sh-leg i{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+  .sh-leg .num{font-size:8.4pt}
+  .sh-leg .pc{color:#647089;font-weight:500;min-width:38px;text-align:left}
+  /* المعطيات: قائمة مرتبة بسطور منقّطة */
+  .sh-two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;background:#fff;border:1px solid #DCE3EE;border-radius:14px;padding:5px 13px}
+  .sh-kv{display:flex;align-items:baseline;gap:8px;padding:3.5px 0;border-bottom:1px dashed #E4E9F1}
+  .sh-kv:last-child{border-bottom:0}
+  .sh-kv small{flex:1;font-size:8.2pt;color:#3E4C66}
+  .sh-kv b{font-size:9.4pt;font-weight:700;text-align:left}
+  .sh-kv em{display:block;font-style:normal;font-size:7pt;color:#647089;font-family:var(--font-lat);font-weight:500;direction:ltr}
+  .sh-kv.wide{grid-column:1/-1}
+  /* الخطوات: خط زمني */
+  .sh-steps{position:relative;display:flex;flex-direction:column;gap:5px}
+  .sh-steps::before{content:"";position:absolute;inset-inline-start:21px;top:12px;bottom:12px;width:2px;background:repeating-linear-gradient(#E8B93C 0 4px,transparent 4px 7px)}
+  .sh-step{position:relative;display:flex;align-items:center;gap:10px;border:1px solid #DCE3EE;border-radius:12px;padding:3px 10px;background:#fff;break-inside:avoid}
+  .sh-step .n{position:relative;z-index:1;flex:none;width:24px;height:24px;border-radius:50%;background:#FFE08A;border:1.5px solid #E8B93C;display:flex;align-items:center;justify-content:center;font-family:var(--font-lat);font-weight:700;font-size:9pt;color:#0B2A5B}
+  .sh-step .t{flex:1;font-weight:700;font-size:9.6pt;line-height:1.4}
+  .sh-step .t small{display:block;font-weight:500;font-size:7.6pt;color:#647089;direction:ltr;text-align:right;font-family:var(--font-lat)}
+  .sh-step .v{font-weight:700;font-size:10pt;color:#0B2A5B}
+  .sh-step.hl{background:linear-gradient(90deg,#FFF4D1,#FFE9A8);border-color:#E8B93C}
+  .sh-step.hl .n{background:#0B2A5B;border-color:#0B2A5B;color:#FFE08A}
+  .sh-step.hl .v{font-size:11.5pt}
+  /* الملاحظات */
+  .sh-notes{display:flex;flex-direction:column;gap:5px;margin-top:9px}
+  .sh-note{display:flex;gap:8px;align-items:flex-start;font-size:8.1pt;line-height:1.65;color:#3E4C66;border:1px solid #F0D98E;background:#FFF9E6;border-radius:12px;padding:5px 11px;break-inside:avoid}
+  .sh-note::before{content:"!";flex:none;width:16px;height:16px;margin-top:2px;border-radius:50%;background:#F2A900;color:#fff;font-weight:900;font-size:8pt;display:grid;place-items:center;font-family:var(--font-lat)}
+  .sh-note.info{border-color:#C5D5EE;background:#F3F7FD}
+  .sh-note.info::before{content:"i";background:#1F5FBF}
   .sh-note b{color:#8A5A00}
-  .sh-foot{display:flex;justify-content:space-between;align-items:center;margin-top:9px;padding-top:6px;border-top:2px dashed #DCE3EE;font-size:8pt;color:#647089}
-  .sh-foot .num{font-size:8pt;font-weight:500}
+  .sh-note.info b{color:#0B2A5B}
+  /* التذييل */
+  .sh-foot{margin-top:10px;padding-top:6px;border-top:1.6pt solid #0B2A5B;font-size:7pt;line-height:1.5;color:#3E4C66}
+  .sh-foot .r1{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .sh-foot .br{font-family:var(--font-lat);font-weight:700;color:#0B2A5B;font-size:8pt}
+  .sh-foot .num{font-size:7pt;font-weight:500}
+  .sh-foot .lat{font-family:var(--font-lat);direction:ltr;text-align:left;unicode-bidi:isolate;color:#647089;margin-top:2px}
 }
 </style>
 </head>
@@ -223,6 +259,7 @@ h1{margin:2px 0 4px;font-weight:900;font-size:clamp(1.5rem,5vw,2.05rem);line-hei
     <label for="fx">سعر الصرف</label>
     <div class="inp"><input id="fx" inputmode="decimal" value="1.17" autocomplete="off"><span>$ = 1 €</span></div>
     <small>كم دولار يساوي يورو واحد (مثال: 1.17). الجمارك تستعمل سعراً رسمياً شهرياً من البنك المركزي الأوروبي، وقد يختلف قليلاً عن سعر السوق.</small>
+    <div class="warnmsg" id="fxWarn" aria-live="polite"></div>
   </div>
 
   <div class="field pick">
@@ -311,7 +348,7 @@ h1{margin:2px 0 4px;font-weight:900;font-size:clamp(1.5rem,5vw,2.05rem);line-hei
   </ol>
   <p class="src">مصدر النسب: قاعدة <a href="https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=de" target="_blank" rel="noopener">TARIC</a> الرسمية للمفوضية الأوروبية (Third country duty)، وقد جُمعت قائمة البضائع منها بتاريخ <bdi dir="ltr">17-12-2026</bdi>. النسب تتغير، فتحقق منها في TARIC قبل الشراء. التصنيف النهائي للبضاعة تحدده الجمارك.</p>
   <div class="note warn lv" id="lvNote" role="note"><b>طرد صغير (150 € أو أقل):</b> يُضاف رسم ثابت 3 € لكل صنف في الطرد (حتى <bdi dir="ltr">07-2028</bdi>)، وقد يُضاف رسم معالجة. وقد لا تنطبق نسبة الجمارك أعلاه. تأكد من شركة الشحن قبل الدفع.</div>
-  <div class="note warn lv" id="ddpNote" role="note"><b>DDP:</b> الرسوم المحسوبة هنا يدفعها البائع عادةً وهي مشمولة في سعره، فلا تدفعها أنت مرة ثانية. تظهر هذه الأرقام لتعرف قيمتها التقريبية فقط.</div>
+  <div class="note warn lv" id="ddpNote" role="note"><b>DDP:</b> الرسوم المحسوبة هنا يدفعها البائع وهي داخلة في سعره، لذلك التكلفة الكاملة = ما تدفعه للبائع فقط. تظهر الرسوم لتعرف قيمتها التقريبية.</div>
   <div class="actions">
     <button type="button" class="btn ghost cp" id="cpBtn">نسخ النتيجة</button>
     <button type="button" class="btn pr cp" id="prBtn">طباعة النتيجة</button>
@@ -329,10 +366,21 @@ h1{margin:2px 0 4px;font-weight:900;font-size:clamp(1.5rem,5vw,2.05rem);line-hei
 (function(){
   var $=function(id){return document.getElementById(id)};
   var cur='USD';
-  function parse(v){
-    v=String(v||'').replace(/\s/g,'');
-    if(v.indexOf(',')>-1&&v.indexOf('.')>-1)v=v.replace(/,/g,'');
-    else v=v.replace(',','.');
+  /* يقبل الأرقام العربية ٢٥٠٠ و 1,250.50 و 1.250,50 و 1250,5 و "$1,250". للمبالغ: فاصل واحد يليه 3 أرقام = فاصل آلاف.
+     للنسب وسعر الصرف (mode='rate'): الفاصل دائماً عشري. */
+  function parse(v,mode){
+    v=String(v||'').replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-0x660}).replace(/[\u06F0-\u06F9]/g,function(c){return c.charCodeAt(0)-0x6F0}).replace(/\u066B/g,'.').replace(/\u066C/g,',').replace(/[^\d.,]/g,'');
+    if(!v)return 0;
+    var lc=v.lastIndexOf(','),ld=v.lastIndexOf('.'),dec=null;
+    if(lc>-1&&ld>-1)dec=lc>ld?',':'.';
+    else if(lc>-1||ld>-1){
+      var sp=lc>-1?',':'.',first=v.indexOf(sp),cnt=v.split(sp).length-1,after=v.length-v.lastIndexOf(sp)-1;
+      if(mode==='rate')dec=sp;
+      else if(cnt>1)dec=null;
+      else dec=(after===3&&first>0&&v.slice(0,first)!=='0')?null:sp;
+    }
+    if(dec===null)v=v.replace(/[.,]/g,'');
+    else v=v.replace(dec===','?/\./g:/,/g,'').replace(dec,'.');
     var n=parseFloat(v);return isFinite(n)&&n>0?n:0;
   }
   function eur(n){return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'}
@@ -356,7 +404,7 @@ h1{margin:2px 0 4px;font-weight:900;font-size:clamp(1.5rem,5vw,2.05rem);line-hei
     CIP:{n:'CIP — نقل وتأمين مدفوعان',add:0,in:1,out:1,m:'البائع يدفع النقل والتأمين حتى المكان المسمّى. لا تضف شيئاً، إلا إن كان المكان بعد الحدود فأدخل الجزء المشمول بعدها.'},
     DAP:{n:'DAP — تسليم في المكان المسمّى',add:0,in:1,out:0,m:'البائع يوصل البضاعة إلى المكان المسمّى جاهزة للتفريغ، والتخليص الجمركي عليك. الفاتورة تشمل نقل ما بعد الحدود، فأدخله لنخصمه من القيمة الجمركية.'},
     DPU:{n:'DPU — تسليم مع التفريغ',add:0,in:1,out:0,m:'مثل DAP لكن البائع يفرّغ البضاعة أيضاً. أدخل جزء ما بعد الحدود المشمول في الفاتورة.'},
-    DDP:{n:'DDP — تسليم بعد دفع الرسوم',add:0,in:0,out:0,noex:1,m:'البائع يوصل البضاعة ويتولى الاستيراد ويدفع الجمارك والضريبة، فلا تدفعها أنت عادةً. إن أظهرت الفاتورة الرسوم منفصلة فاكتب قيمة البضاعة بدونها، لأن رسوم الاستيراد لا تدخل في القيمة الجمركية (المادة 72(f)). وإن لم تُظهرها منفصلة فلا يمكن خصمها.'}
+    DDP:{n:'DDP — تسليم بعد دفع الرسوم',add:0,in:0,out:0,noex:1,m:'البائع يوصل البضاعة ويتولى الاستيراد ويدفع الجمارك والضريبة، فلا تدفعها أنت. اكتب المبلغ الإجمالي الذي تدفعه للبائع، فهو تكلفتك الكاملة. الرسوم المحسوبة تقدير لما يدفعه البائع عنك، وهي داخلة في هذا المبلغ.'}
   };
   var incoSel=$('inco');
   Object.keys(INCO).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=INCO[k].n;incoSel.appendChild(o)});
@@ -369,22 +417,23 @@ h1{margin:2px 0 4px;font-weight:900;font-size:clamp(1.5rem,5vw,2.05rem);line-hei
     if(T.add){$('fAddLbl').textContent=T.al;$('fAddHelp').textContent=T.ah}
     $('incoMsg').textContent=T.m;
   }
-  function sum(a){return a.filter(function(x){return x[1]}).map(function(x){return (x[2]||'')+eur(x[1])}).join(' ')}
   function calc(){
     var T=INCO[incoSel.value]||INCO[''];
-    var g=parse($('goods').value),fx=parse($('fx').value),
+    var g=parse($('goods').value),fx=parse($('fx').value,'rate'),
         fAdd=T.add?parse($('fAdd').value):0,
         pIn=T.in?parse($('pIn').value):0,
         pOut=T.out?parse($('pOut').value):0,
         ex=T.noex?0:parse($('extra').value),
-        d=parse($('duty').value),v=parse($('vat').value);
+        d=parse($('duty').value,'rate'),v=parse($('vat').value,'rate');
     var goodsEUR=cur==='EUR'?g:(fx?g/fx:0);
     var cv=Math.max(0,goodsEUR+fAdd+ex-pIn);          /* المادتان 71(1)(e) و72(أ) من UZK */
     var zoll=cv*d/100;
     var vatBase=cv+zoll+pIn+pOut;                      /* § 11 فقرة 1 و3 رقم 3 من UStG */
     var eust=vatBase*v/100;
     var fees=zoll+eust;
-    var total=goodsEUR+fAdd+pOut+ex+fees;
+    var ddp=incoSel.value==='DDP';
+    var total=ddp?goodsEUR:goodsEUR+fAdd+pOut+ex+fees;      /* DDP: الرسوم داخل سعر البائع */
+    $('fxWarn').textContent=(cur==='USD'&&fx>0&&fx<1)?'تنبيه: سعر الصرف أقل من 1. هل كتبت كم يورو يساوي دولاراً؟ المطلوب العكس: كم دولار يساوي يورو واحد (حوالي 1.17 حالياً).':'';
     $('f1').textContent=cur==='EUR'?'':(g?g.toLocaleString('en-US')+' $ ÷ '+fx:'');
     var f2=eur(goodsEUR)+(fAdd?' + '+eur(fAdd):'')+(ex?' + '+eur(ex):'')+(pIn?' − '+eur(pIn):'');
     $('f2').textContent=goodsEUR&&(fAdd||ex||pIn)?f2:'invoice + freight to border − post-border';
@@ -399,7 +448,7 @@ h1{margin:2px 0 4px;font-weight:900;font-size:clamp(1.5rem,5vw,2.05rem);line-hei
     $('s6').textContent=eur(fees);
     $('rFees').textContent=eur(fees);
     $('rTotal').textContent=eur(total);
-    $('ddpNote').style.display=(incoSel.value==='DDP'&&goodsEUR>0)?'block':'none';
+    $('ddpNote').style.display=(ddp&&goodsEUR>0)?'block':'none';
     $('lvNote').style.display=(goodsEUR>0&&goodsEUR<=150)?'block':'none';
     out={goodsEUR:goodsEUR,cv:cv,zoll:zoll,eust:eust,fees:fees,total:total,vatBase:vatBase,cur:cur,g:g,fx:fx,fAdd:fAdd,pIn:pIn,pOut:pOut,ex:ex,d:d,v:v,inco:incoSel.value};
     renderHow();
@@ -418,6 +467,7 @@ h1{margin:2px 0 4px;font-weight:900;font-size:clamp(1.5rem,5vw,2.05rem);line-hei
   ['goods','fx','fAdd','pIn','pOut','extra','duty','vat'].forEach(function(id){$(id).addEventListener('input',calc)});
   incoSel.addEventListener('change',function(){applyInco();calc()});
   $('cpBtn').onclick=function(){
+    if(!out.goodsEUR){var bb=$('cpBtn');bb.textContent='اكتب قيمة البضاعة أولاً';setTimeout(function(){bb.textContent='نسخ النتيجة'},1800);return}
     var t=['حساب الاستيراد إلى ألمانيا',
       'قيمة البضاعة: '+eur(out.goodsEUR),
       (out.inco?'شروط التسليم: '+out.inco:'شروط التسليم: غير محددة'),
@@ -433,8 +483,8 @@ h1{margin:2px 0 4px;font-weight:900;font-size:clamp(1.5rem,5vw,2.05rem);line-hei
     catch(e){done('تعذّر النسخ')}
   };
 
-  /* ===== قائمة البضائع: رموز ونسب Third country duty من TARIC بتاريخ <bdi dir="ltr">17-12-2026</bdi> ===== */
-  var GOODS=[{"g":"ملابس","n":"تيشيرت قطن","de":"T-Shirt aus Baumwolle","hs":"6109100000","r":12.0},{"g":"ملابس","n":"هودي / كنزة قطن","de":"Pullover, Sweatshirt aus Baumwolle","hs":"6110209100","r":12.0},{"g":"ملابس","n":"بنطلون رجالي قطن","de":"Herrenhose aus Baumwolle","hs":"6203423100","r":12.0},{"g":"ملابس","n":"فستان نسائي (ألياف صناعية)","de":"Damenkleid aus synthetischen Fasern","hs":"6204430000","r":12.0},{"g":"ملابس","n":"قميص رجالي قطن","de":"Herrenhemd aus Baumwolle","hs":"6205200000","r":12.0},{"g":"ملابس","n":"ملابس داخلية رجالية قطن","de":"Herrenunterhose aus Baumwolle","hs":"6107110000","r":12.0},{"g":"ملابس","n":"ملابس داخلية نسائية قطن","de":"Damenslip aus Baumwolle","hs":"6108210000","r":12.0},{"g":"ملابس","n":"جوارب قطن","de":"Socken aus Baumwolle","hs":"6115950000","r":12.0},{"g":"ملابس","n":"ترنج رياضي قطن","de":"Trainingsanzug aus Baumwolle","hs":"6112110000","r":12.0},{"g":"ملابس","n":"أوشحة وكوفيات","de":"Schals, Tücher","hs":"6117100000","r":12.0},{"g":"منسوجات منزلية","n":"مناشف","de":"Handtücher aus Baumwolle","hs":"6302600000","r":12.0},{"g":"منسوجات منزلية","n":"أطقم سرير (شراشف)","de":"Bettwäsche aus Baumwolle","hs":"6302310000","r":12.0},{"g":"منسوجات منزلية","n":"سجاد يدوي صوف","de":"Teppiche, handgeknüpft, Wolle","hs":"5701109000","r":8.0},{"g":"أحذية","n":"حذاء رياضي","de":"Sportschuhe","hs":"6404110000","r":16.9},{"g":"أحذية","n":"حذاء جلد","de":"Schuhe mit Oberteil aus Leder","hs":"6403990000","r":8.0},{"g":"حقائب","n":"حقيبة يد جلد","de":"Handtasche aus Leder","hs":"4202210000","r":3.0},{"g":"حقائب","n":"حقيبة يد بلاستيك","de":"Handtasche aus Kunststoff","hs":"4202221000","r":9.7},{"g":"حقائب","n":"حقيبة ظهر / سفر","de":"Rucksack, Reisetasche","hs":"4202920000","r":9.7},{"g":"إلكترونيات","n":"هاتف ذكي","de":"Smartphone","hs":"8517130000","r":0.0},{"g":"إلكترونيات","n":"لابتوب / تابلت","de":"Laptop, Tablet","hs":"8471300000","r":0.0},{"g":"إلكترونيات","n":"سماعات رأس","de":"Kopfhörer","hs":"8518300000","r":0.0},{"g":"إلكترونيات","n":"سماعة / مكبر صوت","de":"Lautsprecher","hs":"8518210000","r":0.0},{"g":"إلكترونيات","n":"مجفف شعر","de":"Haartrockner","hs":"8516310000","r":2.7},{"g":"إلكترونيات","n":"إضاءة LED","de":"LED-Leuchten","hs":"9405420000","r":3.7},{"g":"إلكترونيات","n":"ألواح شمسية","de":"Solarmodule","hs":"8541430000","r":0.0},{"g":"إلكترونيات","n":"دراجة كهربائية","de":"Elektrofahrrad","hs":"8711601000","r":6.0},{"g":"تجميل","n":"عطور","de":"Parfüm, Eau de Toilette","hs":"3303009000","r":0.0},{"g":"تجميل","n":"مستحضرات عناية بالبشرة","de":"Hautpflegemittel","hs":"3304990000","r":0.0},{"g":"تجميل","n":"شامبو","de":"Shampoo","hs":"3305100000","r":0.0},{"g":"تجميل","n":"صابون","de":"Seife","hs":"3401110000","r":0.0},{"g":"غذاء","n":"تمر","de":"Datteln","hs":"0804100000","r":7.7},{"g":"غذاء","n":"فستق","de":"Pistazien","hs":"0802510000","r":1.6},{"g":"غذاء","n":"خلطات بهارات","de":"Gewürzmischungen","hs":"0910910000","r":0.0},{"g":"غذاء","n":"شاي أخضر","de":"Grüner Tee","hs":"0902100000","r":3.2},{"g":"متفرقات","n":"ألعاب أطفال","de":"Spielzeug","hs":"9503007000","r":4.7},{"g":"متفرقات","n":"أثاث خشبي","de":"Holzmöbel","hs":"9403600000","r":0.0},{"g":"متفرقات","n":"إطارات سيارات","de":"Autoreifen","hs":"4011100000","r":4.5},{"g":"متفرقات","n":"نظارات شمسية","de":"Sonnenbrillen","hs":"9004100000","r":2.9},{"g":"متفرقات","n":"إكسسوارات (حلي تقليدية)","de":"Modeschmuck","hs":"7117190000","r":4.0},{"g":"متفرقات","n":"ساعات يد","de":"Armbanduhren","hs":"9102110000","r":4.5}];
+  /* ===== قائمة البضائع: رموز ونسب Third country duty من TARIC بتاريخ 17-12-2026. v = ضريبة الاستيراد إن لم تكن 19% (Anlage 2 UStG) ===== */
+  var GOODS=[{"g":"ملابس","n":"تيشيرت قطن","de":"T-Shirt aus Baumwolle","hs":"6109100000","r":12.0},{"g":"ملابس","n":"هودي / كنزة قطن","de":"Pullover, Sweatshirt aus Baumwolle","hs":"6110209100","r":12.0},{"g":"ملابس","n":"بنطلون رجالي قطن","de":"Herrenhose aus Baumwolle","hs":"6203423100","r":12.0},{"g":"ملابس","n":"فستان نسائي (ألياف صناعية)","de":"Damenkleid aus synthetischen Fasern","hs":"6204430000","r":12.0},{"g":"ملابس","n":"قميص رجالي قطن","de":"Herrenhemd aus Baumwolle","hs":"6205200000","r":12.0},{"g":"ملابس","n":"ملابس داخلية رجالية قطن","de":"Herrenunterhose aus Baumwolle","hs":"6107110000","r":12.0},{"g":"ملابس","n":"ملابس داخلية نسائية قطن","de":"Damenslip aus Baumwolle","hs":"6108210000","r":12.0},{"g":"ملابس","n":"جوارب قطن","de":"Socken aus Baumwolle","hs":"6115950000","r":12.0},{"g":"ملابس","n":"ترنج رياضي قطن","de":"Trainingsanzug aus Baumwolle","hs":"6112110000","r":12.0},{"g":"ملابس","n":"أوشحة وكوفيات","de":"Schals, Tücher","hs":"6117100000","r":12.0},{"g":"منسوجات منزلية","n":"مناشف","de":"Handtücher aus Baumwolle","hs":"6302600000","r":12.0},{"g":"منسوجات منزلية","n":"أطقم سرير (شراشف)","de":"Bettwäsche aus Baumwolle","hs":"6302310000","r":12.0},{"g":"منسوجات منزلية","n":"سجاد يدوي صوف","de":"Teppiche, handgeknüpft, Wolle","hs":"5701109000","r":8.0},{"g":"أحذية","n":"حذاء رياضي","de":"Sportschuhe","hs":"6404110000","r":16.9},{"g":"أحذية","n":"حذاء جلد","de":"Schuhe mit Oberteil aus Leder","hs":"6403990000","r":8.0},{"g":"حقائب","n":"حقيبة يد جلد","de":"Handtasche aus Leder","hs":"4202210000","r":3.0},{"g":"حقائب","n":"حقيبة يد بلاستيك","de":"Handtasche aus Kunststoff","hs":"4202221000","r":9.7},{"g":"حقائب","n":"حقيبة ظهر / سفر","de":"Rucksack, Reisetasche","hs":"4202920000","r":9.7},{"g":"إلكترونيات","n":"هاتف ذكي","de":"Smartphone","hs":"8517130000","r":0.0},{"g":"إلكترونيات","n":"لابتوب / تابلت","de":"Laptop, Tablet","hs":"8471300000","r":0.0},{"g":"إلكترونيات","n":"سماعات رأس","de":"Kopfhörer","hs":"8518300000","r":0.0},{"g":"إلكترونيات","n":"سماعة / مكبر صوت","de":"Lautsprecher","hs":"8518210000","r":0.0},{"g":"إلكترونيات","n":"مجفف شعر","de":"Haartrockner","hs":"8516310000","r":2.7},{"g":"إلكترونيات","n":"إضاءة LED","de":"LED-Leuchten","hs":"9405420000","r":3.7},{"g":"إلكترونيات","n":"ألواح شمسية","de":"Solarmodule","hs":"8541430000","r":0.0},{"g":"إلكترونيات","n":"دراجة كهربائية","de":"Elektrofahrrad","hs":"8711601000","r":6.0},{"g":"تجميل","n":"عطور","de":"Parfüm, Eau de Toilette","hs":"3303009000","r":0.0},{"g":"تجميل","n":"مستحضرات عناية بالبشرة","de":"Hautpflegemittel","hs":"3304990000","r":0.0},{"g":"تجميل","n":"شامبو","de":"Shampoo","hs":"3305100000","r":0.0},{"g":"تجميل","n":"صابون","de":"Seife","hs":"3401110000","r":0.0},{"g":"غذاء","n":"تمر","de":"Datteln","hs":"0804100000","r":7.7,"v":7},{"g":"غذاء","n":"فستق","de":"Pistazien","hs":"0802510000","r":1.6,"v":7},{"g":"غذاء","n":"خلطات بهارات","de":"Gewürzmischungen","hs":"0910910000","r":0.0,"v":7},{"g":"غذاء","n":"شاي أخضر","de":"Grüner Tee","hs":"0902100000","r":3.2,"v":7},{"g":"متفرقات","n":"ألعاب أطفال","de":"Spielzeug","hs":"9503007000","r":4.7},{"g":"متفرقات","n":"أثاث خشبي","de":"Holzmöbel","hs":"9403600000","r":0.0},{"g":"متفرقات","n":"إطارات سيارات","de":"Autoreifen","hs":"4011100000","r":4.5},{"g":"متفرقات","n":"نظارات شمسية","de":"Sonnenbrillen","hs":"9004100000","r":2.9},{"g":"متفرقات","n":"إكسسوارات (حلي تقليدية)","de":"Modeschmuck","hs":"7117190000","r":4.0},{"g":"متفرقات","n":"ساعات يد","de":"Armbanduhren","hs":"9102110000","r":4.5}];
   function fmtHS(c){return c.slice(0,4)+' '+c.slice(4,6)+' '+c.slice(6,8)+(c.slice(8)!=='00'?' '+c.slice(8):'')}
   var sel=$('goodsType'),groups={};
   GOODS.forEach(function(g,i){
@@ -445,12 +495,13 @@ h1{margin:2px 0 4px;font-weight:900;font-size:clamp(1.5rem,5vw,2.05rem);line-hei
   sel.addEventListener('change',function(){
     var m=$('pickMsg');
     if(sel.value===''){m.innerHTML='';return}
-    var g=GOODS[+sel.value];
-    $('duty').value=String(g.r);calc();
-    m.innerHTML='رمز HS: <span class="num">'+fmtHS(g.hs)+'</span> · <span class="de">'+g.de+'</span><br>الجمارك '+g.r+'% (TARIC). تأكد أن بضاعتك تطابق هذا البند.';
+    var g=GOODS[+sel.value],gv=g.v||19;
+    $('duty').value=String(g.r);$('vat').value=String(gv);calc();
+    m.innerHTML='رمز HS: <span class="num">'+fmtHS(g.hs)+'</span> · <span class="de">'+g.de+'</span><br>الجمارك '+g.r+'% (TARIC) · ضريبة الاستيراد '+gv+'%'+(g.v===7?' (مخفّضة للمواد الغذائية، Anlage 2 UStG)':'')+'. تأكد أن بضاعتك تطابق هذا البند.'+
+      (g.hs==='8541430000'?'<br><span class="warnmsg">إن كنت أنت مشغّل منظومة شمسية على مسكن أو بجانبه (حتى 30 kWp) فضريبة الاستيراد 0% (§ 12 فقرة 3 UStG)، فغيّرها يدوياً.</span>':'');
   });
   $('duty').addEventListener('input',function(){
-    if(sel.value!==''&&parse($('duty').value)!==GOODS[+sel.value].r){sel.value='';$('pickMsg').innerHTML=''}
+    if(sel.value!==''&&parse($('duty').value,'rate')!==GOODS[+sel.value].r){sel.value='';$('pickMsg').innerHTML=''}
   });
 
   /* ===== شرح الحساب ===== */
@@ -469,8 +520,9 @@ h1{margin:2px 0 4px;font-weight:900;font-size:clamp(1.5rem,5vw,2.05rem);line-hei
     L.push('<b>نحسب أساس ضريبة الاستيراد.</b> هو القيمة الجمركية + الجمارك + تكاليف النقل داخل الاتحاد حتى أول وجهة لك'+(post?'':' (لا يوجد هنا)')+'.<span class="eq">'+n2(o.cv)+' + '+n2(o.zoll)+(post?' + '+n2(post):'')+' = '+n2(o.vatBase)+'</span><small class="ref">المرجع: § 11 من قانون ضريبة المبيعات الألماني (UStG)</small>');
     L.push('<b>نحسب ضريبة الاستيراد (EUSt).</b> نضرب الأساس في <span class="num">'+pct(o.v)+'</span>.<span class="eq">'+n2(o.vatBase)+' × <span class="num">'+pct(o.v)+'</span> = '+n2(o.eust)+'</span>');
     L.push('<b>إجمالي الرسوم</b> = الجمارك + ضريبة الاستيراد.<span class="eq">'+n2(o.zoll)+' + '+n2(o.eust)+' = '+n2(o.fees)+'</span>');
-    var tp=n2(o.goodsEUR)+(o.fAdd?' + '+n2(o.fAdd):'')+(o.pOut?' + '+n2(o.pOut):'')+(o.ex?' + '+n2(o.ex):'')+' + '+n2(o.fees);
-    L.push('<b>التكلفة الكاملة</b> = ما تدفعه للبضاعة والنقل والتكاليف الأخرى + الرسوم.<span class="eq">'+tp+' = '+n2(o.total)+'</span>');
+    if(o.inco==='DDP'){L.push('<b>التكلفة الكاملة</b> في DDP = ما تدفعه للبائع فقط، لأن البائع يدفع الرسوم عنك وهي داخلة في سعره.<span class="eq">'+n2(o.total)+'</span>')}
+    else{var tp=n2(o.goodsEUR)+(o.fAdd?' + '+n2(o.fAdd):'')+(o.pOut?' + '+n2(o.pOut):'')+(o.ex?' + '+n2(o.ex):'')+' + '+n2(o.fees);
+    L.push('<b>التكلفة الكاملة</b> = ما تدفعه للبضاعة والنقل والتكاليف الأخرى + الرسوم.<span class="eq">'+tp+' = '+n2(o.total)+'</span>')}
     var head=o.inco?'<p class="hint"><b>شروط التسليم:</b> <span class="de">'+o.inco+'</span> — '+T.m+'</p>':'';
     h.innerHTML=head+'<h3>الحساب خطوة بخطوة</h3><ol><li>'+L.join('</li><li>')+'</li></ol>';
   }
@@ -483,48 +535,55 @@ h1{margin:2px 0 4px;font-weight:900;font-size:clamp(1.5rem,5vw,2.05rem);line-hei
   };
 
   /* ===== طباعة النتيجة ===== */
+  var BRAND='Hekmat-logistics';
   function buildSheet(){
     var o=out,d=new Date(),T=INCO[o.inco]||INCO[''];
     var ds=('0'+d.getDate()).slice(-2)+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+d.getFullYear();
     var g=sel.value!==''?GOODS[+sel.value]:null;
-    function tile(l,v,sm,num){return '<div class="sh-tile"><small>'+l+'</small><b'+(num?' class="num"':'')+'>'+v+'</b>'+(sm?'<em>'+sm+'</em>':'')+'</div>'}
-    var tiles=[];
-    tiles.push(tile('قيمة البضاعة في الفاتورة',o.cur==='USD'?o.g.toLocaleString('en-US')+' $':eur(o.g),'',1));
-    if(o.cur==='USD')tiles.push(tile('سعر الصرف',o.fx+' $ = 1 €','',1));
-    if(o.inco)tiles.push(tile('شروط التسليم (Incoterm)',INCO[o.inco].n.split(' — ')[0]+' — '+INCO[o.inco].n.split(' — ')[1],''));
-    if(T.add)tiles.push(tile(T.al,eur(o.fAdd),'',1));
-    if(T.in)tiles.push(tile('نقل ما بعد الحدود المشمول في الفاتورة',eur(o.pIn),'',1));
-    if(T.out)tiles.push(tile('نقل داخل الاتحاد تدفعه أنت',eur(o.pOut),'',1));
-    if(o.ex)tiles.push(tile('إضافات أخرى للقيمة الجمركية',eur(o.ex),'',1));
-    if(g)tiles.push(tile('نوع البضاعة',g.n,'HS '+fmtHS(g.hs)+' · '+g.de));
-    tiles.push(tile('نسبة الجمارك',pct(o.d),'',1));
-    tiles.push(tile('ضريبة الاستيراد',pct(o.v),'',1));
+    function kv(l,v,sm,num,wide){return '<div class="sh-kv'+(wide?' wide':'')+'"><small>'+l+'</small><b'+(num?' class="num"':'')+'>'+v+(sm?'<em>'+sm+'</em>':'')+'</b></div>'}
+    var kvs=[];
+    kvs.push(kv('قيمة البضاعة في الفاتورة',o.cur==='USD'?o.g.toLocaleString('en-US')+' $':eur(o.g),'',1));
+    if(o.cur==='USD')kvs.push(kv('سعر الصرف',o.fx+' $ = 1 €','',1));
+    kvs.push(kv('شروط التسليم (Incoterm)',o.inco?T.n:'غير محددة',''));
+    if(T.add)kvs.push(kv(T.al,eur(o.fAdd),'',1));
+    if(T.in)kvs.push(kv('نقل ما بعد الحدود المشمول في الفاتورة',eur(o.pIn),'',1));
+    if(T.out)kvs.push(kv('نقل داخل الاتحاد تدفعه أنت',eur(o.pOut),'',1));
+    if(o.ex)kvs.push(kv('إضافات أخرى للقيمة الجمركية',eur(o.ex),'',1));
+    kvs.push(kv('نسبة الجمارك',pct(o.d),'',1));
+    kvs.push(kv('ضريبة الاستيراد',pct(o.v),'',1));
+    if(kvs.length%2)kvs[kvs.length-1]=kvs[kvs.length-1].replace('class="sh-kv"','class="sh-kv wide"');
+    if(g)kvs.push(kv('نوع البضاعة',g.n,'HS '+fmtHS(g.hs)+' · '+g.de,0,1));
     var post=o.pIn+o.pOut;
+    var f2=eur(o.goodsEUR)+(o.fAdd?' + '+eur(o.fAdd):'')+(o.ex?' + '+eur(o.ex):'')+(o.pIn?' − '+eur(o.pIn):'');
     function step(n,t,sm,v,hl){return '<div class="sh-step'+(hl?' hl':'')+'"><span class="n">'+n+'</span><span class="t">'+t+(sm?'<small>'+sm+'</small>':'')+'</span><span class="v num">'+v+'</span></div>'}
     var steps=[
       step(1,'قيمة البضاعة باليورو',o.cur==='USD'?o.g.toLocaleString('en-US')+' $ ÷ '+o.fx:'',eur(o.goodsEUR)),
-      step(2,'القيمة الجمركية (Zollwert)','invoice + freight to border − post-border in price',eur(o.cv)),
+      step(2,'القيمة الجمركية (Zollwert)',f2,eur(o.cv)),
       step(3,'الجمارك (Zoll)',eur(o.cv)+' × '+pct(o.d),eur(o.zoll)),
       step(4,'أساس ضريبة الاستيراد',eur(o.cv)+' + '+eur(o.zoll)+(post?' + '+eur(post):''),eur(o.vatBase)),
       step(5,'ضريبة الاستيراد (EUSt)',eur(o.vatBase)+' × '+pct(o.v),eur(o.eust)),
-      step(6,'إجمالي الرسوم','Zoll + EUSt',eur(o.fees),1)];
-    /* أين تذهب أموالك؟ */
-    var seg=[['البضاعة',o.goodsEUR,'#0B2A5B'],['النقل والتكاليف الأخرى',o.fAdd+o.pOut+o.ex,'#1F5FBF'],['الجمارك',o.zoll,'#F2A900'],['ضريبة الاستيراد',o.eust,'#E8B93C']].filter(function(x){return x[1]>0});
+      step(6,'إجمالي الرسوم',eur(o.zoll)+' + '+eur(o.eust),eur(o.fees),1)];
+    var seg=o.inco==='DDP'?[['البضاعة (صافي تقريبي)',Math.max(0,o.goodsEUR-o.fees),'#0B2A5B'],['الجمارك',o.zoll,'#F2A900'],['ضريبة الاستيراد',o.eust,'#FFD25E']].filter(function(x){return x[1]>0}):[['البضاعة',o.goodsEUR,'#0B2A5B'],['النقل والتكاليف الأخرى',o.fAdd+o.pOut+o.ex,'#1F5FBF'],['الجمارك',o.zoll,'#F2A900'],['ضريبة الاستيراد',o.eust,'#FFD25E']].filter(function(x){return x[1]>0});
     var tot=seg.reduce(function(a,x){return a+x[1]},0)||1;
     var bar=seg.map(function(x){return '<i style="width:'+(x[1]/tot*100).toFixed(2)+'%;background:'+x[2]+'"></i>'}).join('');
-    var leg=seg.map(function(x){return '<span><i style="background:'+x[2]+'"></i><span>'+x[0]+'</span><b class="num">'+eur(x[1])+'</b><span class="num" style="color:#647089">'+(x[1]/tot*100).toFixed(1)+'%</span></span>'}).join('');
+    var leg=seg.map(function(x){return '<span><i style="background:'+x[2]+'"></i><span>'+x[0]+'</span><b class="num">'+eur(x[1])+'</b><span class="num pc">'+(x[1]/tot*100).toFixed(1)+'%</span></span>'}).join('');
     var ratio=o.goodsEUR?(o.fees/o.goodsEUR*100).toFixed(1)+'%':'—';
-    var lv=(o.goodsEUR>0&&o.goodsEUR<=150)?'<div class="sh-note"><b>طرد صغير (150 € أو أقل):</b> يُضاف رسم ثابت 3 € لكل صنف في الطرد (حتى 07-2028)، وقد يُضاف رسم معالجة. وقد لا تنطبق نسبة الجمارك أعلاه.</div>':'';
-    var dd=(o.inco==='DDP')?'<div class="sh-note"><b>DDP:</b> الرسوم المحسوبة يدفعها البائع عادةً وهي مشمولة في سعره، فلا تدفعها أنت مرة ثانية.</div>':'';
+    var notes=[];
+    if(o.goodsEUR>0&&o.goodsEUR<=150)notes.push('<div class="sh-note"><span><b>طرد صغير (150 € أو أقل):</b> يُضاف رسم ثابت 3 € لكل صنف في الطرد (حتى <bdi dir="ltr">07-2028</bdi>)، وقد يُضاف رسم معالجة. وقد لا تنطبق نسبة الجمارك أعلاه.</span></div>');
+    if(o.inco==='DDP')notes.push('<div class="sh-note"><span><b>DDP:</b> الرسوم المحسوبة يدفعها البائع وهي داخلة في سعره، فلا تدفعها أنت مرة ثانية. التكلفة الكاملة = ما تدفعه للبائع.</span></div>');
+    notes.push('<div class="sh-note info"><span><b>تنبيه:</b> النتيجة تقديرية. القيمة الجمركية وفق المادتين 71 و72 من قانون الجمارك الأوروبي (UZK)، وأساس ضريبة الاستيراد وفق § 11 من قانون ضريبة المبيعات (UStG). النسب من قاعدة TARIC الرسمية وتتغير، والتصنيف النهائي وسعر الصرف المعتمد تحددهما الجمارك. المستورد التجاري غالباً يسترد ضريبة الاستيراد كـ Vorsteuer.</span></div>');
     var logo='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg>';
-    $('sheet').innerHTML=
-      '<div class="sh-head"><span class="sh-logo">'+logo+'</span><div class="sh-title"><b>حاسبة تكاليف الاستيراد إلى ألمانيا</b><small>Zoll &amp; EUSt · Einfuhr nach Deutschland</small></div><div class="sh-date"><small>تاريخ الحساب</small><span class="num">'+ds+'</span></div></div>'+
-      '<div class="sh-cards"><div class="c1"><small>إجمالي الرسوم</small><span class="num">'+eur(o.fees)+'</span><em>جمارك + ضريبة استيراد</em></div><div class="c2"><small>التكلفة الكاملة للبضاعة</small><span class="num">'+eur(o.total)+'</span><em>شاملة النقل والرسوم</em></div><div class="c3"><small>الرسوم من قيمة البضاعة</small><span class="num">'+ratio+'</span><em>نسبة تقريبية</em></div></div>'+
+    var wm='';for(var i=0;i<12;i++)wm+='<span>'+BRAND+'</span>';
+    $('sheet').innerHTML='<div class="sh-wm" aria-hidden="true">'+wm+'</div><div class="sh-in">'+
+      '<div class="sh-head"><span class="sh-logo">'+logo+'</span><div class="sh-title"><b>حاسبة تكاليف الاستيراد إلى ألمانيا</b><small>Zoll &amp; EUSt · Einfuhr nach Deutschland</small><span class="sh-brand">'+BRAND+'</span></div><div class="sh-date"><small>تاريخ الحساب</small><span class="num">'+ds+'</span></div></div>'+
+      '<div class="sh-cards"><div class="c1"><span class="ic">€</span><small>إجمالي الرسوم</small><span class="num">'+eur(o.fees)+'</span><em>'+(o.inco==='DDP'?'يدفعها البائع عنك':'جمارك + ضريبة استيراد')+'</em></div><div class="c2"><span class="ic">✓</span><small>التكلفة الكاملة للبضاعة</small><span class="num">'+eur(o.total)+'</span><em>'+(o.inco==='DDP'?'ما تدفعه للبائع (الرسوم داخلة فيه)':'البضاعة + النقل + الرسوم')+'</em></div><div class="c3"><span class="ic">%</span><small>الرسوم من قيمة البضاعة</small><span class="num">'+ratio+'</span><em>نسبة تقريبية</em></div></div>'+
       '<div class="sh-sec"><h4>أين تذهب أموالك؟</h4><div class="sh-bar">'+bar+'</div><div class="sh-leg">'+leg+'</div></div>'+
-      '<div class="sh-sec"><h4>المعطيات</h4><div class="sh-grid">'+tiles.join('')+'</div></div>'+
-      '<div class="sh-sec"><h4>خطوات الحساب</h4><div class="sh-steps">'+steps.join('')+'</div></div>'+lv+dd+
-      '<div class="sh-note"><b>تنبيه:</b> النتيجة تقديرية. القيمة الجمركية تُحسب وفق المادتين 71 و72 من قانون الجمارك الأوروبي، وأساس ضريبة الاستيراد وفق § 11 من قانون ضريبة المبيعات الألماني. نسب الجمارك من قاعدة TARIC الرسمية (Third country duty) وتتغير، فتحقق منها قبل الشراء. التصنيف النهائي للبضاعة وسعر الصرف المعتمد تحددهما الجمارك. المستورد التجاري غالباً يسترد ضريبة الاستيراد كـ Vorsteuer.</div>'+
-      '<div class="sh-foot"><span>المصدر: <span class="num">ec.europa.eu/taxation_customs/dds2/taric</span></span><span>حاسبة الاستيراد · <span class="num">'+ds+'</span></span></div>';
+      '<div class="sh-sec"><h4>المعطيات</h4><div class="sh-two">'+kvs.join('')+'</div></div>'+
+      '<div class="sh-sec"><h4>خطوات الحساب <span>Zollwert → Zoll → EUSt</span></h4><div class="sh-steps">'+steps.join('')+'</div></div>'+
+      '<div class="sh-notes">'+notes.join('')+'</div>'+
+      '<div class="sh-foot"><div class="r1"><span class="br">© '+d.getFullYear()+' '+BRAND+' · حاسبة الاستيراد</span><span>المصدر: <span class="num">ec.europa.eu/taxation_customs/dds2/taric</span> · <span class="num">'+ds+'</span></span></div>'+
+      '<div class="lat">General information, not legal or tax advice. No guarantee — please check with the responsible authorities (Zoll).</div></div>'+
+      '</div>';
   }
   $('prBtn').onclick=function(){
     if(!out.goodsEUR){var b=$('prBtn');b.textContent='اكتب قيمة البضاعة أولاً';setTimeout(function(){b.textContent='طباعة النتيجة'},1800);return}
