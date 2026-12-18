@@ -132,6 +132,7 @@ h1{margin:2px 0 4px;font-weight:900;font-size:clamp(1.5rem,5vw,2.05rem);line-hei
 .how li{margin-bottom:10px}
 .how .eq{direction:ltr;text-align:left;unicode-bidi:isolate;display:block;margin-top:2px;padding:6px 10px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r1);font-size:.85rem;line-height:1.7}
 .how .hint{font-size:.85rem;color:var(--text-muted);margin:0}
+.how .ref{display:block;margin-top:4px;color:var(--text-muted);font-size:.75rem}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .actions .cp{margin-top:0}
 .btn.pr{background:var(--green);color:#fff}
@@ -195,18 +196,37 @@ h1{margin:2px 0 4px;font-weight:900;font-size:clamp(1.5rem,5vw,2.05rem);line-hei
   <div class="field" id="rateBox">
     <label for="fx">سعر الصرف</label>
     <div class="inp"><input id="fx" inputmode="decimal" value="1.17" autocomplete="off"><span>$ = 1 €</span></div>
-    <small>كم دولار يساوي يورو واحد (مثال: 1.17)</small>
+    <small>كم دولار يساوي يورو واحد (مثال: 1.17). الجمارك تستعمل سعراً رسمياً شهرياً من البنك المركزي الأوروبي، وقد يختلف قليلاً عن سعر السوق.</small>
+  </div>
+
+  <div class="field pick">
+    <label for="inco">شروط التسليم Incoterm <span class="opt">(مكتوبة في فاتورة المورّد، مثل FOB أو EXW)</span></label>
+    <select id="inco"></select>
+    <div class="pickmsg" id="incoMsg" aria-live="polite"></div>
+  </div>
+
+  <div class="field" id="boxAdd">
+    <label for="fAdd" id="fAddLbl"></label>
+    <div class="inp"><input id="fAdd" inputmode="decimal" placeholder="0.00" autocomplete="off"><span>€</span></div>
+    <small id="fAddHelp"></small>
+  </div>
+
+  <div class="field" id="boxIn">
+    <label for="pIn">جزء النقل بعد حدود الاتحاد المشمول في فاتورة المورّد</label>
+    <div class="inp"><input id="pIn" inputmode="decimal" placeholder="0.00" autocomplete="off"><span>€</span></div>
+    <small>إن كان البائع يوصّل البضاعة إلى مدينة داخل الاتحاد، فإن جزء الطريق بعد الحدود يُخصم من القيمة الجمركية، ويُضاف إلى أساس ضريبة الاستيراد. أدخل المبلغ كما يظهر في الفاتورة أو عقد النقل. وإن كان عندك مبلغ إجمالي واحد فقط، فدليل المفوضية الأوروبية يقسّمه بنسبة المسافة بين الجزء قبل الحدود والجزء بعدها. احتفظ بما يثبت المبلغ.</small>
+  </div>
+
+  <div class="field" id="boxOut">
+    <label for="pOut">نقل داخل الاتحاد تدفعه أنت بعد الحدود <span class="opt">(Inlandbeförderungskosten)</span></label>
+    <div class="inp"><input id="pOut" inputmode="decimal" placeholder="0.00" autocomplete="off"><span>€</span></div>
+    <small>من الحدود حتى أول وجهة لك في ألمانيا، وغير مشمول في الفاتورة. لا يدخل في الجمارك، لكنه يدخل في أساس ضريبة الاستيراد.</small>
   </div>
 
   <div class="field">
-    <label for="inland">تكاليف النقل الداخلي <span class="opt">(Inlandbeförderungskosten)</span></label>
-    <div class="inp"><input id="inland" inputmode="decimal" placeholder="0.00" autocomplete="off"><span>€</span></div>
-  </div>
-
-  <div class="field">
-    <label for="extra">تكاليف أخرى ضمن أساس الحساب <span class="opt">(اختياري)</span></label>
+    <label for="extra">إضافات أخرى للقيمة الجمركية <span class="opt">(اختياري)</span></label>
     <div class="inp"><input id="extra" inputmode="decimal" placeholder="0.00" autocomplete="off"><span>€</span></div>
-    <small>مثل الشحن الدولي والتأمين، إذا كانت تدخل في القيمة الجمركية</small>
+    <small>مثل إتاوات (حقوق علامة تجارية) أو تغليف تدفعه أنت وهو غير مشمول في الفاتورة.</small>
   </div>
 
   <div class="field pick">
@@ -253,13 +273,15 @@ h1{margin:2px 0 4px;font-weight:900;font-size:clamp(1.5rem,5vw,2.05rem);line-hei
   <div class="how" id="how" role="region" aria-label="شرح الحساب"></div>
   <ol class="steps">
     <li><span class="n">1</span><span class="t">قيمة البضاعة باليورو<small id="f1"></small></span><span class="v num" id="s1">0.00 €</span></li>
-    <li><span class="n">2</span><span class="t">القيمة الجمركية<small>goods + transport + extra</small></span><span class="v num" id="s2">0.00 €</span></li>
+    <li><span class="n">2</span><span class="t">القيمة الجمركية (Zollwert)<small id="f2"></small></span><span class="v num" id="s2">0.00 €</span></li>
     <li><span class="n">3</span><span class="t">الجمارك (Zoll)<small id="f3"></small></span><span class="v num" id="s3">0.00 €</span></li>
-    <li><span class="n">4</span><span class="t">ضريبة الاستيراد (EUSt)<small id="f4"></small></span><span class="v num" id="s4">0.00 €</span></li>
-    <li class="hl"><span class="n">5</span><span class="t">إجمالي الرسوم<small>Zoll + EUSt</small></span><span class="v num" id="s5">0.00 €</span></li>
+    <li><span class="n">4</span><span class="t">أساس ضريبة الاستيراد<small id="f4"></small></span><span class="v num" id="s4">0.00 €</span></li>
+    <li><span class="n">5</span><span class="t">ضريبة الاستيراد (EUSt)<small id="f5"></small></span><span class="v num" id="s5">0.00 €</span></li>
+    <li class="hl"><span class="n">6</span><span class="t">إجمالي الرسوم<small>Zoll + EUSt</small></span><span class="v num" id="s6">0.00 €</span></li>
   </ol>
   <p class="src">مصدر النسب: قاعدة <a href="https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=de" target="_blank" rel="noopener">TARIC</a> الرسمية للمفوضية الأوروبية (Third country duty)، وقد جُمعت قائمة البضائع منها بتاريخ <bdi dir="ltr">17-12-2026</bdi>. النسب تتغير، فتحقق منها في TARIC قبل الشراء. التصنيف النهائي للبضاعة تحدده الجمارك.</p>
   <div class="note warn lv" id="lvNote" role="note"><b>طرد صغير (150 € أو أقل):</b> يُضاف رسم ثابت 3 € لكل صنف في الطرد (حتى <bdi dir="ltr">07-2028</bdi>)، وقد يُضاف رسم معالجة. وقد لا تنطبق نسبة الجمارك أعلاه. تأكد من شركة الشحن قبل الدفع.</div>
+  <div class="note warn lv" id="ddpNote" role="note"><b>DDP:</b> الرسوم المحسوبة هنا يدفعها البائع عادةً وهي مشمولة في سعره، فلا تدفعها أنت مرة ثانية. تظهر هذه الأرقام لتعرف قيمتها التقريبية فقط.</div>
   <div class="actions">
     <button type="button" class="btn ghost cp" id="cpBtn">نسخ النتيجة</button>
     <button type="button" class="btn pr cp" id="prBtn">طباعة النتيجة</button>
@@ -286,28 +308,69 @@ h1{margin:2px 0 4px;font-weight:900;font-size:clamp(1.5rem,5vw,2.05rem);line-hei
   function eur(n){return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'}
   function pct(n){return String(+n.toFixed(2))+'%'}
   var out={};
+  /* ===== شروط التسليم Incoterms 2020 =====
+     add: هل يُسأل عن نقل/تأمين حتى الحدود غير مشمول في الفاتورة؟  in: جزء ما بعد الحدود المشمول في الفاتورة؟  out: نقل ما بعد الحدود تدفعه أنت؟ */
+  var ADD_FULL='نقل وتأمين دولي حتى حدود الاتحاد الأوروبي';
+  var ADD_FULL_H='غير المشمول في فاتورة المورّد: شحن + تأمين + تحميل ومناولة، حتى أول ميناء أو مطار أو منفذ حدودي في الاتحاد. يُضاف إلى القيمة الجمركية.';
+  var ADD_INS='تأمين الشحنة حتى حدود الاتحاد (إن دفعته أنت)';
+  var ADD_INS_H='في هذا المصطلح يدفع البائع الشحن ولا يلزمه التأمين. إن أمّنت أنت على الشحنة فأضف تكلفة التأمين.';
+  var INCO={
+    '':{n:'لا أعرف / غير مكتوب',add:1,in:1,out:1,al:ADD_FULL,ah:ADD_FULL_H,m:'ابحث عنه في فاتورة المورّد، يكون مكتوباً بجانب اسم مدينة أو ميناء مثل FOB Shenzhen. اختياره يوضح لك أي تكاليف تضيف. وبدونه أدخل ما ينطبق عليك من الخانات أدناه.'},
+    EXW:{n:'EXW — تسليم من مصنع البائع',add:1,in:0,out:1,al:ADD_FULL,ah:ADD_FULL_H,m:'تستلم البضاعة من مكان البائع، وكل النقل والتحميل والتأمين عليك. أضف كل تكاليف النقل حتى حدود الاتحاد.'},
+    FCA:{n:'FCA — تسليم لشركة النقل',add:1,in:0,out:1,al:ADD_FULL,ah:ADD_FULL_H,m:'البائع يسلّم البضاعة لشركة النقل التي تحددها، ثم النقل الرئيسي والتأمين عليك.'},
+    FAS:{n:'FAS — بجانب السفينة (بحري)',add:1,in:0,out:1,al:ADD_FULL,ah:ADD_FULL_H,m:'البائع يضع البضاعة بجانب السفينة في ميناء الشحن، والنقل البحري والتأمين عليك.'},
+    FOB:{n:'FOB — على ظهر السفينة (بحري)',add:1,in:0,out:1,al:ADD_FULL,ah:ADD_FULL_H,m:'البائع يحمّل البضاعة على السفينة، والنقل البحري والتأمين عليك. أضف الشحن والتأمين حتى الحدود.'},
+    CFR:{n:'CFR — شحن مدفوع (بحري)',add:1,in:1,out:1,al:ADD_INS,ah:ADD_INS_H,m:'البائع يدفع الشحن البحري حتى ميناء الوصول المسمّى، وليس عليه تأمين.'},
+    CIF:{n:'CIF — شحن وتأمين مدفوعان (بحري)',add:0,in:1,out:1,m:'البائع يدفع الشحن البحري والتأمين حتى ميناء الوصول. لا تضف شيئاً للقيمة الجمركية، إلا إن كان الميناء المسمّى بعد الحدود فأدخل الجزء المشمول بعدها.'},
+    CPT:{n:'CPT — نقل مدفوع',add:1,in:1,out:1,al:ADD_INS,ah:ADD_INS_H,m:'البائع يدفع النقل حتى المكان المسمّى بأي وسيلة، وليس عليه تأمين.'},
+    CIP:{n:'CIP — نقل وتأمين مدفوعان',add:0,in:1,out:1,m:'البائع يدفع النقل والتأمين حتى المكان المسمّى. لا تضف شيئاً، إلا إن كان المكان بعد الحدود فأدخل الجزء المشمول بعدها.'},
+    DAP:{n:'DAP — تسليم في المكان المسمّى',add:0,in:1,out:0,m:'البائع يوصل البضاعة إلى المكان المسمّى جاهزة للتفريغ، والتخليص الجمركي عليك. الفاتورة تشمل نقل ما بعد الحدود، فأدخله لنخصمه من القيمة الجمركية.'},
+    DPU:{n:'DPU — تسليم مع التفريغ',add:0,in:1,out:0,m:'مثل DAP لكن البائع يفرّغ البضاعة أيضاً. أدخل جزء ما بعد الحدود المشمول في الفاتورة.'},
+    DDP:{n:'DDP — تسليم بعد دفع الرسوم',add:0,in:1,out:0,m:'البائع يوصل البضاعة ويتولى الاستيراد ويدفع الجمارك والضريبة، فلا تدفعها أنت عادةً. إن أظهرت الفاتورة الرسوم منفصلة فاكتب قيمة البضاعة بدونها، لأن رسوم الاستيراد لا تدخل في القيمة الجمركية (المادة 72(f)). وإن لم تُظهرها منفصلة فلا يمكن خصمها.'}
+  };
+  var incoSel=$('inco');
+  Object.keys(INCO).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=INCO[k].n;incoSel.appendChild(o)});
+  function applyInco(){
+    var T=INCO[incoSel.value]||INCO[''];
+    $('boxAdd').style.display=T.add?'':'none';
+    $('boxIn').style.display=T.in?'':'none';
+    $('boxOut').style.display=T.out?'':'none';
+    if(T.add){$('fAddLbl').textContent=T.al;$('fAddHelp').textContent=T.ah}
+    $('incoMsg').textContent=T.m;
+  }
+  function sum(a){return a.filter(function(x){return x[1]}).map(function(x){return (x[2]||'')+eur(x[1])}).join(' ')}
   function calc(){
+    var T=INCO[incoSel.value]||INCO[''];
     var g=parse($('goods').value),fx=parse($('fx').value),
-        inl=parse($('inland').value),ex=parse($('extra').value),
+        fAdd=T.add?parse($('fAdd').value):0,
+        pIn=T.in?parse($('pIn').value):0,
+        pOut=T.out?parse($('pOut').value):0,
+        ex=parse($('extra').value),
         d=parse($('duty').value),v=parse($('vat').value);
     var goodsEUR=cur==='EUR'?g:(fx?g/fx:0);
-    var cv=goodsEUR+inl+ex;
+    var cv=Math.max(0,goodsEUR+fAdd+ex-pIn);          /* المادتان 71(1)(e) و72(أ) من UZK */
     var zoll=cv*d/100;
-    var eust=(cv+zoll)*v/100;
+    var vatBase=cv+zoll+pIn+pOut;                      /* § 11 فقرة 1 و3 رقم 3 من UStG */
+    var eust=vatBase*v/100;
     var fees=zoll+eust;
-    var total=goodsEUR+inl+ex+fees;
+    var total=goodsEUR+fAdd+pOut+ex+fees;
     $('f1').textContent=cur==='EUR'?'':(g?g.toLocaleString('en-US')+' $ ÷ '+fx:'');
+    var f2=eur(goodsEUR)+(fAdd?' + '+eur(fAdd):'')+(ex?' + '+eur(ex):'')+(pIn?' − '+eur(pIn):'');
+    $('f2').textContent=goodsEUR&&(fAdd||ex||pIn)?f2:'invoice + freight to border − post-border';
     $('f3').textContent=cv?eur(cv)+' × '+pct(d):'';
-    $('f4').textContent=cv?'('+eur(cv+zoll)+') × '+pct(v):'';
+    $('f4').textContent=cv?eur(cv)+' + '+eur(zoll)+((pIn+pOut)?' + '+eur(pIn+pOut):''):'Zollwert + Zoll + EU transport';
+    $('f5').textContent=cv?eur(vatBase)+' × '+pct(v):'';
     $('s1').textContent=eur(goodsEUR);
     $('s2').textContent=eur(cv);
     $('s3').textContent=eur(zoll);
-    $('s4').textContent=eur(eust);
-    $('s5').textContent=eur(fees);
+    $('s4').textContent=eur(vatBase);
+    $('s5').textContent=eur(eust);
+    $('s6').textContent=eur(fees);
     $('rFees').textContent=eur(fees);
     $('rTotal').textContent=eur(total);
+    $('ddpNote').style.display=(incoSel.value==='DDP'&&goodsEUR>0)?'block':'none';
     $('lvNote').style.display=(goodsEUR>0&&goodsEUR<=150)?'block':'none';
-    out={goodsEUR:goodsEUR,cv:cv,zoll:zoll,eust:eust,fees:fees,total:total,cur:cur,g:g,fx:fx,inl:inl,ex:ex,d:d,v:v};
+    out={goodsEUR:goodsEUR,cv:cv,zoll:zoll,eust:eust,fees:fees,total:total,vatBase:vatBase,cur:cur,g:g,fx:fx,fAdd:fAdd,pIn:pIn,pOut:pOut,ex:ex,d:d,v:v,inco:incoSel.value};
     renderHow();
   }
   function setCur(c){
@@ -321,12 +384,15 @@ h1{margin:2px 0 4px;font-weight:900;font-size:clamp(1.5rem,5vw,2.05rem);line-hei
   }
   $('cUSD').onclick=function(){setCur('USD')};
   $('cEUR').onclick=function(){setCur('EUR')};
-  ['goods','fx','inland','extra','duty','vat'].forEach(function(id){$(id).addEventListener('input',calc)});
+  ['goods','fx','fAdd','pIn','pOut','extra','duty','vat'].forEach(function(id){$(id).addEventListener('input',calc)});
+  incoSel.addEventListener('change',function(){applyInco();calc()});
   $('cpBtn').onclick=function(){
     var t=['حساب الاستيراد إلى ألمانيا',
       'قيمة البضاعة: '+eur(out.goodsEUR),
+      (out.inco?'شروط التسليم: '+out.inco:'شروط التسليم: غير محددة'),
       'القيمة الجمركية: '+eur(out.cv),
       'الجمارك: '+eur(out.zoll),
+      'أساس ضريبة الاستيراد: '+eur(out.vatBase),
       'ضريبة الاستيراد: '+eur(out.eust),
       'إجمالي الرسوم: '+eur(out.fees),
       'التكلفة الكاملة: '+eur(out.total)].join('\n');
@@ -360,17 +426,22 @@ h1{margin:2px 0 4px;font-weight:900;font-size:clamp(1.5rem,5vw,2.05rem);line-hei
   function n2(x){return '<span class="num">'+eur(x)+'</span>'}
   function renderHow(){
     var h=$('how');if(!h||!h.classList.contains('open'))return;
-    var o=out;
+    var o=out,T=INCO[o.inco]||INCO[''];
     if(!o.goodsEUR){h.innerHTML='<p class="hint">اكتب قيمة البضاعة أعلاه لتظهر لك الخطوات بأرقامك أنت.</p>';return}
     var L=[];
     if(o.cur==='USD')L.push('<b>نحوّل الدولار إلى يورو.</b> نقسم قيمة البضاعة على سعر الصرف.<span class="eq"><span class="num">'+o.g.toLocaleString('en-US')+' $ ÷ '+o.fx+'</span> = '+n2(o.goodsEUR)+'</span>');
-    else L.push('<b>قيمة البضاعة</b> مكتوبة باليورو أصلاً، فنأخذها كما هي: '+n2(o.goodsEUR)+'.');
-    L.push('<b>نحسب القيمة الجمركية.</b> هي الأساس الذي تُحسب عليه الرسوم: سعر البضاعة + النقل الداخلي + أي تكاليف أخرى تدخل فيها.<span class="eq">'+n2(o.goodsEUR)+' + '+n2(o.inl)+' + '+n2(o.ex)+' = '+n2(o.cv)+'</span>');
+    else L.push('<b>قيمة البضاعة</b> في الفاتورة مكتوبة باليورو، فنأخذها كما هي: '+n2(o.goodsEUR)+'.');
+    var parts=n2(o.goodsEUR)+(o.fAdd?' + '+n2(o.fAdd):'')+(o.ex?' + '+n2(o.ex):'')+(o.pIn?' − '+n2(o.pIn):'');
+    L.push('<b>نحسب القيمة الجمركية.</b> هي الأساس الذي تُحسب عليه الجمارك: سعر الفاتورة + نقل وتأمين وتحميل حتى حدود الاتحاد (إن لم يكن مشمولاً في السعر) + الإضافات الأخرى. ونخصم نقل ما بعد الحدود إن كان مشمولاً في السعر.<span class="eq">'+parts+' = '+n2(o.cv)+'</span><small class="ref">المرجع: المادتان 71 و72 من قانون الجمارك الأوروبي (UZK)</small>');
     L.push('<b>نحسب الجمارك (Zoll).</b> نضرب القيمة الجمركية في نسبة الجمارك، وهي <span class="num">'+pct(o.d)+'</span>.<span class="eq">'+n2(o.cv)+' × <span class="num">'+pct(o.d)+'</span> = '+n2(o.zoll)+'</span>');
-    L.push('<b>نحسب ضريبة الاستيراد (EUSt).</b> تُحسب على القيمة الجمركية <u>مع</u> الجمارك معاً، أي نجمعهما أولاً ثم نضرب في <span class="num">'+pct(o.v)+'</span>.<span class="eq">('+n2(o.cv)+' + '+n2(o.zoll)+') × <span class="num">'+pct(o.v)+'</span> = '+n2(o.eust)+'</span>');
+    var post=o.pIn+o.pOut;
+    L.push('<b>نحسب أساس ضريبة الاستيراد.</b> هو القيمة الجمركية + الجمارك + تكاليف النقل داخل الاتحاد حتى أول وجهة لك'+(post?'':' (لا يوجد هنا)')+'.<span class="eq">'+n2(o.cv)+' + '+n2(o.zoll)+(post?' + '+n2(post):'')+' = '+n2(o.vatBase)+'</span><small class="ref">المرجع: § 11 من قانون ضريبة المبيعات الألماني (UStG)</small>');
+    L.push('<b>نحسب ضريبة الاستيراد (EUSt).</b> نضرب الأساس في <span class="num">'+pct(o.v)+'</span>.<span class="eq">'+n2(o.vatBase)+' × <span class="num">'+pct(o.v)+'</span> = '+n2(o.eust)+'</span>');
     L.push('<b>إجمالي الرسوم</b> = الجمارك + ضريبة الاستيراد.<span class="eq">'+n2(o.zoll)+' + '+n2(o.eust)+' = '+n2(o.fees)+'</span>');
-    L.push('<b>التكلفة الكاملة</b> = ما دفعته للبضاعة والنقل والتكاليف الأخرى + الرسوم.<span class="eq">'+n2(o.cv)+' + '+n2(o.fees)+' = '+n2(o.total)+'</span>');
-    h.innerHTML='<h3>الحساب خطوة بخطوة</h3><ol><li>'+L.join('</li><li>')+'</li></ol>';
+    var tp=n2(o.goodsEUR)+(o.fAdd?' + '+n2(o.fAdd):'')+(o.pOut?' + '+n2(o.pOut):'')+(o.ex?' + '+n2(o.ex):'')+' + '+n2(o.fees);
+    L.push('<b>التكلفة الكاملة</b> = ما تدفعه للبضاعة والنقل والتكاليف الأخرى + الرسوم.<span class="eq">'+tp+' = '+n2(o.total)+'</span>');
+    var head=o.inco?'<p class="hint"><b>شروط التسليم:</b> <span class="de">'+o.inco+'</span> — '+T.m+'</p>':'';
+    h.innerHTML=head+'<h3>الحساب خطوة بخطوة</h3><ol><li>'+L.join('</li><li>')+'</li></ol>';
   }
   $('howBtn').onclick=function(){
     var h=$('how'),open=!h.classList.contains('open');
@@ -382,23 +453,28 @@ h1{margin:2px 0 4px;font-weight:900;font-size:clamp(1.5rem,5vw,2.05rem);line-hei
 
   /* ===== طباعة النتيجة ===== */
   function buildSheet(){
-    var o=out,d=new Date();
+    var o=out,d=new Date(),T=INCO[o.inco]||INCO[''];
     var ds=('0'+d.getDate()).slice(-2)+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+d.getFullYear();
     var g=sel.value!==''?GOODS[+sel.value]:null;
     function row(t,sm,v){return '<tr><td>'+t+(sm?'<small>'+sm+'</small>':'')+'</td><td>'+v+'</td></tr>'}
     var inRows=[];
-    inRows.push(row('قيمة البضاعة','',o.cur==='USD'?o.g.toLocaleString('en-US')+' $':eur(o.g)));
+    inRows.push(row('قيمة البضاعة في الفاتورة','',o.cur==='USD'?o.g.toLocaleString('en-US')+' $':eur(o.g)));
     if(o.cur==='USD')inRows.push(row('سعر الصرف','',o.fx+' $ = 1 €'));
-    inRows.push(row('تكاليف النقل الداخلي','',eur(o.inl)));
-    inRows.push(row('تكاليف أخرى ضمن أساس الحساب','',eur(o.ex)));
+    if(o.inco)inRows.push(row('شروط التسليم','',o.inco));
+    if(T.add)inRows.push(row(T.al,'',eur(o.fAdd)));
+    if(T.in)inRows.push(row('جزء النقل بعد الحدود المشمول في الفاتورة','',eur(o.pIn)));
+    if(T.out)inRows.push(row('نقل داخل الاتحاد تدفعه أنت (بعد الحدود)','',eur(o.pOut)));
+    if(o.ex)inRows.push(row('إضافات أخرى للقيمة الجمركية','',eur(o.ex)));
     if(g)inRows.push(row('نوع البضاعة','HS '+fmtHS(g.hs)+' · '+g.de,'<span class="ar">'+g.n+'</span>'));
     inRows.push(row('نسبة الجمارك','',pct(o.d)));
     inRows.push(row('ضريبة الاستيراد','',pct(o.v)));
+    var post=o.pIn+o.pOut;
     var st=[
       row('قيمة البضاعة باليورو',o.cur==='USD'?o.g.toLocaleString('en-US')+' $ ÷ '+o.fx:'',eur(o.goodsEUR)),
-      row('القيمة الجمركية','goods + transport + extra',eur(o.cv)),
+      row('القيمة الجمركية (Zollwert)','invoice + freight to border − post-border in price',eur(o.cv)),
       row('الجمارك (Zoll)',eur(o.cv)+' × '+pct(o.d),eur(o.zoll)),
-      row('ضريبة الاستيراد (EUSt)','('+eur(o.cv+o.zoll)+') × '+pct(o.v),eur(o.eust)),
+      row('أساس ضريبة الاستيراد',eur(o.cv)+' + '+eur(o.zoll)+(post?' + '+eur(post):''),eur(o.vatBase)),
+      row('ضريبة الاستيراد (EUSt)',eur(o.vatBase)+' × '+pct(o.v),eur(o.eust)),
       '<tr class="t"><td>إجمالي الرسوم<small>Zoll + EUSt</small></td><td>'+eur(o.fees)+'</td></tr>'];
     var lv=(o.goodsEUR>0&&o.goodsEUR<=150)?'<div class="sh-note"><b>طرد صغير (150 € أو أقل):</b> يُضاف رسم ثابت 3 € لكل صنف في الطرد (حتى 07-2028)، وقد يُضاف رسم معالجة. وقد لا تنطبق نسبة الجمارك أعلاه.</div>':'';
     $('sheet').innerHTML=
@@ -406,13 +482,14 @@ h1{margin:2px 0 4px;font-weight:900;font-size:clamp(1.5rem,5vw,2.05rem);line-hei
       '<div class="sh-big"><div><small>إجمالي الرسوم</small><span class="num">'+eur(o.fees)+'</span></div><div class="tot"><small>التكلفة الكاملة للبضاعة</small><span class="num">'+eur(o.total)+'</span></div></div>'+
       '<div class="sh-sec"><h4>المعطيات</h4><table class="sh-table">'+inRows.join('')+'</table></div>'+
       '<div class="sh-sec"><h4>خطوات الحساب</h4><table class="sh-table">'+st.join('')+'</table></div>'+lv+
-      '<div class="sh-note">النتيجة تقديرية. نسب الجمارك مأخوذة من قاعدة TARIC الرسمية للمفوضية الأوروبية (Third country duty) وتتغير، فتحقق منها قبل الشراء. التصنيف النهائي للبضاعة تحدده الجمارك. إذا كنت مستورداً بصفة تجارية فغالباً تسترد ضريبة الاستيراد كـ Vorsteuer.</div>'+
+      '<div class="sh-note">النتيجة تقديرية. القيمة الجمركية تُحسب وفق المادتين 71 و72 من قانون الجمارك الأوروبي، وأساس ضريبة الاستيراد وفق § 11 من قانون ضريبة المبيعات الألماني. نسب الجمارك مأخوذة من قاعدة TARIC الرسمية للمفوضية الأوروبية (Third country duty) وتتغير، فتحقق منها قبل الشراء. التصنيف النهائي للبضاعة وسعر الصرف المعتمد تحددهما الجمارك. إذا كنت مستورداً بصفة تجارية فغالباً تسترد ضريبة الاستيراد كـ Vorsteuer.</div>'+
       '<div class="sh-foot">ec.europa.eu/taxation_customs/dds2/taric</div>';
   }
   $('prBtn').onclick=function(){
     if(!out.goodsEUR){var b=$('prBtn');b.textContent='اكتب قيمة البضاعة أولاً';setTimeout(function(){b.textContent='طباعة النتيجة'},1800);return}
     buildSheet();window.print();
   };
+  applyInco();
   calc();
 })();
 </script>
