@@ -56,6 +56,18 @@ main{max-width:620px;margin:-34px auto 40px;padding:0 14px}
 .steps .hl .n{background:var(--orange)}
 .cp{width:100%;margin-top:6px;border:2px solid var(--green);background:#fff;color:var(--green);font:inherit;font-weight:900;padding:11px;border-radius:12px;cursor:pointer}
 .cp:hover{background:var(--green-soft)}
+.pick select{width:100%;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:11px 12px;font:inherit;font-size:15px;font-weight:700;color:var(--ink)}
+.pick select:focus{outline:0;border-color:var(--green)}
+.pickmsg{font-size:13px;margin-top:6px;color:var(--green);font-weight:700;min-height:20px}
+.pickmsg .de{color:var(--muted);font-weight:500;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.taric{display:block;text-align:center;text-decoration:none;background:var(--yellow);color:var(--ink);font-weight:900;padding:11px;border-radius:12px;margin:2px 0 10px}
+.guide{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:14px;background:var(--green-soft)}
+.guide summary{cursor:pointer;font-weight:900;color:var(--green)}
+.guide ol{margin:10px 0 4px;padding-inline-start:20px;font-size:14px}
+.guide li{margin-bottom:6px}
+.guide p{font-size:13px;color:var(--muted);margin:6px 0 0}
+.src{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+.src a{color:var(--green);font-weight:700}
 .note{font-size:13.5px;color:var(--muted);margin:0}
 .note b{color:var(--ink)}
 </style>
@@ -97,6 +109,12 @@ main{max-width:620px;margin:-34px auto 40px;padding:0 14px}
     <small>مثل الشحن الدولي والتأمين، إذا كانت تدخل في القيمة الجمركية</small>
   </div>
 
+  <div class="field pick">
+    <label for="goodsType">نوع البضاعة <span class="opt">(اختياري، يعبّئ نسبة الجمارك)</span></label>
+    <select id="goodsType"><option value="">— اختر من القائمة أو اكتب النسبة يدوياً —</option></select>
+    <div class="pickmsg" id="pickMsg" aria-live="polite"></div>
+  </div>
+
   <div class="row2">
     <div class="field">
       <label for="duty">نسبة الجمارك</label>
@@ -107,6 +125,16 @@ main{max-width:620px;margin:-34px auto 40px;padding:0 14px}
       <div class="inp"><input id="vat" inputmode="decimal" value="19" autocomplete="off"><span>%</span></div>
     </div>
   </div>
+  <a class="taric" id="taricBtn" target="_blank" rel="noopener" href="https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=de">بضاعتك مو بالقائمة؟ اعرف نسبتها من TARIC الرسمي ↗</a>
+  <details class="guide">
+    <summary>كيف أجد النسبة في TARIC؟ (3 خطوات)</summary>
+    <ol>
+      <li>اكتب رمز HS (<b>8 أرقام على الأقل</b>، والأفضل 10) في خانة رمز البضاعة (Warencode) واضغط بحث. تجد الرمز في فاتورة المورّد أو اسأله عنه.</li>
+      <li>ابحث عن سطر <b>Third country duty</b> (بالألمانية Drittlandszollsatz).</li>
+      <li>انسخ النسبة المكتوبة بجانبه وضعها في خانة "نسبة الجمارك".</li>
+    </ol>
+    <p>إذا ظهر أكثر من سطر، اختر البند الذي يطابق بضاعتك. وإذا كان الرسم غير نسبة مئوية (مثل يورو لكل 100 كغ) فالحاسبة لا تدعمه.</p>
+  </details>
   <button type="button" class="ex" id="exBtn">جرّب المثال (5,518.96 €)</button>
 </section>
 
@@ -127,6 +155,7 @@ main{max-width:620px;margin:-34px auto 40px;padding:0 14px}
     <li><span class="n">4</span><span class="t">ضريبة الاستيراد (EUSt)<small id="f4"></small></span><span class="v num" id="s4">0.00 €</span></li>
     <li class="hl"><span class="n">5</span><span class="t">إجمالي الرسوم<small>Zoll + EUSt</small></span><span class="v num" id="s5">0.00 €</span></li>
   </ol>
+  <p class="src">مصدر النسب: قاعدة <a href="https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=de" target="_blank" rel="noopener">TARIC</a> الرسمية للمفوضية الأوروبية (Third country duty)، وقد جُمعت قائمة البضائع منها بتاريخ 17-12-2026. النسب تتغير، فتحقق منها في TARIC قبل الشراء. التصنيف النهائي للبضاعة تحدده الجمارك.</p>
   <button type="button" class="cp" id="cpBtn">نسخ النتيجة</button>
 </section>
 
@@ -200,6 +229,26 @@ main{max-width:620px;margin:-34px auto 40px;padding:0 14px}
     try{navigator.clipboard.writeText(t).then(function(){done('تم النسخ ✓')},function(){done('تعذّر النسخ')})}
     catch(e){done('تعذّر النسخ')}
   };
+
+  /* ===== قائمة البضائع: رموز ونسب Third country duty من TARIC بتاريخ 17-12-2026 ===== */
+  var GOODS=[{"g":"ملابس","n":"تيشيرت قطن","de":"T-Shirt aus Baumwolle","hs":"6109100000","r":12.0},{"g":"ملابس","n":"هودي / كنزة قطن","de":"Pullover, Sweatshirt aus Baumwolle","hs":"6110209100","r":12.0},{"g":"ملابس","n":"بنطلون رجالي قطن","de":"Herrenhose aus Baumwolle","hs":"6203423100","r":12.0},{"g":"ملابس","n":"فستان نسائي (ألياف صناعية)","de":"Damenkleid aus synthetischen Fasern","hs":"6204430000","r":12.0},{"g":"ملابس","n":"قميص رجالي قطن","de":"Herrenhemd aus Baumwolle","hs":"6205200000","r":12.0},{"g":"ملابس","n":"ملابس داخلية رجالية قطن","de":"Herrenunterhose aus Baumwolle","hs":"6107110000","r":12.0},{"g":"ملابس","n":"ملابس داخلية نسائية قطن","de":"Damenslip aus Baumwolle","hs":"6108210000","r":12.0},{"g":"ملابس","n":"جوارب قطن","de":"Socken aus Baumwolle","hs":"6115950000","r":12.0},{"g":"ملابس","n":"ترنج رياضي قطن","de":"Trainingsanzug aus Baumwolle","hs":"6112110000","r":12.0},{"g":"ملابس","n":"أوشحة وكوفيات","de":"Schals, Tücher","hs":"6117100000","r":12.0},{"g":"منسوجات منزلية","n":"مناشف","de":"Handtücher aus Baumwolle","hs":"6302600000","r":12.0},{"g":"منسوجات منزلية","n":"أطقم سرير (شراشف)","de":"Bettwäsche aus Baumwolle","hs":"6302310000","r":12.0},{"g":"منسوجات منزلية","n":"سجاد يدوي صوف","de":"Teppiche, handgeknüpft, Wolle","hs":"5701109000","r":8.0},{"g":"أحذية","n":"حذاء رياضي","de":"Sportschuhe","hs":"6404110000","r":16.9},{"g":"أحذية","n":"حذاء جلد","de":"Schuhe mit Oberteil aus Leder","hs":"6403990000","r":8.0},{"g":"حقائب","n":"حقيبة يد جلد","de":"Handtasche aus Leder","hs":"4202210000","r":3.0},{"g":"حقائب","n":"حقيبة يد بلاستيك","de":"Handtasche aus Kunststoff","hs":"4202221000","r":9.7},{"g":"حقائب","n":"حقيبة ظهر / سفر","de":"Rucksack, Reisetasche","hs":"4202920000","r":9.7},{"g":"إلكترونيات","n":"هاتف ذكي","de":"Smartphone","hs":"8517130000","r":0.0},{"g":"إلكترونيات","n":"لابتوب / تابلت","de":"Laptop, Tablet","hs":"8471300000","r":0.0},{"g":"إلكترونيات","n":"سماعات رأس","de":"Kopfhörer","hs":"8518300000","r":0.0},{"g":"إلكترونيات","n":"سماعة / مكبر صوت","de":"Lautsprecher","hs":"8518210000","r":0.0},{"g":"إلكترونيات","n":"مجفف شعر","de":"Haartrockner","hs":"8516310000","r":2.7},{"g":"إلكترونيات","n":"إضاءة LED","de":"LED-Leuchten","hs":"9405420000","r":3.7},{"g":"إلكترونيات","n":"ألواح شمسية","de":"Solarmodule","hs":"8541430000","r":0.0},{"g":"إلكترونيات","n":"دراجة كهربائية","de":"Elektrofahrrad","hs":"8711601000","r":6.0},{"g":"تجميل","n":"عطور","de":"Parfüm, Eau de Toilette","hs":"3303009000","r":0.0},{"g":"تجميل","n":"مستحضرات عناية بالبشرة","de":"Hautpflegemittel","hs":"3304990000","r":0.0},{"g":"تجميل","n":"شامبو","de":"Shampoo","hs":"3305100000","r":0.0},{"g":"تجميل","n":"صابون","de":"Seife","hs":"3401110000","r":0.0},{"g":"غذاء","n":"تمر","de":"Datteln","hs":"0804100000","r":7.7},{"g":"غذاء","n":"فستق","de":"Pistazien","hs":"0802510000","r":1.6},{"g":"غذاء","n":"خلطات بهارات","de":"Gewürzmischungen","hs":"0910910000","r":0.0},{"g":"غذاء","n":"شاي أخضر","de":"Grüner Tee","hs":"0902100000","r":3.2},{"g":"متفرقات","n":"ألعاب أطفال","de":"Spielzeug","hs":"9503007000","r":4.7},{"g":"متفرقات","n":"أثاث خشبي","de":"Holzmöbel","hs":"9403600000","r":0.0},{"g":"متفرقات","n":"إطارات سيارات","de":"Autoreifen","hs":"4011100000","r":4.5},{"g":"متفرقات","n":"نظارات شمسية","de":"Sonnenbrillen","hs":"9004100000","r":2.9},{"g":"متفرقات","n":"إكسسوارات (حلي تقليدية)","de":"Modeschmuck","hs":"7117190000","r":4.0},{"g":"متفرقات","n":"ساعات يد","de":"Armbanduhren","hs":"9102110000","r":4.5}];
+  function fmtHS(c){return c.slice(0,4)+' '+c.slice(4,6)+' '+c.slice(6,8)+(c.slice(8)!=='00'?' '+c.slice(8):'')}
+  var sel=$('goodsType'),groups={};
+  GOODS.forEach(function(g,i){
+    var og=groups[g.g];
+    if(!og){og=groups[g.g]=document.createElement('optgroup');og.label=g.g;sel.appendChild(og)}
+    var o=document.createElement('option');o.value=i;o.textContent=g.n+' — '+g.r+'%';og.appendChild(o);
+  });
+  sel.addEventListener('change',function(){
+    var m=$('pickMsg');
+    if(sel.value===''){m.innerHTML='';return}
+    var g=GOODS[+sel.value];
+    $('duty').value=String(g.r);calc();
+    m.innerHTML='رمز HS: <span class="num">'+fmtHS(g.hs)+'</span> · <span class="de">'+g.de+'</span><br>الجمارك '+g.r+'% (TARIC). تأكد أن بضاعتك تطابق هذا البند.';
+  });
+  $('duty').addEventListener('input',function(){
+    if(sel.value!==''&&parse($('duty').value)!==GOODS[+sel.value].r){sel.value='';$('pickMsg').innerHTML=''}
+  });
   calc();
 })();
 </script>
