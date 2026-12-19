@@ -209,7 +209,7 @@ hoef:[
 };
 
 const SATZ_TOTAL = Object.keys(SAETZE).reduce((n,k)=>n+SAETZE[k].length,0);
-const SATZ_SRC = ['المحتوى اللغوي أصلي من '+ (typeof BRAND!=='undefined'? BRAND.name : 'Hekmat-logistics') +' — صيغ ألمانية معتادة في الاستخدام اليومي والمهني.'];
+const SATZ_SRC = ['المحتوى اللغوي مبني على مصادر رسمية، بصياغتنا — صيغ ألمانية معتادة في الاستخدام اليومي والمهني.'];
 
 function stState(){ if(!S.st) S.st = { pick:{} }; if(!S.st.pick) S.st.pick={}; return S.st; }
 function stKey(c,i){ return c+'_'+i; }

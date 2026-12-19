@@ -163,7 +163,7 @@ function glResolve(onlyPicked){
   if(onlyPicked && !cats.length){ toast('لم تحدد أي مصطلح — سنستخدم الظاهر'); cats = glExport(false); }
   return cats;
 }
-const GL_SRC = ['المعجم المهني — محتوى أصلي من Hekmat-logistics (مصطلحات مهنية عربي/ألماني).'];
+const GL_SRC = ['المعجم المهني — مبني على مصادر رسمية، بصياغتنا (مصطلحات مهنية عربي/ألماني).'];
 async function glDocx(onlyPicked){
   const cats = glResolve(onlyPicked), n = cats.reduce((x,c)=>x+c.w.length,0), P=[];
   cats.forEach(c=>{
