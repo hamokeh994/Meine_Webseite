@@ -182,6 +182,26 @@ function abrAfter(){
   KB.find(k=>k.id==='after').body = strip(abrAfter);
 })();
 
+/* money section of the handbook: the aid during training is for people who live in Germany.
+   Outside Germany (answer from the home page) the section shows a short explanation instead of the list. Print and Word use the same text. */
+(function(){
+  const k = KB.find(x=>x.id==='money'); if(!k) return;
+  const inBody = k.body;
+  Object.defineProperty(k, 'body', { configurable:true, get:function(){
+    if(typeof flowLoc!=='function' || flowLoc()!=='out') return inBody;
+    const T = (ar,de,en) => typeof ufT==='function' ? ufT(ar,de,en) : ar;
+    return '<div class="note info"><div>'+T(
+      '<b>المساعدات المالية أثناء التدريب مخصصة لمن يعيش في ألمانيا.</b> وأنت هلق خارج ألمانيا، فما فيك تقدّم عليها من برّا. لهيك ما عرضنا لك قائمتها هون.',
+      '<b>Die finanziellen Hilfen während der Ausbildung gibt es für Menschen, die in Deutschland leben.</b> Du bist gerade außerhalb von Deutschland und kannst sie von dort nicht beantragen. Deshalb zeigen wir dir die Liste hier nicht.',
+      '<b>Financial aid during training is for people who live in Germany.</b> You are outside Germany right now, so you cannot apply for it from there. That is why we do not show the list here.')+'</div></div>'+
+      '<p class="small" style="margin-top:12px; line-height:1.95">'+T(
+      'لإثبات تأمين معيشتك لتأشيرة التدريب راجع قسم «الأوراق المطلوبة» (جدول المبالغ المطلوبة).',
+      'Für den Nachweis deiner Lebenshaltungskosten beim Ausbildungsvisum schau in den Abschnitt «Nötige Papiere» (Tabelle mit den Beträgen).',
+      'To prove how you will pay for living costs for the training visa, see the section «Required papers» (table of amounts).')+'</p>'+
+      '<div class="row" style="margin-top:10px"><button class="btn soft sm" onclick="flowSetLoc(\'in\')">'+T('أنا أعيش في ألمانيا','Ich lebe in Deutschland','I live in Germany')+'</button></div>';
+  }});
+})();
+
 /* ---------------- sources ---------------- */
 function abrSources(){
   const src = (n,ar,d,u,extra)=>'<article class="entity"><div class="body"><div class="orgrow">'+(typeof obBadge==='function'?obBadge(n):'')+'<h3>'+esc(n)+'</h3></div><div class="small muted">'+esc(ar)+'</div>'+
@@ -338,7 +358,7 @@ SCREENS.kb = function(){
   h += printBar('kbPrint()','kbDocx()','اطبع الدليل كاملًا / احفظ PDF');
   h += '<div class="note info">'+ic('info',18)+'<div>المصدر: '+esc(KB_SRC)+'. الأرقام والشروط القانونية فيه تخص وقت إعداده — راجع المصادر الرسمية قبل أي قرار.</div></div>';
   KB_SECS.forEach((s,i)=>{
-    h += '<section class="kbsec" id="kbs_'+s[0]+'"><div class="kbsechead"><span class="phno">'+(i+1)+'</span><div><h2>'+esc(s[1])+'</h2><p class="small muted">'+esc(s[3])+'</p></div></div>';
+    h += '<section class="kbsec" id="kbs_'+s[0]+'"><div class="kbsechead"><span class="phno">'+(i+1)+'</span><div><h2>'+esc(s[1])+'</h2><p class="small muted">'+esc(s[0]==='money' && typeof flowLoc==='function' && flowLoc()==='out' && typeof ufT==='function' ? ufT('المساعدات المالية أثناء التدريب لمن يعيش في ألمانيا.','Finanzielle Hilfen während der Ausbildung für Menschen, die in Deutschland leben.','Financial aid during training for people who live in Germany.') : s[3])+'</p></div></div>';
     s[4].forEach((id,j)=>{ const k = KB.find(x=>x.id===id); if(k) h += '<details class="acc" '+(j===0?'open':'')+'><summary>'+esc(k.t)+'</summary><div class="body">'+k.body+'</div></details>'; });
     if(s[0]==='home') h += '<div class="row" style="margin-top:8px"><button class="btn soft sm" onclick="go(\'wohnen\')">دليل السكن والـWG</button><button class="btn soft sm" onclick="go(\'arrival\')">بعد الوصول — التسجيل</button></div>';
     if(s[0]==='docs') h += '<div class="row" style="margin-top:8px"><button class="btn soft sm" onclick="go(\'abroad\')">قائمة أوراقك</button><button class="btn soft sm" onclick="go(\'visa\')">أنواع التأشيرات</button></div>';

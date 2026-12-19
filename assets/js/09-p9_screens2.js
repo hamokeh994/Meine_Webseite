@@ -323,7 +323,7 @@ SCREENS.abroad = function(){
 /* ================= المصادر ================= */
 SCREENS.sources = function(){
   let h = pageHead('المصادر الرسمية','كل رابط هنا فُتح وتم التحقق منه بتاريخ '+CHECKED+'. إذا تغيّر أي منها لاحقًا، ابحث عن اسم الجهة مباشرة — الأسماء لا تتغير، الروابط أحيانًا تتغير.','Quellen');
-  h += '<div class="wrap stack" style="padding-bottom:30px">'+printBar('srcPrint()','srcDocx()','اطبع قائمة المصادر / احفظ PDF')+SOURCES.map(s=>srcCard(s.id)).join('')+
+  h += '<div class="wrap stack" style="padding-bottom:30px">'+printBar('srcPrint()','srcDocx()','اطبع قائمة المصادر / احفظ PDF')+SOURCES.filter(s=>!(s.id==='bab' && typeof flowLoc==='function' && flowLoc()==='out')).map(s=>srcCard(s.id)).join('')+
     '<div class="note info">'+ic('info',18)+'<div>معلومات هذه المنصة العامة عن التدريب المهني والتأشيرة والدعم المالي مأخوذة من: '+esc(KB_SRC)+'. عند أي تعارض بين ما تقرأه هنا وبين المصدر الرسمي، المصدر الرسمي الأحدث هو الصحيح.</div></div></div>';
   return h;
 };
