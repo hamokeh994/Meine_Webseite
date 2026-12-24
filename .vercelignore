@@ -3,3 +3,4 @@ build.sh
 README.md
 dist
 .claude
+incoterms/make-pdf.sh

@@ -1,0 +1,52 @@
+/* الإضافات الاختيارية: المقارنة، الأرقام، الطائرة والشاحنة، المشاركة.
+   لإزالتها كلها: احذف سطري extras.css و extras.js من index.html */
+.xt{margin-top:28px}
+.xt>p{font-weight:800;margin-bottom:10px}
+.xb{display:flex;flex-wrap:wrap;gap:12px}
+.xb .btn[aria-expanded=true]{background:var(--K);color:var(--W)}
+.xp{margin-top:18px;border:var(--b);border-radius:var(--r);background:var(--W);padding:22px}
+.xp[hidden]{display:none}
+.xp>h3{font-size:1.4rem}
+.xp .lab{font-weight:800;margin:14px 0 0}
+.xp .pill[aria-pressed=true]{box-shadow:0 0 0 3px var(--W),0 0 0 6px var(--K)}
+.xp .codes{gap:12px}
+.pill:disabled{opacity:.4;cursor:not-allowed;text-decoration:none}
+.vs{display:grid;gap:22px;margin-top:24px}
+.vs .code{display:inline-block;font-size:2.4rem;line-height:1;padding:9px 18px;border:var(--b);border-radius:14px}
+.vs .simple{font-weight:700;margin:10px 0 14px}
+.ln{display:grid;grid-template-columns:66px repeat(10,1fr);border:var(--b);border-radius:10px;overflow:hidden}
+.ln>*{border-inline-start:2px solid var(--K);height:28px;display:grid;place-items:center;font-size:.85rem;font-weight:800;line-height:1}
+.ln>:nth-child(11n+1){border-inline-start:0}.ln>:nth-child(n+12){border-top:2px solid var(--K)}
+.ln .df{box-shadow:inset 0 0 0 4px var(--W)}
+.diff{margin-top:22px;border:var(--b);border-radius:14px;background:var(--YL);padding:16px 20px}
+.diff ul{padding-inline-start:1.2em}.diff li+li{margin-top:6px}
+@media(min-width:860px){.vs{grid-template-columns:1fr 1fr;gap:34px}}
+.bill{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:22px}
+.bill table{table-layout:auto;border:var(--b)}
+.bill td{height:38px;padding:3px 12px;text-align:start;line-height:1.45}.bill tr:first-child td{border-top:0}.bill tr>:first-child{width:auto}
+.bill .n{font:800 .95rem 'JetBrains Mono',monospace;direction:ltr;text-align:right;white-space:nowrap}
+.tag{display:inline-block;border:2px solid var(--K);border-radius:8px;padding:0 10px;font-weight:800;font-size:.92rem}.tag.S,.sb .S{color:var(--W)}
+.sb{display:flex;height:44px;border:var(--b);border-radius:12px;overflow:hidden;margin:8px 0 14px}
+.sb i{transition:flex-grow .5s;display:grid;place-items:center;font:800 .95rem Cairo;min-width:0;overflow:hidden;white-space:nowrap}
+.sum{display:grid;gap:12px}
+.sum>div{border:var(--b);border-radius:14px;padding:10px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 14px;font-weight:800;line-height:1.5}
+.sum span:first-child{flex:1 1 9rem}
+.sum .n{font:800 1.3rem 'JetBrains Mono',monospace;direction:ltr;white-space:nowrap}
+.sum .t{background:var(--K);color:var(--W)}
+.sum small{display:block;font-weight:600;font-size:.92rem}
+.idea{margin-top:14px}
+@media(min-width:860px){.bill{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px}}
+@media(max-width:560px){.xp{padding:18px 14px}.bill td{padding:3px 8px;font-size:.95rem;overflow-wrap:anywhere;hyphens:auto}.bill td:nth-child(2){overflow-wrap:normal;hyphens:none}.bill .n{font-size:.88rem}}
+/* وسيلة النقل */
+.trip .wrap{position:relative}
+.xm{margin-bottom:18px;color:var(--K);width:max-content}
+.xm button{display:flex;align-items:center;gap:8px}
+.off{position:absolute!important;visibility:hidden;inset-inline:18px}
+.xhint{margin:-6px 0 16px;font-weight:600}
+.track.t8{grid-template-columns:74px repeat(8,1fr)}
+@media(max-width:640px){.track.t8{grid-template-columns:58px repeat(8,1fr)}}
+/* المشاركة */
+.xs{margin-top:18px;border-top:var(--b);padding-top:18px;display:grid;gap:18px}
+.xs img{width:min(210px,60vw);height:auto;border:var(--b);border-radius:18px;display:block}
+.xs .acts{margin-top:0;align-content:start}
+@media(min-width:560px){.xs{grid-template-columns:auto 1fr}}
