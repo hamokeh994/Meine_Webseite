@@ -141,7 +141,7 @@ function i18nTopbar(){
     const sb = document.getElementById('searchBtn'); bar.insertBefore(sw, sb || null);
   }
   sw.setAttribute('aria-label', LANG==='de'?'Sprache':LANG==='en'?'Language':'اللغة');
-  sw.innerHTML = [['ar','ع','العربية'],['de','DE','Deutsch'],['en','EN','English']].map(x=>
+  sw.innerHTML = [['ar','AR','العربية'],['de','DE','Deutsch'],['en','EN','English']].map(x=>
     '<button class="'+(LANG===x[0]?'on':'')+'" aria-pressed="'+(LANG===x[0])+'" title="'+x[2]+'" lang="'+x[0]+'" onclick="setLang(\''+x[0]+'\')">'+x[1]+'</button>').join('');
   const lab = { de:['Zurück','Startseite','Mein Konto','Suche'], en:['Back','Home','My account','Search'], ar:['رجوع','الرئيسية','حسابي','بحث'] }[LANG];
   const bb = document.querySelector('#backBtn span'); if(bb) bb.textContent = lab[0];
