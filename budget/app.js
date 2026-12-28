@@ -9,7 +9,10 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const f0=new Intl.NumberFormat('de-DE',{maximumFractionDigits:0}),f2=new Intl.NumberFormat('de-DE',{maximumFractionDigits:2,useGrouping:false});
 const R=(a,b)=>b>0?a/b:0;
 const E=v=>`<span class="n">${f0.format(Math.round(v)||0)} €</span>`,pc=v=>(Math.round(v*100)||0)+'%',P=v=>`<span class="n">${pc(v)}</span>`,V=v=>v==null||v===''?'':f2.format(v);
-const now=new Date,S={set:null,items:[],months:{},goals:[]},ui={v:'year',m:now.getFullYear()===2027?now.getMonth()+1:1};
+const S={set:null,items:[],months:{},goals:[]},ui={v:'year',m:1,add:null};
+/* بـ 2027 منفتح دغري على الشهر الحالي */
+const nowK=()=>{const n=new Date;return(n.getFullYear()-Y)*12+n.getMonth()+1};
+let seen=0;const toNow=()=>{const k=nowK();if(k===seen)return false;seen=k;if(k<1||k>12)return false;ui.v='month';ui.m=k;ui.add=null;return true};toNow();
 let undo=null,tm;
 const num=s=>{s=s.trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g,',').replace(/[€\s٬]/g,'');if(!s)return null;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');const n=Number(s);return isFinite(n)&&n>=0?n:NaN};
 const st=t=>{$('st').textContent=t},cp=o=>JSON.parse(JSON.stringify(o||{}));
@@ -22,17 +25,20 @@ if(!o||typeof o!=='object'||!o.set||typeof o.set!=='object'||!Array.isArray(o.it
 const n=v=>typeof v==='number'&&isFinite(v)&&v>=0?v:null,t=v=>typeof v==='string'?v.slice(0,200):'',ok=/^[\w-]{1,40}$/,D=/^\d{4}-\d{2}-\d{2}$/;
 const list=(a,f)=>{const ids=new Set;return(Array.isArray(a)?a:[]).filter(x=>x&&typeof x.id==='string'&&ok.test(x.id)&&!ids.has(x.id)&&ids.add(x.id)).map(x=>({id:x.id,name:t(x.name),order:n(x.order)??0,...f(x)})).sort((a,b)=>a.order-b.order)};
 const nums=x=>Object.fromEntries(Object.entries(x&&typeof x==='object'?x:{}).filter(([k,v])=>ok.test(k)&&n(v)!=null));
-const months={};for(let k=1;k<=12;k++){const m=o.months&&o.months['m'+k];if(m)months['m'+k]={actual:nums(m.actual),income:nums(m.income)}}
+const months={};for(let k=1;k<=12;k++){const m=o.months&&o.months['m'+k];if(m)months['m'+k]={actual:nums(m.actual),income:nums(m.income),part:Object.fromEntries(Object.keys(m.part&&typeof m.part==='object'?m.part:{}).filter(i=>ok.test(i)).map(i=>[i,true]))}}
 return{set:{me:n(o.set.me)??0,wife:n(o.set.wife)??0,fund:n(o.set.fund)??0,fmon:n(o.set.fmon)||DEF.fmon,fin:n(o.set.fin)||DEF.fin},
 items:list(o.items,x=>({de:t(x.de),type:T.some(y=>y[0]===x.type)?x.type:T[0][0],amount:n(x.amount)??0})),
 goals:list(o.goals,x=>({target:n(x.target),start:n(x.start)??0,date:D.test(x.date)?x.date:'',log:(Array.isArray(x.log)?x.log:[]).filter(l=>l&&D.test(l.d)&&n(l.v)!=null).map(l=>({d:l.d,v:l.v}))})),months}};
 const load=()=>{try{const o=clean(JSON.parse(localStorage.getItem(KEY)));if(o)Object.assign(S,o);return!!o}catch(e){return false}};
 const fresh=()=>({set:{me:0,wife:0,fund:0,...DEF},months:{},goals:[],items:[['الإيجار','Miete',0],['الكهربا','Strom',0],['المي','Wasser',0],['الأكل','Essen',0],['إنترنت وموبايل','Internet und Handy',0],['المواصلات','Mobilität',0],['التأمينات','Versicherungen',0],['مصروف الجيب','Taschengeld',1],['السفر','Urlaub',1],['التبرعات','Spenden',1],['استثمار','Sparen und ETF',2]].map(([name,de,t],i)=>({id:'i'+(i+1),name,de,type:T[t][0],amount:0,order:i+1}))});
 const today=()=>{const n=new Date;return[n.getFullYear(),String(n.getMonth()+1).padStart(2,'0'),String(n.getDate()).padStart(2,'0')].join('-')};
+/* آخر نسخة احتياطية. أول استعمال بينحسب كبداية العد */
+const BK=KEY+'-backup',bkGet=()=>{try{return JSON.parse(localStorage.getItem(BK))}catch(e){return null}},bkSet=done=>{try{localStorage.setItem(BK,JSON.stringify({at:Date.now(),done}))}catch(e){}};
+const remind=()=>{const b=bkGet();if(!b||!(b.at>0)){bkSet(false);return''}const n=Math.floor((Date.now()-b.at)/864e5);return n<30?'':`<div class="note"><span>${b.done?`آخر نسخة احتياطية من <span class="n">${n}</span> يوم.`:'صار أكتر من شهر وما حفظت نسخة احتياطية.'}</span><button data-do="export">احفظ نسخة</button></div>`};
 const exportFile=async()=>{
 const f=new File([JSON.stringify({app:'hausbudget',version:1,...S},null,1)],`budget-${today()}.json`,{type:'application/json'});
-if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
-const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});bkSet(true);draw();return}catch(e){if(e.name==='AbortError')return}}
+const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();bkSet(true);draw();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 const swap=(o,msg)=>{const old=cp(S);Object.assign(S,o);save();draw();if(old.set)toast(msg,()=>{Object.assign(S,old);save()})};
 
 /* ---------- الحساب ---------- */
@@ -44,7 +50,9 @@ const have=(g.start||0)+sum(()=>true),on=g.target>0&&!!g.date,N=on?Math.max(1,ym
 return{g,have,on,need,dep:k=>sum(i=>i===Y*12+k-1),at:k=>{const i=Y*12+k-1;return i<c?sum(j=>j===i):i===c?cur:i<c+N?next:0}}};
 const goalsAt=k=>S.goals.reduce((s,g)=>s+goal(g).at(k),0),goalsNeed=()=>S.goals.reduce((s,g)=>s+goal(g).need,0);
 const planSum=()=>{const s=S.set,t={a:0,b:0,c:0};S.items.forEach(i=>t[cls(i.type)]+=i.amount);const base=t.a,g=goalsNeed();t.a+=g;const inc=s.me+s.wife;return{t,base,g,inc,left:inc-t.a-t.b-t.c}};
-const calc=k=>{const m=mon(k),x=m.actual||{},i=m.income||{},s=S.set;const inc=(i.me??s.me)+(i.wife??s.wife)+(i.extra??0),t={a:0,b:0,c:0};for(const q of S.items)t[cls(q.type)]+=x[q.id]??q.amount;const g=goalsAt(k);t.a+=g;const out=t.a+t.b+t.c;return{inc,out,left:inc-out,t,g,rec:Object.keys(x).length+Object.keys(i).length}};
+/* اللي انزاد بـ + مصروف لسا ماشي: لحد ما يخلص الشهر منحسب مبلغ الخطة على الأقل */
+const spent=(k,q)=>{const m=mon(k),v=(m.actual||{})[q.id];return v==null?q.amount:m.part?.[q.id]&&k>=nowK()?Math.max(v,q.amount):v};
+const calc=k=>{const m=mon(k),x=m.actual||{},i=m.income||{},s=S.set;const inc=(i.me??s.me)+(i.wife??s.wife)+(i.extra??0),t={a:0,b:0,c:0};for(const q of S.items)t[cls(q.type)]+=spent(k,q);const g=goalsAt(k);t.a+=g;const out=t.a+t.b+t.c;return{inc,out,left:inc-out,t,g,rec:Object.keys(x).length+Object.keys(i).length}};
 const year=()=>{const ms=[];for(let k=1;k<=12;k++)ms.push(calc(k));const z=f=>ms.reduce((q,m)=>q+f(m),0);return{ms,inc:z(m=>m.inc),out:z(m=>m.out),left:z(m=>m.left),g:z(m=>m.g),t:{a:z(m=>m.t.a),b:z(m=>m.t.b),c:z(m=>m.t.c)}}};
 
 /* ---------- الرسم ---------- */
@@ -64,16 +72,19 @@ const goalBox=(amt,note)=>{const L=S.goals.map(goal).filter(o=>amt(o)>0);if(!L.l
 const H={
 hello(){return[`<div class="big" style="font-size:clamp(34px,9vw,54px)">أهلا فيك</div><p style="margin-top:8px">ميزانية بيتك لكل 2027: خطة، مصروف فعلي، وأهداف توفير.</p>`,
 `<section class="card"><h2>كيف بدك تبلش؟</h2><p>إذا عندك ملف نسخة احتياطية، استورده وبترجع كل أرقامك. وإذا لأ، ابدأ بخطة جاهزة وعبّي أرقامك.</p><div class="row"><button class="btn" data-do="import">استورد نسخة</button><button class="btn ghost" data-do="fresh">ابدأ من جديد</button></div><p class="mut" style="margin-top:14px">أرقامك بتضل على هالجهاز بس، وما بتنبعت لحدا.</p></section>`]},
-year(){const y=year(),mx=Math.max(...y.ms.map(m=>Math.max(m.inc,m.out)),1),tot=S.items.map(q=>[q.name,cls(q.type),y.ms.reduce((s,_,i)=>s+((mon(i+1).actual||{})[q.id]??q.amount),0)]).concat(S.goals.map(g=>{const o=goal(g);return['هدف: '+(g.name||'بدون اسم'),'g',y.ms.reduce((s,_,i)=>s+o.at(i+1),0)]}).filter(x=>x[2]>0)).sort((a,b)=>b[2]-a[2]),tp=tot[0]?.[2]||1;let acc=S.set.fund;const cum=y.ms.map(m=>acc+=m.left+m.t.c+m.g),cx=Math.max(...cum,1),n=y.ms.filter(m=>m.rec).length;
+year(){const y=year(),mx=Math.max(...y.ms.map(m=>Math.max(m.inc,m.out)),1),tot=S.items.map(q=>[q.name,cls(q.type),y.ms.reduce((s,_,i)=>s+spent(i+1,q),0)]).concat(S.goals.map(g=>{const o=goal(g);return['هدف: '+(g.name||'بدون اسم'),'g',y.ms.reduce((s,_,i)=>s+o.at(i+1),0)]}).filter(x=>x[2]>0)).sort((a,b)=>b[2]-a[2]),tp=tot[0]?.[2]||1;let acc=S.set.fund;const cum=y.ms.map(m=>acc+=m.left+m.t.c+m.g),cx=Math.max(...cum,1),n=y.ms.filter(m=>m.rec).length;
 return[`<div class="hg"><div><p>الباقي بآخر السنة</p><div class="big n">${f0.format(Math.round(y.left))} €</div><div class="kp"><span>الدخل<b>${E(y.inc)}</b></span><span>المصروف<b>${E(y.out)}</b></span><span>توفير واستثمار<b>${E(y.t.c)}</b></span></div></div>${ring(y.t,y.g,y.left,pc(R(y.t.c+y.left,y.inc)),'بتوفره')}</div>`,
 `${fundLow()?fund():''}<section class="card"><h2>كل شهر بشهره</h2><p class="mut">سجلت ${n} من 12 شهر. الأعمدة الفاتحة توقع حسب الخطة. اضغط على شهر لتفتحه.</p><div class="cols">${y.ms.map((m,i)=>`<button data-m="${i+1}" aria-label="شهر ${i+1}، المصروف ${f0.format(m.out)} يورو، الباقي ${f0.format(m.left)} يورو"><i class="${m.rec?'':'fc'}">${[['d',Math.max(0,m.left)],['c',m.t.c],['b',m.t.b],['a',m.t.a-m.g],['g',m.g]].map(([c,v])=>`<s class="${c}" style="height:${v/mx*100}%"></s>`).join('')}</i><span>${i+1}</span></button>`).join('')}</div>${key(y.t,y.g,y.left,y.inc)}</section>
 <div class="two"><section class="card"><h2>المدخرات المتراكمة</h2><p class="mut">مع فلوس أهدافك، إذا ما صرفت منها، وبدون أرباح الاستثمار</p><div class="bars">${cum.map((v,i)=>`<div><span>شهر ${i+1}</span><span class="tr"><i class="c" style="width:${Math.max(0,v/cx*100)}%"></i></span>${E(v)}</div>`).join('')}</div></section>
 <section class="card"><h2>أكبر البنود بالسنة</h2><div class="bars">${tot.slice(0,12).map(([n,c,v])=>`<div><span>${esc(n)}</span><span class="tr"><i class="${c}" style="width:${v/tp*100}%"></i></span>${E(v)}</div>`).join('')}</div></section></div>${rule(y.t,y.g,y.left,y.inc)}`]},
 month(){const k=ui.m,m=mon(k),c=calc(k),x=m.actual||{},inc=m.income||{},row=(id,name,plan,val,g,good)=>{const e=val??plan,over=e>plan+.005;return`<div class="it"><label for="${id}"><b>${esc(name)}</b><small>المخطط ${E(plan)}${val!=null&&Math.abs(val-plan)>.004?` <span class="${over===good?'good':'bad'}">${over?'زيادة':'أقل بـ'} ${E(Math.abs(val-plan))}</span>`:''}</small></label><input class="m" id="${id}" data-s="${g}" inputmode="decimal" autocomplete="off" placeholder="${V(plan)}" value="${V(val)}">${plan>0?`<span class="tr"><i class="${over&&!good?'b':good?'d':'a'}" style="width:${Math.min(100,e/plan*100)}%"></i></span>`:''}</div>`};
+const item=(q,good)=>{const id=esc(q.id),plan=q.amount,val=x[q.id],past=k<nowK(),d=plan-(val??0),open=ui.add===q.id;
+const t=val==null&&past?`محسوب متل الخطة ${E(plan)}`:d<-.004?`<b class="${good?'good':'bad'}">${good?'زيادة':'تجاوزت بـ'} ${E(-d)}</b>${plan>0?` عن ${E(plan)}`:''}`:plan>0?`ضل <b>${E(d)}</b> من ${E(plan)}`:'بدون مبلغ بالخطة',e=val??(past?plan:0);
+return`<div class="it pls"><label for="a-${id}"><b>${esc(q.name)}</b><small>${t}</small></label><input class="m" id="a-${id}" data-s="act:${id}" inputmode="decimal" autocomplete="off" placeholder="${V(plan)}" value="${V(val)}"><button class="plus" data-do="more" data-id="${id}" aria-expanded="${open}" aria-label="زيد مبلغ على ${esc(q.name)}">${open?'×':'+'}</button>${open?`<div class="add"><input class="m" id="ad-${id}" inputmode="decimal" autocomplete="off" aria-label="المبلغ اللي بدك تزيده على ${esc(q.name)}" placeholder="كم صرفت؟"><button class="btn" data-do="plus" data-id="${id}">زيد</button></div>`:''}${plan>0?`<span class="tr"><i class="${d<-.004&&!good?'b':good?'d':'a'}" style="width:${Math.min(100,e/plan*100)}%"></i></span>`:''}</div>`};
 return[`<div class="chips">${[...Array(12)].map((_,i)=>`<button data-m="${i+1}" class="${calc(i+1).rec?'rec':''}" aria-pressed="${i+1===k}" aria-label="شهر ${i+1}">${i+1}</button>`).join('')}</div><div class="hg"><div><p>الباقي بشهر ${k}</p><div class="big n">${f0.format(Math.round(c.left))} €</div><div class="kp"><span>الدخل<b>${E(c.inc)}</b></span><span>المصروف<b>${E(c.out)}</b></span></div></div>${ring(c.t,c.g,c.left,pc(R(c.out,c.inc)),'من الدخل طالع')}</div>`,
-`<p>اكتب شو صرفت فعلاً. الخانة الفاضية بتنحسب متل الخطة.</p>
+`<p>اضغط + كل ما صرفت، أو اكتب المجموع بالخانة. الخانة الفاضية بتنحسب متل الخطة، واللي بتزيده بـ + بيضل محجوز إله مبلغ الخطة لآخر الشهر.</p>
 <div class="two" style="align-items:start"><section class="sec"><header class="d"><h2>الدخل</h2><b>${E(c.inc)}</b></header>${row('i-me','راتبي الصافي',S.set.me,inc.me,'inc:me',true)}${row('i-wife','راتب زوجتي',S.set.wife,inc.wife,'inc:wife',true)}${row('i-extra','دخل إضافي',0,inc.extra,'inc:extra',true)}</section>
-${T.map(([n,q])=>`<section class="sec"><header class="${q}"><h2>${n}</h2><b>${E(c.t[q])}</b></header>${q==='a'?goalBox(o=>o.at(k),o=>o.dep(k)>0?`<br>حطيت ${E(o.dep(k))} بهالشهر`:''):''}${S.items.filter(i=>cls(i.type)===q).map(i=>row('a-'+esc(i.id),i.name,i.amount,x[i.id],'act:'+esc(i.id),q==='c')).join('')||'<p class="it mut">ما في بنود</p>'}</section>`).join('')}</div>
+${T.map(([n,q])=>`<section class="sec"><header class="${q}"><h2>${n}</h2><b>${E(c.t[q])}</b></header>${q==='a'?goalBox(o=>o.at(k),o=>o.dep(k)>0?`<br>حطيت ${E(o.dep(k))} بهالشهر`:''):''}${S.items.filter(i=>cls(i.type)===q).map(i=>item(i,q==='c')).join('')||'<p class="it mut">ما في بنود</p>'}</section>`).join('')}</div>
 ${rule(c.t,c.g,c.left,c.inc)}<div><button class="btn ghost" data-do="clear">امسح أرقام شهر ${k}</button></div>`]},
 goals(){const G=S.goals.map(g=>{const o=goal(g),p=g.target>0?o.have/g.target:0;return{...o,p,rest:Math.max(0,(g.target||0)-o.have)}}),done=G.filter(x=>x.p>=1).length,sum=goalsNeed(),free=planSum().left;
 return[`<p>مجموع اللي معك لأهدافك</p><div class="big n">${f0.format(Math.round(G.reduce((s,x)=>s+x.have,0)))} €</div><div class="kp"><span>أهداف<b>${G.length}</b></span><span>وصلتها<b>${done}</b></span><span>لازم بالشهر<b>${E(sum)}</b></span><span>الباقي بعد الأهداف<b>${E(free)}</b></span></div>`,
@@ -87,26 +98,29 @@ ${T.map(([n,q])=>`<section class="sec"><header class="${q}"><h2>${n}</h2><b>${E(
 <section class="card"><h2>نسخة احتياطية</h2><p>بياناتك محفوظة على هالجهاز بس. احفظ نسخة كل فترة، واستوردها على جهاز تاني لتنقل أرقامك.</p><div class="row"><button class="btn" data-do="export">احفظ نسخة</button><button class="btn ghost" data-do="import">استورد نسخة</button></div></section>`]}};
 const morph=(a,b)=>{const A=[...a.childNodes],B=[...b.childNodes];B.forEach((n,i)=>{const o=A[i];if(!o)a.append(n);else if(o.nodeName!==n.nodeName||(o.id||'')!==(n.id||''))o.replaceWith(n);else if(o.nodeType===3){if(o.data!==n.data)o.data=n.data}else if(o.nodeType===1){for(const t of[...o.attributes])if(!n.hasAttribute(t.name))o.removeAttribute(t.name);for(const t of n.attributes)if(o.getAttribute(t.name)!==t.value)o.setAttribute(t.name,t.value);morph(o,n);if(o!==document.activeElement){if(o.nodeName==='INPUT'&&!o.id.startsWith('ga-'))o.value=n.getAttribute('value')||'';if(o.nodeName==='SELECT')o.value=n.value}}});A.slice(B.length).forEach(n=>n.remove())};
 const put=(el,h)=>{const t=document.createElement('template');t.innerHTML=h;morph(el,t.content)};
-const draw=()=>{const v=S.set?ui.v:'hello';document.querySelector('nav').hidden=!S.set;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));const[h,m]=H[v]();put($('hero'),h);put($('main'),m)};
+const draw=()=>{const v=S.set?ui.v:'hello';document.querySelector('nav').hidden=!S.set;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));const[h,m]=H[v]();put($('hero'),h);put($('main'),(S.set?remind():'')+m)};
 const toast=(t,f)=>{undo=f;$('undo').hidden=!f;$('toast').firstChild.textContent=t;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,7000)};
 
 /* ---------- الأحداث ---------- */
 const setM=(k,m)=>{S.months['m'+k]=m;save()};
 $('undo').onclick=()=>{undo&&undo();undo=null;$('toast').hidden=true;draw()};
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let o=null;try{o=clean(JSON.parse(await f.text()))}catch(x){}
-if(!o){toast('هالملف مو نسخة من ميزانية البيت');return}swap(o,'رجعت أرقامك من النسخة')};
+if(!o){toast('هالملف مو نسخة من ميزانية البيت');return}bkSet(true);swap(o,'رجعت أرقامك من النسخة')};
 document.addEventListener('change',e=>{const el=e.target,s=el.dataset.s;if(!s)return;const[g,id,f]=s.split(':');let v=el.value;
 if(el.classList.contains('m')){v=num(v);if(Number.isNaN(v)){el.setAttribute('aria-invalid','true');st('الرقم مو واضح، مثال: 480,50');return}el.removeAttribute('aria-invalid')}
-if(g==='act'||g==='inc'){const m=cp(mon(ui.m)),w=g==='act'?'actual':'income';m[w]=m[w]||{};if(v==null)delete m[w][id];else m[w][id]=v;setM(ui.m,m)}
+if(g==='act'||g==='inc'){const m=cp(mon(ui.m)),w=g==='act'?'actual':'income';m[w]=m[w]||{};if(v==null)delete m[w][id];else m[w][id]=v;if(g==='act'&&m.part)delete m.part[id];setM(ui.m,m)}
 else if(g==='set'){S.set={...S.set,[id]:v||DEF[id]||0};save()}
 else{const o=(g==='item'?S.items:S.goals).find(x=>x.id===id);if(!o)return;o[f]=f==='amount'||f==='start'?v??0:v;save()}
 setTimeout(draw)});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.nodeName==='INPUT'){if(e.target.id.startsWith('ga-'))e.target.nextElementSibling.click();else e.target.blur()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.nodeName==='INPUT'){if(/^(ga|ad)-/.test(e.target.id))e.target.nextElementSibling.click();else e.target.blur()}});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-if(d.v){ui.v=d.v;draw();scrollTo(0,0);return}if(d.m){ui.m=+d.m;if(ui.v!=='month'){ui.v='month';scrollTo(0,0)}draw();return}if(!d.do)return;
+if(d.v){ui.v=d.v;draw();scrollTo(0,0);return}if(d.m){ui.m=+d.m;ui.add=null;if(ui.v!=='month'){ui.v='month';scrollTo(0,0)}draw();return}if(!d.do)return;
 const nid=()=>'x'+Date.now().toString(36),drop=(k,t)=>{const i=S[k].findIndex(x=>x.id===d.id),o=S[k][i];if(!o)return;S[k].splice(i,1);save();toast(t,()=>{S[k].splice(i,0,o);save()})};
 if(d.do==='export'){exportFile();return}if(d.do==='import'){$('file').click();return}
 if(d.do==='fresh'){Object.assign(S,fresh());ui.v='plan';save();scrollTo(0,0)}
+if(d.do==='more'){ui.add=ui.add===d.id?null:d.id;draw();if(ui.add)$('ad-'+d.id).focus();return}
+if(d.do==='plus'){const q=S.items.find(x=>x.id===d.id),i=$('ad-'+d.id),v=num(i.value);if(!q)return;if(!v){i.setAttribute('aria-invalid','true');st('اكتب مبلغ، مثال: 23,50');i.focus();return}
+const k=ui.m,old=cp(mon(k)),m=cp(old);m.actual={...m.actual,[q.id]:Math.round(((m.actual||{})[q.id]||0)*100+v*100)/100};m.part={...m.part,[q.id]:true};ui.add=null;setM(k,m);toast(`انضاف ${V(v)} € على ${q.name||'البند'}`,()=>setM(k,old))}
 if(d.do==='clear'){const k=ui.m,o=cp(mon(k));setM(k,{});toast('انمسحت أرقام شهر '+k,()=>setM(k,o))}
 if(d.do==='delg')drop('goals','انحذف الهدف');if(d.do==='deli')drop('items','انحذف البند من كل الأشهر');
 if(d.do==='addg'){const o={id:nid(),name:'',target:null,start:0,date:'',log:[],order:Date.now()};S.goals.push(o);save();draw();$('gn-'+o.id).focus()}
@@ -114,6 +128,7 @@ if(d.do==='addi'){const o={id:nid(),name:'',de:'',type:d.t,amount:0,order:Date.n
 if(d.do==='dep'||d.do==='dell'){const o=S.goals.find(x=>x.id===d.id);if(!o)return;const old=o.log||[];if(d.do==='dep'){const i=$('ga-'+d.id),v=num(i.value);if(!v){st('اكتب مبلغ أكبر من صفر');i.focus();return}o.log=[...old,{d:today(),v}];i.value=''}else{o.log=old.filter((_,i)=>i!=d.i);toast('انحذف الإيداع',()=>{o.log=old;save()})}save()}
 draw()});
 /* نفس الميزانية مفتوحة بتبويب تاني */
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){toNow();draw()}});
 addEventListener('storage',e=>{if(e.key===KEY&&e.newValue&&load())draw()});
 
 if(load())st('محفوظ');draw();
