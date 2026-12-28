@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>/* الروابط نسبية: العنوان بلا شرطة أخيرة يكسرها */if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0B2A5B">
@@ -41,6 +42,10 @@ button,input,select{font:inherit;color:inherit}
 
 /* الشريط العلوي */
 .topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px 16px}
+.install{margin-inline-start:auto;flex:none;font:inherit;font-weight:800;font-size:.82rem;color:var(--ink);background:var(--orange);border:0;border-radius:999px;padding:7px 14px;cursor:pointer}
+.install[hidden],.installhelp[hidden]{display:none}
+.installhelp{margin:10px 16px 0;padding:11px 14px;border:1px solid var(--warning-border);background:var(--warning-soft);color:var(--ink);border-radius:12px;font-size:.88rem;line-height:1.8}
+@media print{.installhelp{display:none!important}}
 .brand{display:flex;align-items:center;gap:8px}
 .brand .mark{width:34px;height:34px;border-radius:10px;background:var(--green);border:2px solid var(--yellow);display:grid;place-items:center;flex:none}
 .brand b{display:block;font-weight:900;font-size:.95rem;line-height:1.3;color:var(--ink)}
@@ -237,7 +242,9 @@ h1{margin:2px 0 4px;font-weight:900;font-size:clamp(1.5rem,5vw,2.05rem);line-hei
     <span class="mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg></span>
     <span><b>حاسبة الاستيراد</b><small>Zoll &amp; EUSt · Deutschland</small></span>
   </div>
+  <button type="button" id="installBtn" class="install" hidden>تثبيت التطبيق</button>
 </header>
+<div class="installhelp" id="installHelp" role="status" hidden></div>
 
 <main>
 <div class="intro">
@@ -594,6 +601,23 @@ h1{margin:2px 0 4px;font-weight:900;font-size:clamp(1.5rem,5vw,2.05rem);line-hei
   };
   applyInco();
   calc();
+})();
+</script>
+<script>
+/* زر تثبيت الأداة كتطبيق */
+(function(){
+  var btn=document.getElementById('installBtn'),help=document.getElementById('installHelp'),ask=null;
+  if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)return;
+  btn.hidden=false;
+  addEventListener('beforeinstallprompt',function(e){e.preventDefault();ask=e;help.hidden=true});
+  addEventListener('appinstalled',function(){btn.hidden=true;help.hidden=true});
+  btn.onclick=function(){
+    if(ask){ask.prompt();ask=null;return}
+    var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    help.textContent=ios?'على الآيفون والآيباد: اضغط زر المشاركة (مربّع يخرج منه سهم)، ثم اختر «إضافة إلى الشاشة الرئيسية».'
+      :'افتح قائمة المتصفح واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». في Safari على الماك: ملف ← إضافة إلى Dock.';
+    help.hidden=!help.hidden;
+  };
 })();
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
