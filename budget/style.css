@@ -26,7 +26,7 @@ nav button[aria-pressed=true]{background:#f6f1e7;color:#24494d}
 .chips button{min-height:44px;border-radius:10px;background:#ffffff1f;color:#fff;font-weight:700}
 .chips button.rec{background:#d9a441;color:#2a1d00}.chips button[aria-pressed=true]{outline:3px solid #fff;outline-offset:-3px}
 @media(max-width:640px){.chips{grid-template-columns:repeat(6,1fr)}}
-.big{font-size:clamp(46px,11vw,76px);font-weight:900;line-height:1.1}
+.big{font-size:clamp(46px,11vw,76px);font-size:clamp(20px,calc((100vw - 200px)/var(--n,5)/.56),clamp(46px,11vw,76px));font-weight:900;line-height:1.1}
 .hg{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
 .kp{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:10px}.kp b{display:block;font-size:20px}.kp span{font-size:14px}.kp b .n{font-size:20px}
 main{padding-block:24px 70px;display:grid;gap:20px}
