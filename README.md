@@ -176,3 +176,10 @@ karriere-navigator_7.original.html.bak   النسخة الأصلية قبل ال
 3. أي `git push` إلى `main` ينشر نسخة جديدة تلقائيًا.
 
 أو من الطرفية (يلزم Node): `npx vercel --prod` داخل مجلد المشروع.
+
+## النشر
+
+الموقع: https://karriere-navigator.github.io/ (المستودع `karriere-navigator/karriere-navigator.github.io`).
+`./deploy.sh` يرفع `index.html` و`assets/` من آخر commit إليه. العنوان القديم
+(`hamokeh994.github.io/Meine_Webseite/`) يُحدَّث بـ `git push origin main` ويحوّل الزوار إلى الجديد
+(`assets/js/32zzzzzzzzzz-p70_move.js`).
