@@ -290,7 +290,7 @@ function tlResult(){
   let h = '<div class="card pad-lg stack" id="tlResult"><div class="row" style="justify-content:space-between; align-items:flex-start">'+
     '<h3>'+(ai?'مسودة الذكاء الاصطناعي':'مسودتك الجاهزة')+'</h3><span class="pill '+(ai?'blue':'green')+'">'+(ai?'✦ AI':'على جهازك')+'</span></div>';
   h += '<div class="note warn">'+ic('alert',18)+'<div><b>راجعها كلمة بكلمة.</b> أنت المسؤول عن صحة كل معلومة قبل إرسالها لأي شركة. لا تضف مهارة أو خبرة غير صحيحة لتطابق الإعلان — ستنكشف في المقابلة.</div></div>';
-  if(r.notesAr.length) h += '<div class="note info">'+ic('info',18)+'<div><b>ملاحظات لتحسين النتيجة:</b><ul class="ticks" style="margin-top:6px">'+r.notesAr.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul></div></div>';
+  if(r.notesAr.length) h += '<div class="note info">'+ic('info',18)+'<div><b>ملاحظات لتحسين النتيجة:</b><ul class="ticks" style="margin-top:6px">'+r.notesAr.map(n=>'<li>'+esc(tlNoteTr(n))+'</li>').join('')+'</ul></div></div>';
   h += '<div><b class="small">كلمات الإعلان الموجودة في معلوماتك</b><div class="row" style="margin-top:6px">'+tlChips(r.keywords.used.slice(0,20),'green')+'</div></div>';
   if(!ai){
     h += '<div class="card tint flat"><b>كلمات مهمة في الإعلان لم نجدها في معلوماتك</b><p class="small muted" style="margin:4px 0 8px">إن كانت الكلمة <b>صحيحة عنك فعلًا</b> (عندك خبرة أو معرفة بها) اضغط عليها — فنكتبها لك في السيرة والرسالة مباشرة. وإن لم تكن صحيحة اتركها.</p>'+
@@ -423,3 +423,14 @@ SCREENS.tailor = function(){
     return h;
   };
 })();
+
+/* notes that contain words from the ad: translated around the words */
+function tlNoteTr(n){
+  if(LANG==='ar') return n;
+  const de = LANG==='de', R = [
+    [/^هذه الأسطر بالعربية ولم نعرف ترجمتها فلم تدخل النص: «(.*)»\. اختر/, 'Diese Zeilen sind auf Arabisch und fehlen im Text: „#“. Wähle etwas Passendes aus den fertigen Aufgaben oder schreib sie auf Deutsch.', 'These lines are in Arabic and were left out: “#”. Pick something suitable from the ready-made tasks or write them in German.'],
+    [/^كلمات مهمة في الإعلان لا تظهر في معلوماتك: (.*)\. أضف/, 'Wichtige Wörter aus der Anzeige fehlen in deinen Angaben: #. Ergänze nur, was wirklich auf dich zutrifft.', 'Important words from the ad are missing in your details: #. Only add what is really true for you.'],
+    [/^متطلبات لا يدعمها شيء في معلوماتك: «(.*)»\. لا/, 'Anforderungen, zu denen du nichts angegeben hast: „#“. Schreib sie nur, wenn sie stimmen.', 'Requirements with nothing to support them in your details: “#”. Only claim them if they are true.'] ];
+  for(const r of R){ const m = n.match(r[0]); if(m) return (de?r[1]:r[2]).replace('#', ()=>m[1].replace(/،/g,',')); }
+  return n;
+}
