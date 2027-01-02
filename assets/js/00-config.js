@@ -6,8 +6,8 @@
    مفتاح anon عام بطبيعته ومحميّ بقواعد RLS في قاعدة البيانات — ليس سرًّا.
    أما service_role فلا يوضع هنا أبدًا. */
 window.KN_CONFIG = {
-  supabaseUrl:     '',   // مثال: https://abcdxyz.supabase.co
-  supabaseAnonKey: '',   // مثال: eyJhbGciOi...
+  supabaseUrl:     'https://lrmotrnfqqljqxnkqmnb.supabase.co',   // المشروع: karriere-navigator، فرانكفورت
+  supabaseAnonKey: 'sb_publishable_j0FBjeSGhbIW7YBb6LfVSg_oGoIprj2',   // مفتاح عام (publishable)
 
   /* الدفع (Lemon Squeezy) — يعمل فقط مع الحسابات، ويتفعّل حين يوجد رابط دفع واحد على الأقل.
      checkoutUrl: رابط الشراء من Lemon Squeezy → Products → Share (مثال: https://متجرك.lemonsqueezy.com/buy/xxxxxxxx-...)

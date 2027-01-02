@@ -99,22 +99,18 @@ karriere-navigator_7.original.html.bak   النسخة الأصلية قبل ال
 - **شاشة كاملة** → الوحدة المقابلة في الجدول أعلاه.
 - بعد أي تعديل: حدّث الصفحة، وإن أردت نسخة مشاركة شغّل `./build.sh`.
 
-## تفعيل الحسابات (اختياري)
+## الحسابات (مفعّلة في `00-config.js`)
 
-بلا هذه الخطوات يعمل الموقع كما هو تمامًا ولا يظهر أي زر حساب.
+المشروع: `karriere-navigator` في Supabase، المنطقة **Frankfurt (eu-central-1)**، والجداول من `supabase/schema.sql`.
+لإيقاف الحسابات أفرغ `supabaseUrl` و`supabaseAnonKey`. لا تضع مفتاح `service_role`/`secret` في الموقع أبدًا.
 
-1. أنشئ مشروعًا في [supabase.com](https://supabase.com) واختر منطقة **Frankfurt (eu-central-1)**.
-2. SQL Editor → الصق محتوى `supabase/schema.sql` → Run.
-3. Authentication → URL Configuration: ضع رابط موقعك في **Site URL** وفي **Redirect URLs**
-   (وللتجربة المحلية أضف `http://localhost:4173`).
-4. Project Settings → API: انسخ **Project URL** و **anon public key** إلى `assets/js/00-config.js`.
-   (لا تضع مفتاح `service_role` هنا أبدًا.)
-5. ارفع التعديل. ستظهر بطاقة «احفظ بياناتك في حساب» في صفحة «ملفي».
+قبل النشر للعامة:
 
-قبل التفعيل للعامة: عدّل `Impressum` إن صار الموقع تجاريًا، وراجع نص Datenschutz (البند 4a يظهر تلقائيًا
-عند التفعيل) مع مختص، وفعّل في Supabase اتفاقية معالجة البيانات (DPA).
+1. خدمة إرسال (Brevo): Authentication → Emails → SMTP Settings. بدونها يصل البريد لأعضاء المشروع فقط.
+2. قالبا «Magic link or OTP» و«Confirm sign up»: أضف `{{ .Token }}` ليصل الرقم مع الرابط.
+3. اتفاقية معالجة البيانات (DPA/AVV) مع Supabase وBrevo — نص Datenschutz (البند 4a) يذكرها.
 
-كيف تعمل المزامنة: `32e-p30_account.js` — دخول برابط سحري بلا كلمة سر، حفظ كائن الحالة `S` في جدول
+كيف تعمل المزامنة: `32e-p30_account.js` — دخول برقم أو رابط يصل بالبريد، بلا كلمة سر، حفظ كائن الحالة `S` في جدول
 `profiles` بعد ثانيتين من آخر تعديل، وعند تعارض بين جهاز وحساب يختار المستخدم ونُبقي نسخة احتياطية
 محلية. جدول `entitlements` لحالة الاشتراك: القراءة فقط من المتصفح، والكتابة من webhook الدفع لاحقًا.
 

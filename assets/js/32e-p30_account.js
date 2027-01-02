@@ -227,10 +227,31 @@ async function accSend(){
       body:JSON.stringify({ email:email, create_user:true })
     });
     if(r.status===429){ toast('محاولات كثيرة — انتظر دقيقة ثم أعد المحاولة'); }
-    else if(!r.ok){ toast('تعذّر إرسال الرابط — حاول لاحقًا'); }
+    else if(!r.ok){ toast('تعذّر إرسال الرمز — حاول لاحقًا'); }
     else { ACC_UI.sent = email; rerender(); }
   }catch(e){ toast('لا يوجد اتصال بالإنترنت'); }
   ACC_UI.busy = false; accBusyBtn(false);
+}
+/* الرقم من الإيميل: يسجّل الدخول في هذا المتصفح نفسه (الرابط قد يُفتح داخل تطبيق البريد) */
+async function accVerify(){
+  const code = ((document.getElementById('accCode')||{}).value||'').replace(/\D/g,'');
+  if(code.length<6){ toast('اكتب الرقم كاملًا كما وصلك في الرسالة'); return; }
+  accBusyBtn(true);
+  try{
+    const r = await fetch(KN_CONFIG.supabaseUrl+'/auth/v1/verify', {
+      method:'POST',
+      headers:{ apikey:KN_CONFIG.supabaseAnonKey, 'Content-Type':'application/json' },
+      body:JSON.stringify({ type:'email', email:ACC_UI.sent, token:code })
+    });
+    const j = await r.json().catch(()=>({}));
+    if(!r.ok || !j.access_token){ toast(r.status===429 ? 'محاولات كثيرة — انتظر دقيقة ثم أعد المحاولة' : 'الرقم غير صحيح أو انتهت مدته'); }
+    else {
+      AUTH = { access_token:j.access_token, refresh_token:j.refresh_token, expires_at:Date.now()+((j.expires_in||3600)*1000), user:jwtUser(j.access_token) };
+      authStore(); ACC_UI.sent = ''; toast('تم تسجيل الدخول');
+      await accPull(); rerender();
+    }
+  }catch(e){ toast('لا يوجد اتصال بالإنترنت'); }
+  accBusyBtn(false);
 }
 function accBusyBtn(b){ const x = document.getElementById('accSendBtn'); if(x){ x.disabled = b; x.classList.toggle('loading', b); } }
 async function accSignOut(){
@@ -243,17 +264,18 @@ async function accSignOut(){
   toast('تم تسجيل الخروج — بياناتك ما زالت على هذا الجهاز');
   rerender();
 }
-async function accDeleteCloud(){
+/* حذف الحساب كاملًا: البريد + نسخة السحابة. بيانات هذا الجهاز تبقى */
+async function accDeleteAccount(){
   if(!AUTH) return;
-  if(!confirm('سيُحذف نسخة بياناتك من السحابة نهائيًا. بياناتك على هذا الجهاز تبقى. متأكد؟')) return;
+  if(!confirm(ufT('سيُحذف حسابك نهائيًا: بريدك ونسخة بياناتك من السحابة. لا يمكن التراجع. بياناتك على هذا الجهاز تبقى. متأكد؟','Dein Konto wird endgültig gelöscht: deine E-Mail-Adresse und die Kopie deiner Daten in der Cloud. Das lässt sich nicht rückgängig machen. Die Daten auf diesem Gerät bleiben. Bist du sicher?','Your account will be deleted for good: your email address and the cloud copy of your data. This cannot be undone. The data on this device stays. Are you sure?'))) return;
   clearTimeout(pushT);
   try{
     await authEnsure();
-    const r = await fetch(KN_CONFIG.supabaseUrl+'/rest/v1/profiles?user_id=eq.'+AUTH.user.id, { method:'DELETE', headers:accHeaders() });
+    const r = await fetch(KN_CONFIG.supabaseUrl+'/rest/v1/rpc/delete_my_account', { method:'POST', headers:accHeaders(), body:'{}' });
     if(!r.ok) throw new Error(r.status);
-    metaSet({ uid:AUTH.user.id, lastSynced:null, dirty:true });
-    SYNC.state = 'idle';
-    toast('حُذفت نسخة السحابة. ستُنشأ نسخة جديدة عند أول تعديل');
+    AUTH = null; authStore(); PRO = false; ENT = null; SYNC = { state:'idle', at:null }; lastSnap = '';
+    try{ localStorage.removeItem(SYNC_KEY); }catch(e){}
+    toast('حُذف حسابك نهائيًا');
   }catch(e){ toast('تعذّر الحذف — حاول لاحقًا'); }
   rerender();
 }
@@ -281,8 +303,12 @@ function accCard(){
   if(!AUTH){
     let h = '<div class="card pad-lg"><h3 style="margin-bottom:8px">احفظ بياناتك في حساب</h3>';
     if(ACC_UI.sent){
-      return h+'<div class="note good">'+ic('mail',18)+'<div>أرسلنا رابط الدخول إلى <b class="de">'+esc(ACC_UI.sent)+'</b>. افتح بريدك واضغط الرابط — وافتحه في <b>نفس هذا المتصفح</b> (وإن لم يصل خلال دقيقة فتفقّد مجلد الرسائل غير المرغوبة).</div></div>'+
-        '<button class="btn ghost block" style="margin-top:12px" onclick="ACC_UI.sent=\'\';rerender()">استخدم بريدًا آخر</button></div>';
+      return h+'<div class="note good">'+ic('mail',18)+'<div>أرسلنا رسالة إلى <b class="de">'+esc(ACC_UI.sent)+'</b>. اكتب الرقم الذي فيها هنا، أو اضغط الرابط الذي فيها.</div></div>'+
+        '<div class="field" style="margin-top:12px"><label for="accCode">الرقم من الرسالة</label>'+
+          '<input class="inp num" id="accCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" dir="ltr" onkeydown="if(event.key===\'Enter\')accVerify()"></div>'+
+        '<button class="btn block" id="accSendBtn" style="margin-top:12px" onclick="accVerify()">سجّل الدخول</button>'+
+        '<p class="small muted" style="margin-top:10px">لم تصل الرسالة؟ انظر في مجلد الرسائل غير المرغوبة (Spam).</p>'+
+        '<button class="btn ghost block" style="margin-top:10px" onclick="ACC_UI.sent=\'\';rerender()">استخدم بريدًا آخر</button></div>';
     }
     return h+
       '<p class="small muted">الحساب اختياري. بدونه كل شيء يعمل كما هو على جهازك. معه تستطيع فتح بياناتك من أي جهاز، ولا تضيع إن مسحت المتصفح.</p>'+
@@ -290,8 +316,8 @@ function accCard(){
         '<input class="inp" id="accEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@mail.de" dir="ltr"></div>'+
       '<label class="opt" style="margin-top:10px"><input type="checkbox" id="accConsent">'+
         '<span class="small">قرأت <button class="linkbtn" type="button" onclick="go(\'datenschutz\')">إعلان حماية البيانات</button> وأوافق على حفظ بياناتي في حسابي.</span></label>'+
-      '<button class="btn block" id="accSendBtn" style="margin-top:12px" onclick="accSend()">أرسل لي رابط الدخول</button>'+
-      '<p class="tiny" style="margin-top:8px">لا توجد كلمة سر: نرسل رابطًا يعمل مرة واحدة إلى بريدك.</p></div>';
+      '<button class="btn block" id="accSendBtn" style="margin-top:12px" onclick="accSend()">أرسل لي رمز الدخول</button>'+
+      '<p class="tiny" style="margin-top:8px">لا توجد كلمة سر: نرسل إلى بريدك رمزًا يعمل مرة واحدة.</p></div>';
   }
   const bk = backupGet();
   return '<div class="card pad-lg"><div class="row" style="justify-content:space-between; align-items:flex-start">'+
@@ -302,16 +328,16 @@ function accCard(){
     '<div class="row" style="margin-top:14px; flex-wrap:wrap">'+
       '<button class="btn soft sm" onclick="accSyncNow()">زامن الآن</button>'+
       '<button class="btn ghost sm" onclick="accSignOut()">سجّل الخروج</button>'+
-      '<button class="btn danger sm" onclick="accDeleteCloud()">احذف بياناتي من السحابة</button>'+
+      '<button class="btn danger sm" onclick="accDeleteAccount()">احذف حسابي نهائيًا</button>'+
     '</div>'+
-    (bk?'<div class="note info" style="margin-top:14px">'+ic('info',18)+'<div>عندك نسخة احتياطية مما استُبدل ('+(bk.kind==='local'?'بيانات هذا الجهاز':'بيانات الحساب')+') بتاريخ <span class="num">'+esc(bk.at.slice(0,16).replace('T',' '))+'</span>. <button class="linkbtn" onclick="copyText(JSON.stringify(backupGet().state),\'تم نسخ النسخة الاحتياطية\')">انسخها</button></div></div>':'')+
-    '<p class="tiny" style="margin-top:12px">لحذف الحساب نفسه (وليس البيانات فقط) راسلنا على البريد المذكور في Impressum.</p></div>';
+    (bk?'<div class="note info" style="margin-top:14px">'+ic('info',18)+'<div>'+ufT('عندك نسخة احتياطية مما استُبدل','Es gibt eine Sicherung der ersetzten Daten','There is a backup of the replaced data')+' ('+(bk.kind==='local'?ufT('بيانات هذا الجهاز','Daten dieses Geräts','data on this device'):ufT('بيانات الحساب','Daten des Kontos','account data'))+') <span class="num">'+esc(bk.at.slice(0,16).replace('T',' '))+'</span>. <button class="linkbtn" onclick="copyText(JSON.stringify(backupGet().state),\'تم نسخ النسخة الاحتياطية\')">انسخها</button></div></div>':'')+
+    '<p class="small muted" style="margin-top:12px">صورة السيرة الذاتية لا تُحفظ في الحساب، بل تبقى على هذا الجهاز فقط.</p></div>';
 }
 
 /* ---------- التشغيل ---------- */
 function accWrapReset(){
   resetAll = function(){
-    if(AUTH && !confirm('أنت مسجّل الدخول: المسح سيحذف بياناتك من حسابك السحابي أيضًا. متأكد؟')) return;
+    if(AUTH && !confirm(ufT('أنت مسجّل الدخول: المسح سيحذف بياناتك من حسابك السحابي أيضًا. متأكد؟','Du bist angemeldet: Das Zurücksetzen löscht auch die Daten in deinem Konto. Bist du sicher?','You are signed in: resetting also deletes the data in your account. Are you sure?'))) return;
     _coreReset();
   };
 }

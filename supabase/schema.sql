@@ -50,3 +50,18 @@ alter table public.entitlements enable row level security;
 
 create policy "entitlements_select_own" on public.entitlements
   for select to authenticated using ((select auth.uid()) = user_id);
+
+-- 3) الصلاحيات -----------------------------------------------------------
+-- بلا حساب: لا وصول إطلاقًا. بحساب: صفّه هو فقط (تفرضه سياسات RLS أعلاه).
+revoke all on public.profiles, public.entitlements from anon, authenticated;
+grant select, insert, update, delete on public.profiles to authenticated;
+grant select on public.entitlements to authenticated;
+revoke all on function public.touch_updated_at() from public, anon, authenticated;
+alter function public.touch_updated_at() set search_path = '';
+
+-- 4) حذف الحساب نهائيًا (البريد + كل البيانات) — كل مستخدم يحذف نفسه فقط ----
+create or replace function public.delete_my_account() returns void
+language sql security definer set search_path = ''
+as $$ delete from auth.users where id = (select auth.uid()) $$;
+revoke all on function public.delete_my_account() from public, anon;
+grant execute on function public.delete_my_account() to authenticated;
