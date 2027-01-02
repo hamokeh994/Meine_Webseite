@@ -16,7 +16,11 @@
     if(NAVSTACK[NAVSTACK.length-1] !== top){ pos++; try{ history.pushState(st(pos),''); }catch(e){} }
     return r;
   };
-  back = function(){ if(pos>0) history.back(); else _back(); };
+  back = function(){
+    if(pos<1){ _back(); return; }
+    const was = pos; history.back();
+    setTimeout(()=>{ if(pos===was){ pos--; _back(); } }, 350);      // some embedded views never report the step back
+  };
   window.addEventListener('popstate', function(e){
     if(skip){ skip = false; return; }
     const s = e.state;
