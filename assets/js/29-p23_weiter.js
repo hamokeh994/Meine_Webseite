@@ -206,7 +206,7 @@ async function wbDocx(){
       .forEach(r=>P.push(wp({ t:r[0]+': '+r[1], sz:10, after:22 })));
     P.push(wp({ t:'فرص التطور:', b:true, sz:10, after:18 }));
     w.karriere.forEach(k=>P.push(wp({ t:'•  '+k, sz:10, ind:true, after:16 })));
-    P.push(wp({ t:w.link, sz:9.5, color:'0B2A5B', after:30 }));
+    P.push(wp({ t:w.link, sz:9.5, color:'2F5D62', after:30 }));
   });
   await saveDocx('Weiterbildung_Aufstieg.docx','Weiterbildung — التأهيل والترقّي المهني','Aufstiegsfortbildung', P, WEGE_SRC, 'Weiterbildung');
 }
@@ -264,7 +264,7 @@ const WEGE_TABLE = [
 ];
 
 SCREENS.wege = function(){
-  let h = pageHead('Welcher Weg passt zu mir?','ثمانية مسارات للدخول إلى سوق العمل الألماني، جنبًا إلى جنب. اقرأ الجدول، ثم استخدم المساعد أسفل الصفحة إن لم تكن متأكدًا.','Bildungswege im Vergleich');
+  let h = pageHead('أي مسار يناسبني؟','ثمانية مسارات للدخول إلى سوق العمل الألماني، جنبًا إلى جنب. اقرأ الجدول، ثم استخدم المساعد أسفل الصفحة إن لم تكن متأكدًا.','Bildungswege im Vergleich');
   h += '<div class="wrap stack-lg" style="padding-bottom:30px">';
 
   h += '<div class="note info">'+ic('info',18)+'<div><b>أهم ما يجب ألا تخلط بينه:</b><br>'+
@@ -390,7 +390,7 @@ async function wgDocx(){
     [['الهدف',w.ziel],['لمن يناسب',w.fuer],['أين تتعلّم',w.ort],['الجانب العملي',w.praxis],['الشهادة',w.abschluss],
      ['المدة',w.dauer],['المتطلبات',w.vor],['مؤهل دخول جامعي؟',w.hzb],['عقد مع شركة؟',w.unt],['أين تبدأ',w.start]]
      .forEach(r=>P.push(wp({ t:r[0]+': '+r[1], sz:10, after:20 })));
-    P.push(wp({ t:w.link, sz:9.5, color:'0B2A5B', after:25 }));
+    P.push(wp({ t:w.link, sz:9.5, color:'2F5D62', after:25 }));
   });
   await saveDocx('Bildungswege_Vergleich.docx','Welcher Weg passt zu mir?','مقارنة المسارات', P, WEGE_SRC, 'Bildungswege');
 }

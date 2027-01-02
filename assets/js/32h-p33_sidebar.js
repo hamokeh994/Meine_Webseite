@@ -112,9 +112,8 @@ function renderSidebar(){
 function renderNav(){
   renderSidebar();
   const tb = document.getElementById('tabbar');
-  if(tb) tb.innerHTML = TABS.map(t=>
-    '<button class="'+(CURRENT===t.id?'on':'')+'" onclick="'+(t.id==='more'?'moreSheet()':'go(\''+t.id+'\')')+'">'+ic(t.icon,20)+'<span>'+esc(t.ar)+'</span></button>'
-  ).join('');
+  if(tb) tb.innerHTML = TABS.map(t=>{ const on = t.on.indexOf(CURRENT)>=0;
+    return '<button class="'+(on?'on':'')+'"'+(on?' aria-current="page"':'')+' onclick="'+t.act+'">'+ic(t.icon,22)+'<span>'+esc(t[typeof LANG==='string'?LANG:'ar']||t.ar)+'</span></button>'; }).join('');
 }
 
 /* «المزيد» على الجوال: نفس التجميع، بلا بطاقات مكرّرة */

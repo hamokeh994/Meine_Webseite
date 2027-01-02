@@ -368,7 +368,6 @@ function ufCal(i){
 /* ---------- page ---------- */
 SCREENS.uniFile = function(){
   let h = pageHead(ufT('جهّز ملف الجامعة','Bewerbung für die Uni vorbereiten','Prepare your university application'), ufT('أوراقك، رسالة التحفيز، السيرة، ومواعيد الجامعات — في مكان واحد.','Unterlagen, Motivationsschreiben, Lebenslauf und Fristen an einem Ort.','Papers, motivation letter, CV and deadlines in one place.'), 'Bewerbung fürs Studium');
-  h += '<div class="wrap"><div class="flowtop">'+flowBackBtn('goalBack()')+'</div></div>';
   const tabs = [['papers','list',ufT('الأوراق','Unterlagen','Papers')],['mot','mail',ufT('رسالة التحفيز','Motivationsschreiben','Motivation letter')],['cv','doc',ufT('السيرة','Lebenslauf','CV')],['track','cap',ufT('جامعاتي','Meine Hochschulen','My universities')]];
   h += '<div class="wrap" style="padding-bottom:6px"><div class="chiprow ausnav" role="tablist">'+tabs.map(t=>'<button class="chip'+(UFTAB===t[0]?' on':'')+'" role="tab" aria-selected="'+(UFTAB===t[0])+'" onclick="ufTab(\''+t[0]+'\')">'+ic(t[1],13)+' '+t[2]+(t[0]==='track'&&ufApps().length?' ('+ufApps().length+')':'')+'</button>').join('')+'</div></div>';
   h += '<div class="wrap stack-lg" style="padding-bottom:30px">'+(UFTAB==='mot'?ufMot():UFTAB==='cv'?ufCv():UFTAB==='track'?ufTrack():ufPapers())+

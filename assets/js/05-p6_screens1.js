@@ -66,7 +66,7 @@ SCREENS.home = function(){
     pathCard('Anerkennung','الاعتراف بالشهادة','التحقق من شهادتك الأجنبية عبر anabin قبل أي خطوة أخرى.','abroad') +
   '</div></div>';
 
-  h += '<div class="note info">'+ic('info',18)+'<div><b>قاعدتنا:</b> لا نخترع وظائف ولا شركات ولا رواتب ولا روابط. المعلومات العامة مصدرها الدليل المرفق والمصادر الرسمية، وكل بحث عن فرصة يفتح موقع الجهة الرسمية نفسها. ما لا نستطيع التحقق منه، لا نعرضه.</div></div>';
+  h += '<div class="note info">'+ic('info',18)+'<div><b>قاعدتنا:</b> لا نخترع وظائف ولا شركات ولا رواتب ولا روابط. المعلومات العامة مصدرها دليل التدريب المهني والمصادر الرسمية، وكل بحث عن فرصة يفتح موقع الجهة الرسمية نفسها. ما لا نستطيع التحقق منه، لا نعرضه.</div></div>';
   h += '</div>';
   return h;
 };
@@ -226,9 +226,9 @@ function resultsIntro(){
 /* ================= النتائج ================= */
 function ring(score){
   const c = 2*Math.PI*28, off = c*(1-score/100);
-  return '<span class="ring"><svg viewBox="0 0 66 66"><circle cx="33" cy="33" r="28" stroke="#EDF2F6" stroke-width="6" fill="none"/>'+
+  return '<span class="ring"><svg viewBox="0 0 66 66"><circle cx="33" cy="33" r="28" stroke="var(--surface-2)" stroke-width="6" fill="none"/>'+
    '<circle cx="33" cy="33" r="28" stroke="url(#gr)" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/>'+
-   '<defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F5FBF"/><stop offset="1" stop-color="#F2A900"/></linearGradient></defs></svg><b>'+score+'</b></span>';
+   '<defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f5d62"/><stop offset="1" stop-color="#2f5d62"/></linearGradient></defs></svg><b>'+score+'</b></span>';
 }
 function ringL(score){ return '<span style="display:flex; flex-direction:column; align-items:center; gap:2px">'+ring(score)+'<span class="tiny" style="line-height:1.2">توافق معك</span></span>'; }
 const PATH_HELP = {
@@ -318,7 +318,7 @@ SCREENS.career = function(id){
       kv('المدة', c.dur)+
       kv('الحد الأدنى العملي للغة', c.lang)+
       kv('المدخل التعليمي الشائع', (EDUS.find(e=>e.id===c.edu)||{}).ar)+
-      (c.pay? kv('راتب التدريب الشهري (متوسط)', c.pay+' — بحسب الدليل المرفق') : kv('راتب التدريب','غير مذكور في مصدرنا — راجع الإعلان أو وكالة العمل'))+
+      (c.pay? kv('راتب التدريب الشهري (متوسط)', c.pay+' — بحسب دليل التدريب المهني') : kv('راتب التدريب','غير مذكور في مصدرنا — راجع الإعلان أو وكالة العمل'))+
       kv('شفتات أو عمل ليلي', c.shift?'شائع في هذه المهنة':'غير شائع')+
     '</div></div>';
 

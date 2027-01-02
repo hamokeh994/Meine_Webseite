@@ -35,7 +35,6 @@ var INSEL = -1;
 function inPick(i){ INSEL = (INSEL===i ? -1 : i); rerender(); }
 SCREENS.inPapers = function(){
   let h = pageHead('الإقامة والأوراق','لمن يعيش في ألمانيا: ثلاثة مواضيع عملية فقط. اضغط على الموضوع لتظهر تفاصيله.','Aufenthalt & Unterlagen');
-  h += '<div class="wrap"><div class="flowtop">'+flowBackBtn('goalBack()')+'</div></div>';
   h += '<div class="wrap stack-lg" style="padding-bottom:30px"><div class="intopics">'+IN_TOPICS.map((t,i)=>{
     const on = INSEL===i;
     return '<div class="intopic'+(on?' on':'')+'"><button class="inhead" onclick="inPick('+i+')" aria-expanded="'+on+'"><span class="inic">'+ic(t.ic,20)+'</span><b>'+esc(t.t)+'</b><span class="inchev">'+(on?'−':'+')+'</span></button>'+
@@ -58,7 +57,6 @@ const ABR_EXTRA = {
 };
 SCREENS.abroad = function(){
   let h = pageHead('طريقك إلى ألمانيا','8 خطوات بالترتيب. اضغط على أي خطوة لتظهر معلوماتها وما تحتاجه فيها.','Weg nach Deutschland');
-  h += '<div class="wrap"><div class="flowtop">'+flowBackBtn('goalBack()')+'</div></div>';
   h += '<div class="wrap stack-lg" style="padding-bottom:30px">';
   h += '<div class="arrline abrline" role="tablist">'+ABR_STEPS.map((s,i)=>'<button class="arrnode'+(ABRSEL===i?' on':'')+(i<ABRSEL?' pass':'')+'" role="tab" aria-selected="'+(ABRSEL===i)+'" onclick="abrPick('+i+')"><span class="arrdot">'+(i+1)+'</span><span class="arrlbl">'+esc(s[0])+'</span></button>').join('')+'</div>';
   if(ABRSEL<0){

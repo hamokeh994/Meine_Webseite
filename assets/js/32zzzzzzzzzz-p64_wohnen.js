@@ -213,7 +213,7 @@ wohnDocx = async function(){
   whStepData(v).forEach((s,i)=>{ T((i+1)+'. '+s[0], { b:true, after:10 }); T(s[1], { ind:true, after:40 }); });
   H(ufT('أين تبحث؟','Wo suchen?','Where to search'));
   whOrder(v).forEach(k=>{ T(D[k][0], { b:true, before:80, after:10 }); T(D[k][1], { sz:9.5, color:'555555', after:30 });
-    D[k][2].forEach(x=>{ T('•  '+x[0]+(x[3]?' ('+x[3]+')':'')+': '+x[1], { ind:true, after:5 }); T(x[2], { sz:9.5, color:'0B2A5B', ind:true, after:30 }); });
+    D[k][2].forEach(x=>{ T('•  '+x[0]+(x[3]?' ('+x[3]+')':'')+': '+x[1], { ind:true, after:5 }); T(x[2], { sz:9.5, color:'2F5D62', ind:true, after:30 }); });
     if(D[k][3]) T(D[k][3], { sz:9.5, color:'555555' }); });
   H(ufT('المصطلحات التي تحدد ما تدفعه','Begriffe, die bestimmen, was du zahlst','Terms that decide what you pay'));
   whTerms().forEach(r=>T(r[0]+'  =  '+r[1], { after:20 }));

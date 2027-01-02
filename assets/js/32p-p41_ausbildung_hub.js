@@ -78,8 +78,7 @@ SCREENS.ausbildung = function(){
     AUS_TABS.map((t,i)=>'<button class="chip'+(AUSTAB===t[0]?' on':'')+'" role="tab" aria-selected="'+(AUSTAB===t[0])+'" onclick="ausTab(\''+t[0]+'\')"><b class="num">'+(i+1)+'</b> '+ic(t[2],13)+' '+esc(t[1])+'</button>').join('')+
   '</div></div>';
   const cur = AUS_TABS.find(t=>t[0]===AUSTAB) || AUS_TABS[0];
-  h += '<div class="wrap" style="padding-bottom:30px"><div class="stack-lg">'+
-    '<div><h2 style="margin:6px 0 2px">'+esc(cur[1])+'</h2><div class="de tiny muted">'+esc(cur[3])+'</div></div>';
+  h += '<div class="wrap" style="padding-bottom:30px"><div class="stack-lg">';
   let body = '';
   try{
     if(AUSTAB==='explain') body = ausExplain();

@@ -143,7 +143,6 @@ const UNI_WATCH = [
 SCREENS.abroadUni = function(){
   const o = uniOpt();
   let h = pageHead('طريقك للدراسة في ألمانيا','8 خطوات بالترتيب للدراسة الجامعية. اضغط على أي خطوة لتظهر معلوماتها.','Weg zum Studium in Deutschland');
-  h += '<div class="wrap"><div class="flowtop">'+flowBackBtn('goalBack()')+'</div></div>';
   h += '<div class="wrap stack-lg" style="padding-bottom:30px">';
   const seg = (k,v,lbl,on) => '<button class="useg'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="uniPathSet(\''+k+'\','+JSON.stringify(v).replace(/"/g,'&quot;')+')">'+lbl+'</button>';
   h += '<div class="uopts">'+

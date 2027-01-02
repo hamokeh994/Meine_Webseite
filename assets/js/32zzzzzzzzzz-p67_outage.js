@@ -7,7 +7,7 @@ const OUT_DAAD_URL = 'https://www.daad-interim.de/de/';
 function outageNote(){
   if(new Date() >= OUT_UNTIL) return '';
   const T = ufT;
-  return '<div class="note warn" id="outageNote" style="margin-bottom:12px">'+ic('alert',18)+'<div><b>'+T('تنبيه — حالة المواقع (24.12.2026)','Hinweis — Stand der Websites (24.12.2026)','Notice — status of websites (24.12.2026)')+'</b>'+
+  return '<details class="acc warn" id="outageNote"><summary>'+ic('alert',18)+'<span>'+T('موقعا DAAD وHochschulkompass متوقفان مؤقتًا','DAAD und Hochschulkompass sind vorübergehend offline','DAAD and Hochschulkompass are temporarily offline')+'</span></summary><div class="body"><p class="small muted">'+T('آخر فحص: 24.12.2026','Stand: 24.12.2026','Last checked: 24.12.2026')+'</p>'+
     '<ul class="ticks" style="margin-top:6px">'+
     '<li>'+T('<b>DAAD</b> (قاعدة المنح وبحث الدراسات): تعرّض لهجوم إلكتروني يوم 17.12، وأُطفئت مواقعه وأنظمته حتى بعد رأس السنة. <b>لا يمكن تقديم طلبات منح عبره حاليًا</b>، والمواعيد التي تنتهي حتى 10 يناير سيتم تمديدها.',
       '<b>DAAD</b> (Stipendiendatenbank und Studiengangsuche): Am 17.12. gab es einen Cyberangriff, Webseiten und Systeme sind über den Jahreswechsel abgeschaltet. <b>Bewerbungen für Stipendien sind derzeit nicht möglich</b>; Fristen bis zum 10. Januar werden verlängert.',
@@ -16,7 +16,7 @@ function outageNote(){
       '<b>Hochschulkompass</b> (Hochschul- und Studiengangsuche): wegen einer Sicherheitslücke abgeschaltet, voraussichtlich Ende Januar 2027 wieder erreichbar.',
       '<b>Hochschulkompass</b> (university and course search): switched off because of a security gap, expected back at the end of January 2027.')+'</li>'+
     '</ul><p class="small" style="margin-top:6px">'+T('إذا لم يفتح رابط لهذين الموقعين فالسبب هو هذا، وليس خطأ عندك. المعلومات الرسمية عن DAAD تُنشر على:','Wenn ein Link zu diesen beiden Seiten nicht öffnet, liegt es daran und nicht an dir. Offizielle Infos zum DAAD:','If a link to these two sites does not open, this is the reason, not a mistake on your side. Official DAAD updates:')+
-    ' <a class="linkbtn" href="'+OUT_DAAD_URL+'" target="_blank" rel="noopener noreferrer">daad-interim.de '+ic('ext',11)+'</a></p></div></div>';
+    ' <a class="linkbtn" href="'+OUT_DAAD_URL+'" target="_blank" rel="noopener noreferrer">daad-interim.de '+ic('ext',11)+'</a></p></div></details>';
 }
 (function(){
   ['grants','abroadUni','studium','dualstudium','wege','uniFile','sources','career'].forEach(function(k){

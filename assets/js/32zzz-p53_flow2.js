@@ -8,7 +8,6 @@ function flowProgress(step){
     return '<span class="fp '+st+'"><i>'+(i+1<step?'✓':(i+1))+'</i><em>'+n+'</em></span>'+(i<names.length-1?'<span class="fpl'+(i+1<step?' done':'')+'"></span>':'');
   }).join('')+'</div>';
 }
-function flowBackBtn(fn){ return '<button class="btn ghost sm flowback" onclick="'+fn+'">→ رجوع</button>'; }
 
 FLOW_GOALS.aus.icon = 'bolt'; FLOW_GOALS.study.ar = 'دراسة جامعية'; FLOW_GOALS.study.sub = 'ابحث عن جامعة وتخصص، وتحقق من شهادتك';
 FLOW_GOALS.work.sub = 'ابحث عن وظيفة وجهّز ملفك للتقديم';
@@ -29,7 +28,7 @@ SCREENS.home = function(){
       '<p class="flowloc">'+ic(loc==='in'?'home':'globe',15)+' أنت <b>'+(loc==='in'?'جوّا':'برّا')+' ألمانيا</b> · <button class="linkbtn" onclick="flowChangeLoc()">غيّر</button></p></div>'+
       '<div class="flowbtns four">'+['work','aus','study','other'].map(k=>{ const g=FLOW_GOALS[k];
         return '<button class="flowbig" onclick="flowGoal(\''+k+'\')"><span class="fic">'+ic(g.icon,28)+'</span><b>'+esc(g.ar)+'</b><span class="small muted">'+esc(g.sub)+'</span></button>'; }).join('')+'</div>'+
-      '<div class="flowfoot">'+flowBackBtn('flowChangeLoc()')+'</div>';
+      '';
   }
   return h + '</div>';
 };
@@ -41,7 +40,7 @@ SCREENS.flow = function(g){
   const i = h.indexOf('<div class="wrap stack-lg"');
   if(i<0) return h;
   const head = h.slice(0,i), body = h.slice(i);
-  return head + '<div class="wrap"><div class="flowtop">'+flowBackBtn("go('home')")+flowProgress(3)+'</div></div>' + body;
+  return head + '<div class="wrap"><div class="flowtop">'+flowProgress(3)+'</div></div>' + body;
 };
 
 /* ---------- «شيء آخر»: squares to move between + two tabs ---------- */
@@ -79,7 +78,7 @@ function othCompare(keys){
 SCREENS.other = function(){
   const cur = OTH.find(o=>o.k===OTHSEL) || OTH[0];
   let h = pageHead('شيء آخر','اختر واحدًا من الخيارات، ثم انتقل بين «معلومات ومقارنة» و«ابحث وابدأ».','Weitere Wege');
-  h += '<div class="wrap" style="padding-bottom:0">'+flowProgress(3)+'<div class="flowtop">'+flowBackBtn("go('home')")+'</div>'+
+  h += '<div class="wrap" style="padding-bottom:0">'+flowProgress(3)+
     '<div class="othsq">'+OTH.map(o=>'<button class="othbox'+(o.k===cur.k?' on':'')+'" onclick="othPick(\''+o.k+'\')" aria-pressed="'+(o.k===cur.k)+'"><span class="othic">'+ic(o.icon,22)+'</span><b>'+esc(o.ar)+'</b><span class="de tiny">'+esc(o.de)+'</span><span class="small muted">'+esc(o.sub)+'</span></button>').join('')+'</div>'+
     '<div class="chiprow ausnav" role="tablist" style="margin-top:14px"><button class="chip'+(OTHTAB==='info'?' on':'')+'" role="tab" onclick="othTab(\'info\')">'+ic('book',13)+' معلومات ومقارنة مع Ausbildung</button>'+
     '<button class="chip'+(OTHTAB==='search'?' on':'')+'" role="tab" onclick="othTab(\'search\')">'+ic('search',13)+' ابحث وابدأ</button></div></div>';
@@ -162,7 +161,7 @@ SCREENS.studium = function(){
   if(['search','fach','cert'].indexOf(UNIT)<0) UNIT = 'search';
   let h = pageHead('ابحث عن جامعة','Universität finden — ابحث حسب الولاية والمدينة والنوع، وتحقق من شهادتك.','Universität finden');
   const tabs = [['search','محرك البحث','search'],['fach','شرح الاختصاصات بالعربية','book'],['cert','معادلة الشهادة','shield']];
-  h += '<div class="wrap" style="padding-bottom:0">'+flowProgress(3)+'<div class="flowtop">'+flowBackBtn("go('home')")+'</div></div>';
+  h += '<div class="wrap" style="padding-bottom:0">'+flowProgress(3)+'</div>';
   h += '<div class="wrap" style="padding-bottom:6px"><div class="chiprow ausnav" role="tablist">'+tabs.map(t=>'<button class="chip'+(UNIT===t[0]?' on':'')+'" role="tab" aria-selected="'+(UNIT===t[0])+'" onclick="uniTab(\''+t[0]+'\')">'+ic(t[2],13)+' '+esc(t[1])+'</button>').join('')+'</div></div>';
   h += '<div class="wrap" style="padding-bottom:30px"><div class="stack-lg">'+(UNIT==='search'?uniSearchTab():UNIT==='fach'?uniFachTab2():uniCertTab())+'</div></div>';
   return h;

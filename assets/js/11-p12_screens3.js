@@ -102,7 +102,7 @@ function ringXl(score){
   const c=2*Math.PI*46, off=c*(1-score/100);
   return '<span class="ring xl"><svg viewBox="0 0 108 108"><circle cx="54" cy="54" r="46" stroke="var(--surface-2)" stroke-width="9" fill="none"/>'+
    '<circle cx="54" cy="54" r="46" stroke="url(#grx)" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/>'+
-   '<defs><linearGradient id="grx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F5FBF"/><stop offset="1" stop-color="#F2A900"/></linearGradient></defs></svg><b>'+score+'%</b></span>';
+   '<defs><linearGradient id="grx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f5d62"/><stop offset="1" stop-color="#2f5d62"/></linearGradient></defs></svg><b>'+score+'%</b></span>';
 }
 
 /* ================= التطوع ================= */

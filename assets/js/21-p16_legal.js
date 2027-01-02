@@ -136,14 +136,14 @@ function legalParas(sources){
   P.push(wp({ t:'', sz:9, after:200 }));
   if(L==='ar'){
     P.push(wp({ t:'Rechtliche Hinweise · إشعارات قانونية', b:true, sz:11, rule:true, before:180, after:80 }));
-    P.push(wp({ t:BRAND.name+' · '+BRAND.product, b:true, sz:9.5, color:'0B2A5B', after:60 }));
+    P.push(wp({ t:BRAND.name+' · '+BRAND.product, b:true, sz:9.5, color:'2F5D62', after:60 }));
     P.push(wp({ t:COPY_DE, sz:8.5, color:'444444', after:50 }));
     P.push(wp({ t:COPY_AR, sz:8.5, color:'444444', after:80 }));
     P.push(wp({ t:DISC_DE, sz:8.5, color:'444444', after:50 }));
     P.push(wp({ t:DISC_AR, sz:8.5, color:'444444', after:80 }));
   } else {
     P.push(wp({ t:L==='en'?'Legal notices':'Rechtliche Hinweise', b:true, sz:11, rule:true, before:180, after:80 }));
-    P.push(wp({ t:BRAND.name+' · '+BRAND.product, b:true, sz:9.5, color:'0B2A5B', after:60 }));
+    P.push(wp({ t:BRAND.name+' · '+BRAND.product, b:true, sz:9.5, color:'2F5D62', after:60 }));
     P.push(wp({ t:L==='en'?COPY_EN:COPY_DE, sz:8.5, color:'444444', after:50 }));
     P.push(wp({ t:L==='en'?DISC_EN:DISC_DE, sz:8.5, color:'444444', after:80 }));
   }
@@ -158,7 +158,7 @@ function legalParas(sources){
 /* ترويسة موحّدة لملفات Word */
 function docHeadParas(title, sub){
   const P = [];
-  P.push(wp({ t:BRAND.name+' · '+BRAND.product, sz:9.5, b:true, color:'0B2A5B', after:30 }));
+  P.push(wp({ t:BRAND.name+' · '+BRAND.product, sz:9.5, b:true, color:'2F5D62', after:30 }));
   P.push(wp({ t:title, b:true, sz:17, after:40 }));
   if(sub) P.push(wp({ t:sub, sz:10.5, color:'444444', after:60 }));
   P.push(wp({ t:deDatum(), sz:9, color:'666666', after:140, rule:true }));

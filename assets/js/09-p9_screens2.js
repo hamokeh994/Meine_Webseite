@@ -80,7 +80,7 @@ function bwInp(l,k,v,ph){ return '<div class="field"><label>'+esc(l)+'</label><i
 function chk(id,label){
   const on=!!S.checks[id];
   return '<label style="display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-bottom:1px dashed var(--border); cursor:pointer; font-size:.92rem">'+
-    '<input type="checkbox" '+(on?'checked':'')+' onchange="S.checks[\''+id+'\']=this.checked;save()" style="width:19px; height:19px; margin-top:2px; accent-color:#0B2A5B">'+
+    '<input type="checkbox" '+(on?'checked':'')+' onchange="S.checks[\''+id+'\']=this.checked;save()" style="width:19px; height:19px; margin-top:2px; accent-color:var(--solid)">'+
     '<span>'+esc(label)+'</span></label>';
 }
 
@@ -200,8 +200,8 @@ function appForm(fromLetter){
     '<div class="field"><label>الحالة</label><select class="inp" id="ap_status">'+STATUSES.map(s=>'<option value="'+s[0]+'">'+esc(s[1])+'</option>').join('')+'</select></div>'+
     '<div class="field"><label>ملاحظات</label><textarea class="inp" id="ap_note" style="min-height:70px" placeholder="اسم الشخص المسؤول، ما قيل لك، موعد المقابلة…"></textarea></div>'+
     '<div class="card tint flat"><div style="font-weight:600; font-size:.9rem; margin-bottom:6px">احفظ مع الطلب نسخة مما أرسلته</div>'+
-      '<label style="display:flex; gap:9px; align-items:center; font-size:.9rem; padding:5px 0"><input type="checkbox" id="ap_cv" checked style="width:18px;height:18px;accent-color:#0B2A5B"> نسخة الـCV الحالية</label>'+
-      '<label style="display:flex; gap:9px; align-items:center; font-size:.9rem; padding:5px 0"><input type="checkbox" id="ap_letter" checked style="width:18px;height:18px;accent-color:#0B2A5B"> نص رسالة التقديم الحالية</label>'+
+      '<label style="display:flex; gap:9px; align-items:center; font-size:.9rem; padding:5px 0"><input type="checkbox" id="ap_cv" checked style="width:18px;height:18px;accent-color:var(--solid)"> نسخة الـCV الحالية</label>'+
+      '<label style="display:flex; gap:9px; align-items:center; font-size:.9rem; padding:5px 0"><input type="checkbox" id="ap_letter" checked style="width:18px;height:18px;accent-color:var(--solid)"> نص رسالة التقديم الحالية</label>'+
       '<p class="tiny" style="margin-top:4px">بعد أسابيع لن تتذكر أي نسخة أرسلت لأي شركة — هذه النسخة تحفظ ذلك لك.</p></div>'+
     '<button class="btn block" onclick="addApp()">احفظ الطلب</button>'+
     '<button class="btn ghost block" onclick="closeSheet()">إلغاء</button></div>');
@@ -294,7 +294,7 @@ SCREENS.language = function(){
 
 /* ================= طريقك إلى ألمانيا ================= */
 SCREENS.abroad = function(){
-  let h = pageHead('طريقك إلى ألمانيا','إن كنت خارج ألمانيا، هذا هو الترتيب العملي للخطوات. المعلومات القانونية والمالية من الدليل المرفق — وهي تتغير، فتحقّق دائمًا من المصدر الرسمي.','Weg nach Deutschland');
+  let h = pageHead('طريقك إلى ألمانيا','إن كنت خارج ألمانيا، هذا هو الترتيب العملي للخطوات. المعلومات القانونية والمالية من دليل التدريب المهني — وهي تتغير، فتحقّق دائمًا من المصدر الرسمي.','Weg nach Deutschland');
   h += '<div class="wrap stack-lg" style="padding-bottom:30px">';
   h += '<div class="card pad-lg"><h3 style="margin-bottom:14px">الترتيب العملي</h3><div class="steps">'+
     [['اختر التخصص المناسب','ابدأ من ميولك ومن سوق العمل، لا من أول إعلان تجده.','assess'],
@@ -330,7 +330,7 @@ SCREENS.sources = function(){
 
 /* ================= الدليل ================= */
 SCREENS.kb = function(){
-  let h = pageHead('دليل التدريب المهني','ملخص منظّم للدليل المرفق: ما هو الأوسبيلدونغ، إيجابياته وسلبياته، الوثائق، طريقة البحث، التأشيرة، السكن، والدعم المالي.','Wissensbasis');
+  let h = pageHead('دليل التدريب المهني','ملخص منظّم للدليل: ما هو الأوسبيلدونغ، إيجابياته وسلبياته، الوثائق، طريقة البحث، التأشيرة، السكن، والدعم المالي.','Wissensbasis');
   h += '<div class="wrap stack" style="padding-bottom:30px">';
   h += printBar('kbPrint()','kbDocx()','اطبع الدليل كاملًا / احفظ PDF');
   h += '<div class="note info">'+ic('info',18)+'<div>المصدر: '+esc(KB_SRC)+'. الأرقام والشروط القانونية فيه تخص وقت إعداده — راجع المصادر الرسمية قبل أي قرار.</div></div>';
@@ -370,7 +370,7 @@ SCREENS.profile = function(){
       ? '<li>بدون حساب: لا يخرج أي شيء من جهازك. معه: تُحفظ نسخة من بياناتك على خادم Supabase (الاتحاد الأوروبي) لمزامنتها بين أجهزتك — ولا نشاركها مع أي جهة.</li><li>بدون حساب، مسح بيانات المتصفح يعني البدء من جديد. مع الحساب تستعيد بياناتك بتسجيل الدخول.</li>'
       : '<li>لا نرسل بياناتك إلى أي خادم ولا نشاركها مع أي جهة.</li><li>مسح بيانات المتصفح أو استخدام جهاز آخر يعني البدء من جديد.</li>')+
     '<li>سيرتك الذاتية بيانات شخصية حساسة — لا ترفعها على مواقع لا تعرفها.</li></ul>'+
-    '<button class="btn ghost block" style="margin-top:14px; color:var(--error); border-color:#F0D3CE" onclick="if(confirm(\'سيتم مسح كل بياناتك من هذا المتصفح. متأكد؟\'))resetAll()">امسح كل بياناتي</button></div>';
+    '<button class="btn ghost block" style="margin-top:14px; color:var(--error); border-color:var(--error-border)" onclick="if(confirm(\'سيتم مسح كل بياناتك من هذا المتصفح. متأكد؟\'))resetAll()">امسح كل بياناتي</button></div>';
   h += '</div>';
   return h;
 };

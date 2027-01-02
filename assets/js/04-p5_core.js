@@ -44,7 +44,7 @@ function fieldDe(id){ const f = FIELDS.find(x=>x.id===id); return f?f.de:''; }
 function toast(msg){
   let t = document.getElementById('toast');
   if(!t){ t = document.createElement('div'); t.id='toast'; document.body.appendChild(t);
-    t.style.cssText='position:fixed;bottom:calc(var(--nav-h) + 18px);inset-inline:0;margin:auto;width:max-content;max-width:88%;background:#0B2A5B;color:#fff;padding:11px 18px;border-radius:11px;z-index:99;font-size:.9rem;box-shadow:var(--sh3);text-align:center';
+    t.style.cssText='position:fixed;bottom:calc(var(--nav-h) + 18px);inset-inline:0;margin:auto;width:max-content;max-width:88%;background:var(--color-ink);color:var(--color-white);padding:11px 18px;border-radius:11px;z-index:99;font-size:.9rem;box-shadow:var(--sh3);text-align:center';
   }
   t.textContent = msg; t.style.opacity='1';
   clearTimeout(t._t); t._t = setTimeout(()=>{ t.style.opacity='0'; }, 2600);
@@ -131,11 +131,12 @@ let NAV = [
   { id:'impressum',  ar:'Impressum · بيانات الناشر', icon:'info', grp:'اعرف أكثر' },
   { id:'datenschutz',ar:'Datenschutz · حماية البيانات', icon:'shield', grp:'اعرف أكثر' }
 ];
+/* bottom bar on phones: id, label, icon, action, screens where it is active */
 const TABS = [
-  { id:'home', ar:'الرئيسية', icon:'home' },
-  { id:'roadmap', ar:'خطتي', icon:'list' },
-  { id:'jobs', ar:'ابحث', icon:'search' },
-  { id:'more', ar:'المزيد', icon:'more' }
+  { id:'home',    ar:'الرئيسية', de:'Start', en:'Home', icon:'home',   act:"go('home')",    on:['home'] },
+  { id:'mine',    ar:'خياراتك', de:'Auswahl', en:'Options', icon:'list',   act:'goalBack()',    on:['flow','other'] },
+  { id:'search',  ar:'بحث', de:'Suche', en:'Search', icon:'search', act:'openSearch()',  on:[] },
+  { id:'profile', ar:'حسابي', de:'Konto', en:'Account', icon:'user',   act:"go('profile')", on:['profile','dashboard','roadmap','achievements'] }
 ];
 
 let CURRENT = 'home', CURRENT_ARG = null, NAVSTACK = [];

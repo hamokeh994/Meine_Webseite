@@ -395,7 +395,7 @@ function usOut(){
 SCREENS.uniStay = function(){
   const v = usView();
   let h = pageHead(ufT('الإقامة والأوراق للطلاب','Aufenthalt und Unterlagen im Studium','Residence and papers for students'), ufT('ما يُسمح لك، وما تحتاجه من أوراق، ومتى تقدّم.','Was du darfst, welche Unterlagen du brauchst und wann du den Antrag stellst.','What you may do, which papers you need and when to apply.'), 'Aufenthalt');
-  h += '<div class="wrap"><div class="flowtop">'+flowBackBtn('goalBack()')+'</div></div><div class="wrap stack-lg" style="padding-bottom:30px">';
+  h += '<div class="wrap stack-lg" style="padding-bottom:30px">';
   h += '<div class="usegs" role="group" style="align-self:flex-start">'+ufSeg('in',v,ufT('أنا في ألمانيا','Ich bin in Deutschland','I am in Germany'),"usSetView('in')")+ufSeg('out',v,ufT('أنا خارج ألمانيا','Ich bin im Ausland','I am abroad'),"usSetView('out')")+'</div>';
   h += v==='in' ? usIn() : usOut();
   h += '<p class="small muted">'+ufT('راجعنا المعلومات في '+UF_DATE+' من القوانين والمواقع الرسمية. القوانين تتغيّر، والقرار لدائرة الأجانب أو السفارة. هذه ليست استشارة قانونية.','Geprüft am '+UF_DATE+' anhand von Gesetzen und offiziellen Seiten. Regeln ändern sich, und es entscheidet die Ausländerbehörde oder Botschaft. Das ist keine Rechtsberatung.','Checked on '+UF_DATE+' against laws and official websites. Rules change, and the foreigners office or embassy decides. This is not legal advice.')+'</p>';

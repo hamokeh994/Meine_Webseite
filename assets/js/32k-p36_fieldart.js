@@ -35,15 +35,15 @@ const FA_GLYPH = {
 /* مجال → [رسم، لون] */
 const FA_MAP = {
   /* مجالات قاعدة المهن (BF_FIELDS) */
-  log:['box','#1F5FBF'], sped:['truck','#1F5FBF'], bahn:['train','#0E7490'], ind:['factory','#475569'], mb:['gear','#475569'],
-  mech:['arm','#0E7490'], et:['bolt','#D99700'], it:['code','#6D4AD1'], kfm:['case','#0B2A5B'], fin:['calc','#0B2A5B'],
-  bank:['bank','#0B2A5B'], mark:['mega','#C2410C'], pfl:['heart','#C2335F'], med:['cross','#C2335F'], soz:['people','#0F8A5F'],
-  han:['cart','#C2410C'], gas:['chef','#B45309'], bau:['helmet','#B45309'], hw:['hammer','#92400E'], auto:['car','#1F5FBF'],
-  chem:['flask','#6D4AD1'], umw:['leaf','#0F8A5F'], agr:['paw','#3F7D20'], mdn:['pen','#C2335F'], recht:['scale','#0B2A5B'],
-  sich:['shield','#334155'], rein:['broom','#0E7490'], imm:['house','#0B2A5B'], tour:['plane','#0E7490'], beau:['scissors','#C2335F'],
+  log:['box','var(--color-petrol)'], sped:['truck','var(--color-petrol)'], bahn:['train','var(--color-petrol)'], ind:['factory','var(--color-petrol)'], mb:['gear','var(--color-petrol)'],
+  mech:['arm','var(--color-petrol)'], et:['bolt','var(--color-petrol)'], it:['code','var(--color-petrol)'], kfm:['case','var(--color-petrol)'], fin:['calc','var(--color-petrol)'],
+  bank:['bank','var(--color-petrol)'], mark:['mega','var(--color-petrol)'], pfl:['heart','var(--color-petrol)'], med:['cross','var(--color-petrol)'], soz:['people','var(--color-petrol)'],
+  han:['cart','var(--color-petrol)'], gas:['chef','var(--color-petrol)'], bau:['helmet','var(--color-petrol)'], hw:['hammer','var(--color-petrol)'], auto:['car','var(--color-petrol)'],
+  chem:['flask','var(--color-petrol)'], umw:['leaf','var(--color-petrol)'], agr:['paw','var(--color-petrol)'], mdn:['pen','var(--color-petrol)'], recht:['scale','var(--color-petrol)'],
+  sich:['shield','var(--color-petrol)'], rein:['broom','var(--color-petrol)'], imm:['house','var(--color-petrol)'], tour:['plane','var(--color-petrol)'], beau:['scissors','var(--color-petrol)'],
   /* مجالات دليل المهن (FIELDS) */
-  health:['heart','#C2335F'], eng:['gear','#475569'], biz:['case','#0B2A5B'], handwerk:['hammer','#92400E'], social:['people','#0F8A5F'],
-  hosp:['chef','#B45309'], retail:['cart','#C2410C'], sci:['flask','#6D4AD1'], env:['leaf','#0F8A5F'], media:['pen','#C2335F'], public:['shield','#334155']
+  health:['heart','var(--color-petrol)'], eng:['gear','var(--color-petrol)'], biz:['case','var(--color-petrol)'], handwerk:['hammer','var(--color-petrol)'], social:['people','var(--color-petrol)'],
+  hosp:['chef','var(--color-petrol)'], retail:['cart','var(--color-petrol)'], sci:['flask','var(--color-petrol)'], env:['leaf','var(--color-petrol)'], media:['pen','var(--color-petrol)'], public:['shield','var(--color-petrol)']
 };
 function faSvg(id, size, sw){
   const g = (FA_MAP[id]||['case'])[0];
@@ -77,7 +77,7 @@ function faInject(html, banner){
 })();
 
 /* شارات الجهات: أحرف أولى بلون ثابت لكل جهة (ليست شعارات رسمية) */
-const OB_COLORS = ['#0B2A5B','#1F5FBF','#0E7490','#0F8A5F','#6D4AD1','#C2335F','#C2410C','#B45309','#475569','#3F7D20'];
+const OB_COLORS = ['var(--green)'];
 const OB_OVERRIDE = { 'bundesagentur':'BA', 'make it in germany':'MiG', 'الصليب الأحمر':'DRK', 'linkedin':'in', 'stepstone':'SS' };
 function obInitials(name){
   let n = String(name||'').split(/\s[—–-]\s|[:(]/)[0].trim();

@@ -23,10 +23,10 @@ function searchFilters(showArt){
   const ort = SEARCH.ort || userOrt();
   let h = '<div class="card pad-lg stack">';
   h += '<div class="field"><label for="q">ماذا تبحث؟</label>'+
-    '<input class="inp" id="q" value="'+esc(SEARCH.term)+'" placeholder="اسم المهنة بالألماني — مثال: Fachkraft für Lagerlogistik" oninput="sTerm(this.value)">'+
+    '<input class="inp" id="q" value="'+esc(SEARCH.term)+'" placeholder="مثال: Lagerlogistik" oninput="sTerm(this.value)">'+
     '<span class="help">اكتبه بالألماني لتحصل على نتائج. لا تعرف الاسم؟ اختر من المهن المقترحة تحت.</span></div>';
   h += '<div class="field"><label for="o">أين؟</label>'+
-    '<input class="inp" id="o" value="'+esc(ort)+'" placeholder="المدينة أو الرمز البريدي — مثال: Hamburg أو 20095" oninput="sOrt(this.value)"></div>';
+    '<input class="inp" id="o" value="'+esc(ort)+'" placeholder="مثال: Hamburg أو 20095" oninput="sOrt(this.value)"></div>';
   h += '<div class="field"><label>نصف القطر</label><div class="row">'+
     RADII.map(r=>'<button class="chip '+(SEARCH.umkreis===r[0]?'on':'')+'" onclick="sSet(\'umkreis\',\''+r[0]+'\')">'+esc(r[1])+'</button>').join('')+'</div></div>';
   if(showArt){
@@ -83,7 +83,7 @@ SCREENS.ausbildung = function(){
     (SEARCH.term?'<button class="btn soft sm" onclick="copyText(\''+js(SEARCH.term)+'\',\'تم نسخ اسم المهنة — الصقه في خانة البحث\')">انسخ اسم المهنة</button>':'')+'</div>'+
     srcTag('Ausbildung.de','https://www.ausbildung.de/suche/')+'</div>';
   h += '<div class="grid c2">'+
-    '<div class="card"><h3 style="margin-bottom:8px">التوقيت</h3><ul class="ticks"><li>معظم أماكن التدريب تبدأ في <span class="de">Februar</span> و<span class="de">August</span>.</li><li>التقديم المثالي بين <span class="de">November</span> و<span class="de">Mai</span>.</li><li>الشركات الكبيرة تفتح التقديم أبكر.</li><li>أماكن متأخرة يبدأ التقديم لها من <span class="de">Juni</span> إلى <span class="de">Dezember</span>.</li></ul><p class="tiny" style="margin-top:8px">المصدر: الدليل المرفق</p></div>'+
+    '<div class="card"><h3 style="margin-bottom:8px">التوقيت</h3><ul class="ticks"><li>معظم أماكن التدريب تبدأ في <span class="de">Februar</span> و<span class="de">August</span>.</li><li>التقديم المثالي بين <span class="de">November</span> و<span class="de">Mai</span>.</li><li>الشركات الكبيرة تفتح التقديم أبكر.</li><li>أماكن متأخرة يبدأ التقديم لها من <span class="de">Juni</span> إلى <span class="de">Dezember</span>.</li></ul><p class="tiny" style="margin-top:8px">المصدر: دليل التدريب المهني</p></div>'+
     '<div class="card"><h3 style="margin-bottom:8px">طرق لا يستخدمها أغلب المتقدمين</h3><ul class="ticks"><li>راسل الشركات مباشرة (<span class="de">Initiativbewerbung</span>) دون انتظار إعلان.</li><li>اطلب من غرفة IHK أو HWK قائمة الشركات المعتمدة للتدريب في منطقتك.</li><li>فعّل التنبيهات البريدية في كل موقع تبحث فيه.</li></ul><div class="row" style="margin-top:10px">'+extLink('https://www.ihk.de/','افتح IHK',true)+'</div></div>'+
   '</div>';
   h += '<div class="note info">'+ic('info',18)+'<div>قبل التقديم: راجع <button class="linkbtn" onclick="go(\'kb\')">قائمة الوثائق الأساسية</button> و<button class="linkbtn" onclick="go(\'cv\')">حلّل سيرتك الذاتية</button>. الشركات ترفض كثيرًا بسبب ملف ناقص، لا بسبب المتقدم نفسه.</div></div>';

@@ -22,7 +22,7 @@ const TR_BUCKETS = {
   land: [180,480,1440,2880,5760,10080,20160],
   sea:  [1440,2880,5760,10080,20160,30240,43200]
 };
-const TR_RAMP = { air:['#FFEBB0','#A86A00'], land:['#A6F2C8','#12683B'], sea:['#D4F3FF','#2478C8'] };
+const TR_RAMP = { air:['#f8edd7','#a1803b'], land:['#cfdcda','#2f5d62'], sea:['#f6f1e7','#58605e'] };
 const TR_NAME = { air:'جوًا', land:'برًا', sea:'بحرًا' };
 const TR_PRESETS = [['SY','DE'],['DE','SY'],['TR','DE'],['EG','SA'],['MA','ES'],['IN','DE'],['JP','US'],['BR','ZA'],['AU','GB'],['LB','TR']];
 

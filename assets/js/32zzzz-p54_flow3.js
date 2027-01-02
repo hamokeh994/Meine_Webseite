@@ -39,7 +39,6 @@ FLOW_GOALS.work.opts[0] = ['jobs','search','ابحث عن عمل','البحث ا
 SCREENS.apply = function(){
   const gk = (S.flow||{}).goal, g = FLOW_GOALS[gk];
   let h = pageHead('جهّز ملف التقديم'+(g?' — '+g.ar:''),'اختر ما تحتاجه الآن.','Bewerbungsunterlagen');
-  h += '<div class="wrap" style="padding-bottom:0"><div class="flowtop">'+flowBackBtn("goalBack()")+'</div></div>';
   h += '<div class="wrap stack-lg" style="padding-bottom:30px"><div class="taskgrid">'+[
     ['cv','doc','السيرة الذاتية','أنشئ سيرتك، خصّصها لوظيفة، أو حلّلها'],
     ['bewerbung','mail','رسالة التقديم','Anschreiben جاهزة حسب الإعلان'],

@@ -93,13 +93,13 @@ async function bfSelDocx(id){
   P.push(wp({ t:p.b.ar+' — '+p.b.de, b:true, sz:13, rule:true, before:120, after:80 }));
   P.push(wp({ t:'المجال: '+bfField(p.b.f).ar, sz:9.5, color:'444444', after:120 }));
   if(p.voc.length){
-    P.push(wp({ t:'Fachbegriffe · المصطلحات المهنية', b:true, sz:11.5, color:'0B2A5B', before:120, after:80 }));
+    P.push(wp({ t:'Fachbegriffe · المصطلحات المهنية', b:true, sz:11.5, color:'2F5D62', before:120, after:80 }));
     P.push(wtbl([[{t:'#',b:1},{t:'Deutsch',b:1},{t:'العربية',b:1,rtl:1}]].concat(
       p.voc.map((v,i)=>[{t:String(i+1)},{t:v[0],b:1},{t:v[1],rtl:1}])), [600,4400,4638], { header:true }));
     P.push(wp({ t:'', sz:6, after:60 }));
   }
   if(p.qs.length){
-    P.push(wp({ t:'Fragen im Vorstellungsgespräch · أسئلة المقابلة', b:true, sz:11.5, color:'0B2A5B', before:160, after:80 }));
+    P.push(wp({ t:'Fragen im Vorstellungsgespräch · أسئلة المقابلة', b:true, sz:11.5, color:'2F5D62', before:160, after:80 }));
     P.push(wtbl([[{t:'#',b:1},{t:'Frage',b:1}]].concat(p.qs.map((q,i)=>[{t:String(i+1)},{t:q}])), [600,9038], { header:true }));
   }
   await saveDocx('Fachbegriffe_'+safeName(p.b.de.split('/')[0],'Beruf')+'.docx', p.b.ar+' — '+p.b.de, 'مصطلحات وأسئلة مختارة', P, BF_SRC, p.b.ar+' — '+p.b.de);
@@ -116,7 +116,7 @@ function wcell(c, w, hdr){
   const pPr = '<w:pPr>'+(rtl?'<w:bidi/>':'')+'<w:spacing w:before="40" w:after="40" w:line="264" w:lineRule="auto"/>'+(rtl?'':'<w:jc w:val="left"/>')+'</w:pPr>';
   const rPr = '<w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>'+(c.b?'<w:b/><w:bCs/>':'')+(hdr?'<w:color w:val="FFFFFF"/>':'')+
     '<w:sz w:val="'+sz+'"/><w:szCs w:val="'+sz+'"/>'+(rtl?'<w:rtl/>':'')+'</w:rPr>';
-  return '<w:tc><w:tcPr><w:tcW w:w="'+w+'" w:type="dxa"/>'+(hdr?'<w:shd w:val="clear" w:color="auto" w:fill="0B2A5B"/>':'')+'</w:tcPr>'+
+  return '<w:tc><w:tcPr><w:tcW w:w="'+w+'" w:type="dxa"/>'+(hdr?'<w:shd w:val="clear" w:color="auto" w:fill="2F5D62"/>':'')+'</w:tcPr>'+
     '<w:p>'+pPr+'<w:r>'+rPr+'<w:t xml:space="preserve">'+xesc(c.t)+'</w:t></w:r></w:p></w:tc>';
 }
 function wtbl(rows, widths, opt){

@@ -390,7 +390,7 @@ SCREENS.tailor = function(){
     '<p class="small muted">يمكنك الكتابة بالعربية: نترجم العبارات الشائعة تلقائيًا (وظائف، مهارات، لغات). وما لا نعرفه نخبرك به لتختاره من القوائم الجاهزة أو تكتبه بالألمانية. وكل ما تكتبه أو تختاره يُحفظ في «منشئ السيرة» أيضًا.</p>'+tlInfoForm()+'</div>';
   h += '<div class="card pad-lg stack"><h3>٣ · اكتب سيرتي ورسالتي</h3>'+
     '<div class="row" style="flex-wrap:wrap"><button class="btn lg" id="tlBtnLocal" onclick="tlRunLocal()">'+ic('bolt',16)+' اكتب لي السيرة والرسالة</button>'+
-    (KN_AI?'<button class="btn lg" id="tlBtnAI" style="background:var(--green)" onclick="tlAI()">✦ بالذكاء الاصطناعي</button>':'')+'</div>'+
+    (KN_AI?'<button class="btn lg" id="tlBtnAI"  onclick="tlAI()">✦ بالذكاء الاصطناعي</button>':'')+'</div>'+
     '<p class="tiny">يعمل على جهازك مجانًا ولا يرسل شيئًا. يحلّل الإعلان ثم يكتب الرسالة والسيرة من معلوماتك الحقيقية فقط، ويخبرك بما ينقصك.</p>';
   if(KN_AI){
     h += '<label class="opt"><input type="checkbox" '+(t.consent?'checked':'')+' onchange="tlState().consent=this.checked;save()">'+
