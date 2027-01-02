@@ -303,7 +303,7 @@ function accCard(){
   if(!AUTH){
     let h = '<div class="card pad-lg"><h3 style="margin-bottom:8px">احفظ بياناتك في حساب</h3>';
     if(ACC_UI.sent){
-      return h+'<div class="note good">'+ic('mail',18)+'<div>أرسلنا رسالة إلى <b class="de">'+esc(ACC_UI.sent)+'</b>. اكتب الرقم الذي فيها هنا، أو اضغط الرابط الذي فيها.</div></div>'+
+      return h+'<div class="note good">'+ic('mail',18)+'<div>أرسلنا رسالة إلى <b class="de">'+esc(ACC_UI.sent)+'</b>. اكتب الرقم الذي فيها هنا.</div></div>'+
         '<div class="field" style="margin-top:12px"><label for="accCode">الرقم من الرسالة</label>'+
           '<input class="inp num" id="accCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" dir="ltr" onkeydown="if(event.key===\'Enter\')accVerify()"></div>'+
         '<button class="btn block" id="accSendBtn" style="margin-top:12px" onclick="accVerify()">سجّل الدخول</button>'+
